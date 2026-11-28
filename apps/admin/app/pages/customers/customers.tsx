@@ -12,9 +12,6 @@ export const meta: Route.MetaFunction = () => [{title: `Customers · ${appConfig
 
 export default function Customers() {
   return (
-    <ComingSoon
-      title="Customers"
-      description="Who shops with us, what they order and how often."
-    />
+    <ComingSoon title="Customers" description="Who shops with us, what they order and how often." />
   );
 }
