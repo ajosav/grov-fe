@@ -17,9 +17,9 @@ import {
   formatNairaCompact,
   shortDay,
 } from '../../lib/catalogue/insight-format';
+import type {ReportScope} from '../common/use-report-scope';
 import {MetricCard} from './metric-card';
 import {MealPlanNotice} from './order-filter-notice';
-import type {DashboardScope} from './use-dashboard-scope';
 import {type RevenueSourceFilter, sourceParam, useOrderFilters} from './use-order-filters';
 
 const SOURCE_OPTIONS: readonly {value: RevenueSourceFilter; label: string}[] = [
@@ -34,7 +34,7 @@ const TYPE_NAME = {FOOD_PACKAGE: 'Food packages', FOOD_PRODUCT: 'Food products'}
 const CHART_HEIGHT = 200;
 
 export interface RevenueOverviewProps {
-  scope: DashboardScope;
+  scope: ReportScope;
 }
 
 /**
@@ -58,10 +58,10 @@ export function RevenueOverview({scope}: RevenueOverviewProps) {
   const series = data?.series.map(point => ({x: point.day, value: point.revenue.kobo})) ?? [];
 
   return (
-    <section aria-labelledby="dashboard-revenue-title" className="grid gap-4">
+    <section aria-labelledby="analytics-revenue-title" className="grid gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-0.5">
-          <h2 id="dashboard-revenue-title" className="text-title-sm">
+          <h2 id="analytics-revenue-title" className="scroll-mt-20 text-title-sm">
             Revenue
           </h2>
           <p className="text-body-sm text-ink-muted">

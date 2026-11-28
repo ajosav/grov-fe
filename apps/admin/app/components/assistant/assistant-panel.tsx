@@ -5,6 +5,9 @@ import {
   Boxes,
   CalendarDays,
   LineChart,
+  Maximize2,
+  Minimize2,
+  Minus,
   Plus,
   Sparkles,
   TrendingDown,
@@ -12,7 +15,7 @@ import {
 } from 'lucide-react';
 import {Link} from 'react-router';
 
-import {Button, cn, IconTile, Input} from '@grov/ui';
+import {Button, cn, Input} from '@grov/ui';
 
 import {greetingFor} from '../../lib/dashboard/greeting';
 import {useSupport} from '../support';
@@ -35,7 +38,7 @@ export interface AssistantPanelProps {
  * yet (no `core/ai`), so it says so and points to the page that holds the numbers.
  */
 export function AssistantPanel({className}: AssistantPanelProps) {
-  const {messages, ask, close, newConversation} = useAssistant();
+  const {messages, ask, close, newConversation, expanded, setExpanded, minimize} = useAssistant();
   const support = useSupport();
   const [draft, setDraft] = useState('');
   const [now] = useState(() => new Date());
@@ -58,7 +61,13 @@ export function AssistantPanel({className}: AssistantPanelProps) {
   };
 
   return (
-    <div className={cn('flex h-full min-h-0 flex-col bg-surface', className)}>
+    <div
+      className={cn(
+        'mx-auto flex h-full min-h-0 w-full flex-col bg-surface',
+        expanded && 'max-w-3xl',
+        className
+      )}
+    >
       <header className="flex h-14 shrink-0 items-center gap-1 px-3">
         <h2 className="min-w-0 flex-1 truncate px-1 text-body font-bold">
           {messages[0]?.text ?? 'New conversation'}
@@ -71,6 +80,23 @@ export function AssistantPanel({className}: AssistantPanelProps) {
           onClick={newConversation}
         >
           <Plus aria-hidden />
+        </Button>
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          aria-label="Minimize the assistant"
+          onClick={minimize}
+        >
+          <Minus aria-hidden />
+        </Button>
+        <Button
+          size="icon-sm"
+          variant="ghost"
+          aria-label={expanded ? 'Exit full screen' : 'Expand to full screen'}
+          aria-pressed={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? <Minimize2 aria-hidden /> : <Maximize2 aria-hidden />}
         </Button>
         <Button size="icon-sm" variant="ghost" aria-label="Close the assistant" onClick={close}>
           <X aria-hidden />
@@ -125,7 +151,15 @@ export function AssistantPanel({className}: AssistantPanelProps) {
         ) : (
           <div className="grid gap-6">
             <div className="grid justify-items-center gap-3 pt-6 text-center">
-              <IconTile icon={<Sparkles />} size={72} className="rounded-xl" />
+              {/* Decorative: the greeting below carries the meaning. Motion stops under reduced-motion. */}
+              <img
+                src="/illustrations/market-bot.svg"
+                alt=""
+                width={160}
+                height={120}
+                className="h-auto w-40 select-none"
+                draggable={false}
+              />
               <div className="grid gap-0.5">
                 <p className="text-title-sm">{greetingFor(now)}.</p>
                 <p className="text-body-sm text-ink-muted">What are we doing today?</p>

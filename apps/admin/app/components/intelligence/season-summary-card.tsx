@@ -5,7 +5,6 @@ import {CalendarClock, CalendarMinus, CalendarPlus, Leaf} from 'lucide-react';
 import {Skeleton} from '@grov/ui';
 import {cn} from '@grov/ui';
 
-import {greetingFor} from '../../lib/dashboard/greeting';
 import {
   MONTH_LABELS,
   MONTH_NAMES,
@@ -16,7 +15,6 @@ import {DateTimeTile} from './date-time-tile';
 import type {InsightSection} from './insights-sections';
 
 export interface SeasonSummaryCardProps {
-  firstName?: string;
   summary: SeasonSummary;
   /** Month 1–12 in Lagos. */
   month: number;
@@ -62,26 +60,22 @@ const TILES: {
   },
 ];
 
-/** The first thing an admin reads: what this month means for the foods they sell. */
+/** What this month means for the foods we sell: the year at a glance and a count per season group. */
 export function SeasonSummaryCard({
-  firstName,
   summary,
   month,
   loading,
   failed,
   onOpen,
 }: SeasonSummaryCardProps) {
-  const now = new Date();
   return (
     <section className="grid gap-5 rounded-lg border border-line bg-surface p-5">
       <header className="flex items-start gap-3">
         <DateTimeTile />
         <div className="grid gap-1">
-          <h1 className="text-body-lg font-semibold">
-            {greetingFor(now)}
-            {firstName ? ` ${firstName}` : ''}, here’s what {MONTH_NAMES[month - 1]} means for your
-            shelves.
-          </h1>
+          <h2 className="text-body-lg font-semibold">
+            What {MONTH_NAMES[month - 1]} means for your shelves
+          </h2>
           <p className="text-body-sm text-ink-muted" aria-live="polite">
             {failed
               ? 'Couldn’t load your foods’ seasons.'

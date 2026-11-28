@@ -15,7 +15,7 @@ describe('admin nav', () => {
   it('hides pages without permission and drops empty sections', () => {
     const {groups} = visibleNav(holding(PERMISSIONS.STOCK.READ));
     const labels = groups.flatMap(g => g.entries.map(e => e.label));
-    expect(labels).toEqual(['Dashboard', 'Stock']);
+    expect(labels).toEqual(['Dashboard', 'Analytics and reports', 'Stock']);
     const stock = groups[1]?.entries[0];
     expect(stock?.kind === 'section' ? stock.children.map(c => c.label) : []).toEqual([
       'Stock levels',
@@ -27,6 +27,14 @@ describe('admin nav', () => {
       'Stock counts',
       'Locations',
     ]);
+  });
+
+  it('groups Orders and Customers under Sales, and Market intelligence under Commerce', () => {
+    const {groups} = visibleNav(() => true);
+    const labelsOf = (group: string) =>
+      groups.find(g => g.label === group)?.entries.map(e => e.label);
+    expect(labelsOf('Sales')).toEqual(['Orders', 'Customers']);
+    expect(labelsOf('Commerce')).toEqual(['Catalogue', 'Stock', 'Market intelligence']);
   });
 
   it('opens a section on its first visible page', () => {
@@ -43,6 +51,9 @@ describe('admin nav', () => {
     expect(trail?.sections.map(s => s.id)).toEqual(['stores']);
     expect(activeTrail(trails, '/')?.page.label).toBe('Dashboard');
     expect(activeTrail(trails, '/orders/123')?.page.label).toBe('Orders');
+    expect(activeTrail(trails, paths.analytics)?.page.label).toBe('Analytics and reports');
+    expect(activeTrail(trails, paths.customers)?.page.label).toBe('Customers');
+    expect(activeTrail(trails, paths.marketIntelligence)?.page.label).toBe('Market intelligence');
     expect(activeTrail(trails, paths.productIntelligence)?.page.label).toBe('Products');
     expect(activeTrail(trails, paths.productAnalytics)?.sections.map(s => s.id)).toEqual([
       'catalogue',

@@ -3,6 +3,7 @@ import type {ComponentType} from 'react';
 import {
   Apple,
   ArrowLeftRight,
+  BarChart3,
   Boxes,
   CalendarClock,
   ChefHat,
@@ -14,6 +15,7 @@ import {
   History,
   House,
   Layers,
+  LineChart,
   LayoutDashboard,
   ListChecks,
   MapPin,
@@ -31,6 +33,7 @@ import {
   Tractor,
   Truck,
   UsersRound,
+  UserRound,
   Warehouse,
 } from 'lucide-react';
 import {matchPath} from 'react-router';
@@ -84,12 +87,33 @@ export const ADMIN_NAV: NavGroup[] = [
     entries: [
       page({to: paths.dashboard, label: 'Dashboard', icon: LayoutDashboard, end: true}),
       page({
+        to: paths.analytics,
+        label: 'Analytics and reports',
+        icon: BarChart3,
+        requires: {
+          anyOf: [PERMISSIONS.ORDERS.READ, PERMISSIONS.PRODUCTS.READ, PERMISSIONS.STOCK.READ],
+        },
+        keywords: ['analytics', 'reports', 'revenue', 'sales', 'metrics', 'export'],
+      }),
+    ],
+  },
+  {
+    label: 'Sales',
+    entries: [
+      page({
         to: paths.orders,
         label: 'Orders',
         icon: ReceiptText,
         requires: {allOf: [PERMISSIONS.ORDERS.READ]},
         storeScoped: true,
         keywords: ['drops', 'deliveries'],
+      }),
+      page({
+        to: paths.customers,
+        label: 'Customers',
+        icon: UserRound,
+        requires: {allOf: [PERMISSIONS.ORDERS.READ]},
+        keywords: ['shoppers', 'households', 'buyers', 'accounts'],
       }),
     ],
   },
@@ -223,6 +247,13 @@ export const ADMIN_NAV: NavGroup[] = [
             keywords: ['farms', 'vendors', 'sources'],
           }),
         ],
+      }),
+      page({
+        to: paths.marketIntelligence,
+        label: 'Market intelligence',
+        icon: LineChart,
+        requires: {allOf: [PERMISSIONS.PRODUCTS.READ]},
+        keywords: ['commodity', 'prices', 'market signals', 'trends', 'costs'],
       }),
     ],
   },

@@ -11,10 +11,18 @@ export interface AssistantMessage {
 
 interface AssistantState {
   open: boolean;
+  /** Full-screen instead of docked beside the page. */
+  expanded: boolean;
+  /** Tucked into a small floating button; the conversation is kept. */
+  minimized: boolean;
   messages: AssistantMessage[];
   show: () => void;
   close: () => void;
+  /** Opens, restores from minimized, or closes: what the top-bar button does. */
   toggle: () => void;
+  setExpanded: (expanded: boolean) => void;
+  minimize: () => void;
+  restore: () => void;
   /** Adds the question and the assistant's reply, and opens the panel. */
   ask: (question: string) => void;
   newConversation: () => void;
@@ -29,11 +37,29 @@ const AssistantContext = createContext<AssistantState | null>(null);
  */
 export function AssistantProvider({children}: {children: ReactNode}) {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [minimized, setMinimized] = useState(false);
   const [messages, setMessages] = useState<AssistantMessage[]>([]);
 
-  const show = useCallback(() => setOpen(true), []);
-  const close = useCallback(() => setOpen(false), []);
-  const toggle = useCallback(() => setOpen(value => !value), []);
+  const show = useCallback(() => {
+    setOpen(true);
+    setMinimized(false);
+  }, []);
+  const close = useCallback(() => {
+    setOpen(false);
+    setExpanded(false);
+    setMinimized(false);
+  }, []);
+  const minimize = useCallback(() => {
+    setExpanded(false);
+    setMinimized(true);
+  }, []);
+  const restore = useCallback(() => setMinimized(false), []);
+  const toggle = useCallback(() => {
+    if (open && minimized) setMinimized(false);
+    else if (open) close();
+    else show();
+  }, [open, minimized, close, show]);
   const newConversation = useCallback(() => setMessages([]), []);
   const ask = useCallback((question: string) => {
     const text = question.trim();
@@ -45,11 +71,37 @@ export function AssistantProvider({children}: {children: ReactNode}) {
       {id: crypto.randomUUID(), role: 'assistant', text: reply.text, link: reply.link},
     ]);
     setOpen(true);
+    setMinimized(false);
   }, []);
 
   const value = useMemo<AssistantState>(
-    () => ({open, messages, show, close, toggle, ask, newConversation}),
-    [open, messages, show, close, toggle, ask, newConversation]
+    () => ({
+      open,
+      expanded,
+      minimized,
+      messages,
+      show,
+      close,
+      toggle,
+      setExpanded,
+      minimize,
+      restore,
+      ask,
+      newConversation,
+    }),
+    [
+      open,
+      expanded,
+      minimized,
+      messages,
+      show,
+      close,
+      toggle,
+      minimize,
+      restore,
+      ask,
+      newConversation,
+    ]
   );
   return <AssistantContext.Provider value={value}>{children}</AssistantContext.Provider>;
 }

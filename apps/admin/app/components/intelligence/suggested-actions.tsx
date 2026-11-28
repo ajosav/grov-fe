@@ -13,8 +13,8 @@ import {
 } from '@grov/ui';
 
 import {buildSuggestions, type SuggestionKind} from '../../lib/dashboard/suggestions';
+import type {ReportScope} from '../common/use-report-scope';
 import {InsightCard} from './insight-card';
-import type {DashboardScope} from './use-dashboard-scope';
 
 const KIND: Record<
   SuggestionKind,
@@ -25,18 +25,19 @@ const KIND: Record<
 };
 
 export interface SuggestedActionsProps {
-  scope: DashboardScope;
+  scope: ReportScope;
   /** How many to show. The large view shows all of them. */
   limit?: number;
   /** Shown as a card with "View all"; leave out to render the bare list (inside the large view). */
   onViewAll?: () => void;
+  className?: string;
 }
 
 /**
  * What to do next, each with the numbers that led to it. Rules-based today; the assistant will
  * explain them and add its own once AI is on (doc 38). Nothing is applied from here.
  */
-export function SuggestedActions({scope, limit, onViewAll}: SuggestedActionsProps) {
+export function SuggestedActions({scope, limit, onViewAll, className}: SuggestedActionsProps) {
   const base = {
     ...scope.range,
     storeId: scope.storeId,
@@ -117,6 +118,7 @@ export function SuggestedActions({scope, limit, onViewAll}: SuggestedActionsProp
   }
   return (
     <InsightCard
+      className={className}
       title={
         <span className="flex items-center gap-2">
           <Sparkles aria-hidden className="size-4 text-flame" /> Suggested actions
