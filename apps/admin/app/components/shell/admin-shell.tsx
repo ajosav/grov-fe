@@ -11,7 +11,13 @@ import {useFullBleed} from '../../lib/access/route-access';
 import {activeTrail, firstPage, flattenNav, type NavTrail, visibleNav} from '../../lib/shell/nav';
 import {paths} from '../../paths';
 import {sidebarThemeProps, useSidebarTheme} from '../../stores/sidebar-theme';
-import {AskAiButton, AssistantPanel, AssistantProvider, useAssistant} from '../assistant';
+import {
+  AskAiButton,
+  AssistantLauncher,
+  AssistantPanel,
+  AssistantProvider,
+  useAssistant,
+} from '../assistant';
 import {InboxButton, SupportPanel, SupportProvider, useSupport} from '../support';
 import {AdminSidebar} from './admin-sidebar';
 import {CommandMenu} from './command-menu';
@@ -51,8 +57,11 @@ function Frame({children}: {children: ReactNode}) {
   const docked = support.mode === 'docked' && wide && !onSupportPage;
   const sheet = !onSupportPage && (support.mode === 'peek' || (support.mode === 'docked' && !wide));
   // The assistant shares the right rail with the inbox: opening one closes the other.
-  const assistantDocked = assistant.open && wide && !onSupportPage;
-  const assistantSheet = assistant.open && !wide && !onSupportPage;
+  const assistantShown = assistant.open && !assistant.minimized && !onSupportPage;
+  const assistantFull = assistantShown && assistant.expanded;
+  const assistantDocked = assistantShown && !assistant.expanded && wide;
+  const assistantSheet = assistantShown && !assistant.expanded && !wide;
+  const assistantMinimized = assistant.open && assistant.minimized && !onSupportPage;
   const rail = docked || assistantDocked;
   const closeSupport = support.close;
   const closeAssistant = assistant.close;
@@ -165,6 +174,18 @@ function Frame({children}: {children: ReactNode}) {
           <AssistantPanel />
         </aside>
       ) : null}
+
+      <Dialog
+        open={assistantFull}
+        onOpenChange={open => (open ? undefined : assistant.setExpanded(false))}
+      >
+        <DialogContent layout="side" hideClose className="max-w-none gap-0 p-0 sm:rounded-none">
+          <DialogTitle className="sr-only">AI assistant, full screen</DialogTitle>
+          <AssistantPanel />
+        </DialogContent>
+      </Dialog>
+
+      {assistantMinimized ? <AssistantLauncher /> : null}
 
       <Dialog open={assistantSheet} onOpenChange={open => (open ? undefined : assistant.close())}>
         <DialogContent layout="side" hideClose className="max-w-[24rem] gap-0 p-0">

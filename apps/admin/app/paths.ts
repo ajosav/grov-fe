@@ -8,7 +8,9 @@ export const paths = {
   settings: '/settings',
   designSystem: '/design-system',
 
+  analytics: '/analytics',
   orders: '/orders',
+  customers: '/customers',
   support: '/support',
 
   products: '/catalogue/products',
@@ -18,6 +20,8 @@ export const paths = {
   categories: '/catalogue/categories',
   listings: '/catalogue/listings',
   shopperRequests: '/catalogue/requests',
+
+  marketIntelligence: '/market-intelligence',
 
   stockLevels: '/stock/levels',
   /** Under Stock levels, so the breadcrumb and nav stay on Stock levels. */

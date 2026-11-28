@@ -1,14 +1,16 @@
-import {RefreshCw} from 'lucide-react';
+import {useState} from 'react';
+
 import {Link} from 'react-router';
 
-import {useCatalogueAnalytics, useMyStores, useProductAnalyticsRefresh} from '@grov/hooks';
+import {useCatalogueAnalytics} from '@grov/hooks';
 import {errorMessage} from '@grov/shared';
 import {
   Alert,
+  BarList,
   Button,
   formatNaira,
   Panel,
-  PeriodPicker,
+  Segmented,
   Skeleton,
   Sparkline,
   TrendChart,
@@ -23,25 +25,30 @@ import {
 } from '../../lib/catalogue/insight-format';
 import {paths} from '../../paths';
 import {RankedProducts} from '../catalogue/analytics/ranked-products';
-import {StoreFilter} from '../common/store-filter';
+import type {ReportScope} from '../common/use-report-scope';
 import {MetricCard} from './metric-card';
-import type {DashboardScope} from './use-dashboard-scope';
 
 export interface BusinessAnalyticsProps {
-  scope: DashboardScope;
+  scope: ReportScope;
 }
 
 const CHART_HEIGHT = 200;
 
+const BREAKDOWN_OPTIONS = [
+  {value: 'category', label: 'By category'},
+  {value: 'store', label: 'By location'},
+] as const;
+
 /**
  * How the business is doing: sales, orders and shoppers against the previous period of the same
- * length, and which products carry or lose it. The same numbers as product analytics, in brief.
+ * length, where the money comes from, and which products carry or lose it. The page owns the
+ * period and location controls.
  */
 export function BusinessAnalytics({scope}: BusinessAnalyticsProps) {
-  const stores = useMyStores();
   const analytics = useCatalogueAnalytics({...scope.range, storeId: scope.storeId});
-  const {refresh, refreshing} = useProductAnalyticsRefresh();
+  const [breakdown, setBreakdown] = useState<'category' | 'store'>('category');
   const data = analytics.data;
+  const breakdownRows = (breakdown === 'category' ? data?.byCategory : data?.byStore) ?? [];
 
   const revenue = data?.series.map(p => ({x: p.day, value: p.revenue.kobo})) ?? [];
   const orders = data?.series.map(p => ({x: p.day, value: p.orders})) ?? [];
@@ -54,11 +61,11 @@ export function BusinessAnalytics({scope}: BusinessAnalyticsProps) {
       : 'Over base price';
 
   return (
-    <section aria-labelledby="dashboard-analytics-title" className="grid gap-4">
+    <section aria-labelledby="analytics-sales-title" className="grid gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-0.5">
-          <h2 id="dashboard-analytics-title" className="text-title-sm">
-            Analytics
+          <h2 id="analytics-sales-title" className="scroll-mt-20 text-title-sm">
+            Sales
           </h2>
           {data ? (
             <p className="text-body-sm text-ink-muted">
@@ -67,26 +74,6 @@ export function BusinessAnalytics({scope}: BusinessAnalyticsProps) {
               date.
             </p>
           ) : null}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <StoreFilter
-            value={scope.storeId}
-            stores={stores.data?.stores}
-            onChange={scope.setStoreId}
-          />
-          <PeriodPicker value={scope.period} onChange={scope.setPeriod} />
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="Refresh the numbers"
-            disabled={refreshing}
-            onClick={() => void refresh()}
-          >
-            <RefreshCw
-              aria-hidden
-              className={refreshing ? 'animate-spin motion-reduce:animate-none' : undefined}
-            />
-          </Button>
         </div>
       </div>
 
@@ -175,6 +162,34 @@ export function BusinessAnalytics({scope}: BusinessAnalyticsProps) {
               hint={data ? `${formatCount(data.productsSold)} products sold` : undefined}
             />
           </div>
+
+          <Panel
+            title="Where sales come from"
+            actions={
+              <Segmented
+                label="Break revenue down"
+                options={BREAKDOWN_OPTIONS}
+                value={breakdown}
+                onChange={setBreakdown}
+                size="sm"
+              />
+            }
+          >
+            {!data ? (
+              <Skeleton className="h-40" />
+            ) : (
+              <BarList
+                items={breakdownRows.slice(0, 8).map(row => ({
+                  key: row.id,
+                  label: row.name,
+                  value: row.revenue.kobo,
+                  detail: `${formatNaira(row.revenue.kobo)} · ${formatCount(row.orders)} orders`,
+                }))}
+                formatValue={v => formatNaira(v)}
+                empty="No sales in this period."
+              />
+            )}
+          </Panel>
 
           <div className="grid gap-4 lg:grid-cols-2">
             <Panel

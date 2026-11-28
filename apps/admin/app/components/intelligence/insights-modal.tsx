@@ -26,11 +26,11 @@ import {
 import type {SeasonSummary} from '../../lib/dashboard/season';
 import type {StockCover} from '../../lib/dashboard/stock-timeline';
 import {paths} from '../../paths';
+import type {ReportScope} from '../common/use-report-scope';
 import {INSIGHT_SECTIONS, type InsightSection} from './insights-sections';
 import {SeasonCalendar} from './season-calendar';
 import {StockTimelineTable} from './stock-timeline-table';
 import {SuggestedActions} from './suggested-actions';
-import type {DashboardScope} from './use-dashboard-scope';
 
 interface SectionInfo {
   label: string;
@@ -113,7 +113,7 @@ export interface InsightsModalProps {
   section: InsightSection | null;
   onSectionChange: (section: InsightSection) => void;
   onClose: () => void;
-  scope: DashboardScope;
+  scope: ReportScope;
   summary: SeasonSummary;
   month: number;
   covers: StockCover[];

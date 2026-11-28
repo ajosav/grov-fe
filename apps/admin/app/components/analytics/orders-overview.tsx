@@ -1,15 +1,12 @@
-import {RefreshCw} from 'lucide-react';
-
-import {useMyStores, useOrderStats, useProductAnalyticsRefresh} from '@grov/hooks';
+import {useOrderStats} from '@grov/hooks';
 import {errorMessage} from '@grov/shared';
-import {Alert, Button, formatNaira, PeriodPicker, Segmented} from '@grov/ui';
+import {Alert, Button, formatNaira, Segmented} from '@grov/ui';
 
 import {formatCount, longDay} from '../../lib/catalogue/insight-format';
-import {StoreFilter} from '../common/store-filter';
+import type {ReportScope} from '../common/use-report-scope';
 import {MetricCard} from './metric-card';
 import {MealPlanNotice} from './order-filter-notice';
 import {OrderPatternCard} from './order-pattern-card';
-import type {DashboardScope} from './use-dashboard-scope';
 import {itemTypeParam, type OrderTypeFilter, useOrderFilters} from './use-order-filters';
 
 const TYPE_OPTIONS: readonly {value: OrderTypeFilter; label: string}[] = [
@@ -20,17 +17,15 @@ const TYPE_OPTIONS: readonly {value: OrderTypeFilter; label: string}[] = [
 ];
 
 export interface OrdersOverviewProps {
-  scope: DashboardScope;
+  scope: ReportScope;
 }
 
 /**
  * Orders over a date range, by what was bought, then when people order. The period and location
- * are the dashboard's, so Analytics above and Revenue below always cover the same days.
+ * are the page's, so Sales above and Revenue below always cover the same days.
  */
 export function OrdersOverview({scope}: OrdersOverviewProps) {
-  const stores = useMyStores();
   const filters = useOrderFilters();
-  const {refresh, refreshing} = useProductAnalyticsRefresh();
   const mealPlan = filters.type === 'MEAL_PLAN';
   const stats = useOrderStats(
     {
@@ -45,10 +40,10 @@ export function OrdersOverview({scope}: OrdersOverviewProps) {
     data?.byItemType.find(row => row.type === type);
 
   return (
-    <section aria-labelledby="dashboard-orders-title" className="grid gap-4">
+    <section aria-labelledby="analytics-orders-title" className="grid gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="grid gap-0.5">
-          <h2 id="dashboard-orders-title" className="text-title-sm">
+          <h2 id="analytics-orders-title" className="scroll-mt-20 text-title-sm">
             Orders
           </h2>
           {data ? (
@@ -58,26 +53,6 @@ export function OrdersOverview({scope}: OrdersOverviewProps) {
               date. Paid orders only.
             </p>
           ) : null}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <StoreFilter
-            value={scope.storeId}
-            stores={stores.data?.stores}
-            onChange={scope.setStoreId}
-          />
-          <PeriodPicker value={scope.period} onChange={scope.setPeriod} />
-          <Button
-            variant="outline"
-            size="icon-sm"
-            aria-label="Refresh the numbers"
-            disabled={refreshing}
-            onClick={() => void refresh()}
-          >
-            <RefreshCw
-              aria-hidden
-              className={refreshing ? 'animate-spin motion-reduce:animate-none' : undefined}
-            />
-          </Button>
         </div>
       </div>
 

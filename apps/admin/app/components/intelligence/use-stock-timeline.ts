@@ -3,10 +3,10 @@ import {useMemo} from 'react';
 import {useCatalogue} from '@grov/hooks';
 
 import {stockCover} from '../../lib/dashboard/stock-timeline';
-import type {DashboardScope} from './use-dashboard-scope';
+import type {ReportScope} from '../common/use-report-scope';
 
 /** Products by how soon their stock runs out, at the pace they sold over the period. */
-export function useStockTimeline(scope: DashboardScope, enabled = true) {
+export function useStockTimeline(scope: ReportScope, enabled = true) {
   const catalogue = useCatalogue({
     ...scope.range,
     storeId: scope.storeId,

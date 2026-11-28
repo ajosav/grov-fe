@@ -7,7 +7,7 @@ import {
   writePeriod,
 } from '../../lib/catalogue/insight-format';
 
-export interface DashboardScope {
+export interface ReportScope {
   period: PeriodValue;
   /** One store, or every store the admin can see (`undefined`). */
   storeId: string | undefined;
@@ -18,10 +18,11 @@ export interface DashboardScope {
 }
 
 /**
- * The store and period every figure on the dashboard follows. Kept in the URL (same keys as
- * product analytics) so a reload or a shared link shows the same view.
+ * The store and period every figure on a page follows (dashboard, analytics and reports, market
+ * intelligence). Kept in the URL (same keys as product analytics) so a reload or a shared link
+ * shows the same view, and moving between those pages keeps it.
  */
-export function useDashboardScope(): DashboardScope {
+export function useReportScope(): ReportScope {
   const [params, setParams] = useSearchParams();
   const period = readPeriod(params);
   const storeId = params.get('storeId') ?? undefined;

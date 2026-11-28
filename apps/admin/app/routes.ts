@@ -16,7 +16,9 @@ export default [
   route('invite', pg('invite')),
   layout(layoutPg('console-layout'), [
     index(pg('dashboard')),
+    route('analytics', pg('analytics')),
     route('orders', pg('orders/orders')),
+    route('customers', pg('customers/customers')),
     // Support has no sidebar entry: Inbox in the top bar, the panel, or ⌘K.
     route('support', pg('support')),
 
@@ -28,6 +30,8 @@ export default [
     route('catalogue/categories', pg('catalogue/categories')),
     route('catalogue/listings', pg('catalogue/listings')),
     route('catalogue/requests', pg('catalogue/requests')),
+
+    route('market-intelligence', pg('market-intelligence')),
 
     route('stock/levels', pg('stock/levels')),
     route('stock/levels/metrics', pg('stock/metrics')),

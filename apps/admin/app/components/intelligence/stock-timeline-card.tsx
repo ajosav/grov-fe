@@ -18,6 +18,7 @@ export interface StockTimelineCardProps {
   error: unknown;
   onRetry: () => void;
   onViewAll: () => void;
+  className?: string;
 }
 
 /** What to stock, and by when: products by how soon their stock runs out. */
@@ -28,10 +29,16 @@ export function StockTimelineCard({
   error,
   onRetry,
   onViewAll,
+  className,
 }: StockTimelineCardProps) {
   const urgent = covers.filter(c => c.status === 'OUT' || c.status === 'ORDER_NOW').length;
   return (
-    <InsightCard title="What to stock, and when" onViewAll={onViewAll} viewAllLabel="View timeline">
+    <InsightCard
+      className={className}
+      title="What to stock, and when"
+      onViewAll={onViewAll}
+      viewAllLabel="View timeline"
+    >
       {loading ? (
         <div className="grid gap-3">
           <Skeleton className="h-10" />

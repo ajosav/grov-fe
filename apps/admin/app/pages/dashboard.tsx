@@ -2,29 +2,32 @@ import {useMe} from '@grov/hooks';
 import {appConfig, PERMISSIONS} from '@grov/models';
 import {usePermissions} from '@grov/shared';
 
-import {BusinessAnalytics} from '../components/dashboard/business-analytics';
+import {ScopeControls} from '../components/common/scope-controls';
+import {useReportScope} from '../components/common/use-report-scope';
 import {DashboardHero} from '../components/dashboard/dashboard-hero';
-import {DashboardInsights} from '../components/dashboard/dashboard-insights';
-import {OrdersOverview} from '../components/dashboard/orders-overview';
-import {RevenueOverview} from '../components/dashboard/revenue-overview';
-import {useDashboardScope} from '../components/dashboard/use-dashboard-scope';
+import {InventoryHealthCard} from '../components/dashboard/inventory-health-card';
+import {KpiTiles} from '../components/dashboard/kpi-tiles';
+import {PriorityActions} from '../components/dashboard/priority-actions';
+import {SalesTrend} from '../components/dashboard/sales-trend';
+import {SeasonPulseCard} from '../components/dashboard/season-pulse-card';
+import {TopProducts} from '../components/dashboard/top-products';
 import type {Route} from './+types/dashboard';
 
 export const meta: Route.MetaFunction = () => [{title: `Dashboard · ${appConfig.brandName} admin`}];
 
 /**
- * The landing page. First what the season means and what to stock (cards, each with a large "View
- * all"), then how the business is doing, then orders and revenue. Numbers come from what the
- * backend reports today; the assistant, AI explanations and market intelligence (doc 38) arrive
- * with `core/ai` and the data sources. The assistant lives in the shell's "Ask AI" panel.
+ * The landing page, read top to bottom: what needs someone today, the key numbers, how sales are
+ * moving, then best sellers, stock health and the season. Each block summarises a page: the full
+ * figures live in Analytics and reports, the season and suggestions in Market intelligence.
+ * The assistant lives in the shell's "Ask AI" panel.
  */
 export default function Dashboard() {
   const {data: me} = useMe();
   const {can} = usePermissions();
-  const scope = useDashboardScope();
-  const canSeason = can(PERMISSIONS.FOODS.READ);
+  const scope = useReportScope();
   const canCatalogue = can(PERMISSIONS.PRODUCTS.READ);
-  const canOrders = can(PERMISSIONS.ORDERS.READ);
+  const canStock = can(PERMISSIONS.STOCK.READ);
+  const canSeason = can(PERMISSIONS.FOODS.READ);
   const stores = me?.access.admin?.stores;
   const coverage =
     stores === undefined
@@ -32,17 +35,36 @@ export default function Dashboard() {
       : stores === 'ALL'
         ? 'All stores'
         : `${stores.length} ${stores.length === 1 ? 'store' : 'stores'}`;
+  const bottom = [canCatalogue, canStock, canSeason].filter(Boolean).length;
 
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-10">
-      {canSeason ? null : <DashboardHero firstName={me?.firstName} scope={coverage} />}
-      <DashboardInsights scope={scope} firstName={me?.firstName} />
-      {canCatalogue ? <BusinessAnalytics scope={scope} /> : null}
-      {canOrders ? (
-        <>
-          <OrdersOverview scope={scope} />
-          <RevenueOverview scope={scope} />
-        </>
+    <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] gap-6">
+      <DashboardHero
+        firstName={me?.firstName}
+        scope={coverage}
+        actions={
+          canCatalogue || can(PERMISSIONS.ORDERS.READ) ? <ScopeControls scope={scope} /> : null
+        }
+      />
+      <PriorityActions scope={scope} />
+      <KpiTiles scope={scope} />
+      {canCatalogue ? <SalesTrend scope={scope} /> : null}
+      {bottom > 0 ? (
+        <div
+          className={
+            bottom === 1
+              ? 'grid gap-4'
+              : bottom === 2
+                ? 'grid gap-4 lg:grid-cols-2'
+                : 'grid gap-4 lg:grid-cols-2 xl:grid-cols-3'
+          }
+        >
+          {canCatalogue ? <TopProducts scope={scope} /> : null}
+          {canStock ? <InventoryHealthCard /> : null}
+          {canSeason ? (
+            <SeasonPulseCard className={bottom === 3 ? 'lg:col-span-2 xl:col-span-1' : undefined} />
+          ) : null}
+        </div>
       ) : null}
     </div>
   );
