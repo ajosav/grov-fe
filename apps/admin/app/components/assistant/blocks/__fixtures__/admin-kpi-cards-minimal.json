@@ -1,0 +1,17 @@
+{
+  "blockId": "kpi-1",
+  "type": "kpi_cards",
+  "data": {
+    "title": "Operations",
+    "asOf": "2026-11-28T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "items": [
+      {
+        "key": "0",
+        "label": "Products to restock",
+        "value": "2",
+        "change": null
+      }
+    ]
+  }
+}

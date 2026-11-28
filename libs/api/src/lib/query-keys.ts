@@ -128,5 +128,11 @@ export const queryKeys = {
     suppliers: (params: object) => ['admin', 'inventory', 'suppliers', params] as const,
     supplier: (id: string) => ['admin', 'inventory', 'supplier', id] as const,
   },
+  adminAssistant: {
+    all: ['admin', 'assistant'] as const,
+    brief: ['admin', 'assistant', 'brief'] as const,
+    list: (params: object) => ['admin', 'assistant', 'usage', params] as const,
+    detail: (id: string, params: object) => ['admin', 'assistant', 'usage', id, params] as const,
+  },
   // gen:resource:keys
 } as const;

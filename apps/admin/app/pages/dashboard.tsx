@@ -4,6 +4,7 @@ import {usePermissions} from '@grov/shared';
 
 import {ScopeControls} from '../components/common/scope-controls';
 import {useReportScope} from '../components/common/use-report-scope';
+import {DailyBriefCard} from '../components/dashboard/daily-brief-card';
 import {DashboardHero} from '../components/dashboard/dashboard-hero';
 import {InventoryHealthCard} from '../components/dashboard/inventory-health-card';
 import {KpiTiles} from '../components/dashboard/kpi-tiles';
@@ -46,6 +47,7 @@ export default function Dashboard() {
           canCatalogue || can(PERMISSIONS.ORDERS.READ) ? <ScopeControls scope={scope} /> : null
         }
       />
+      <DailyBriefCard />
       <PriorityActions scope={scope} />
       <KpiTiles scope={scope} />
       {canCatalogue ? <SalesTrend scope={scope} /> : null}

@@ -2387,6 +2387,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/store/inventory/batches/{id}/corrections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Corrections made to a received batch, newest first
+         * @description Cost changes are left out without `stock.cost.read`.
+         */
+        get: operations["LedgerAdmin_listCorrections"];
+        put?: never;
+        /**
+         * Correct a received batch: expiry, harvest date, quantity or cost
+         * @description A reason is required and kept with the old and new values. Dates need `stock.receive`. Quantity and cost also need `stock.adjust.approve` (cost also `stock.cost.read`) and write ledger rows: a quantity fix is one ADJUSTMENT on the named location and condition, a cost fix is a new cost layer spread over what remains. Units already sold keep the cost they left at.
+         */
+        post: operations["LedgerAdmin_correctBatch"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/store/stock/{productId}/balances": {
         parameters: {
             query?: never;
@@ -4262,6 +4286,371 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/assistant/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List assistant usage per account */
+        get: operations["AssistantUsageAdmin_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/assistant/usage/{actorId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get assistant usage for an account by day and agent */
+        get: operations["AssistantUsageAdmin_details"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/assistant/brief": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the daily operations brief */
+        get: operations["AssistantTasksAdmin_brief"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create an assistant session; mode "voice" also opens a LiveKit room and returns its token */
+        post: operations["Assistant_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/sessions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read an assistant session and its replay cursor */
+        get: operations["Assistant_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/sessions/socket-tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mint a ticket to start an assistant chat */
+        post: operations["Assistant_startTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/sessions/{id}/socket-tickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Mint a single-use assistant socket ticket */
+        post: operations["Assistant_ticket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The current Afrike terms and whether you accepted them */
+        get: operations["Consent_status"];
+        put?: never;
+        /** Accept the current Afrike terms (text and voice) */
+        post: operations["Consent_accept"];
+        /** Withdraw consent; open Afrike sessions end immediately */
+        delete: operations["Consent_withdraw"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/speech-samples/script": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The phrases to read aloud, the recording terms and your status */
+        get: operations["SpeechSamples_script"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/speech-samples/consent": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Agree to the recording terms (separate opt-in) */
+        post: operations["SpeechSamples_accept"];
+        /** Withdraw your agreement; every recording of yours is deleted */
+        delete: operations["SpeechSamples_withdraw"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/speech-samples": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Upload one recording of a script phrase
+         * @description multipart/form-data: `audio` (the recording; its type is checked from the bytes), `phraseId`, `durationMs`, optional `region` and `ageBand`. Recording a phrase again replaces the earlier take. Needs the recording agreement.
+         */
+        post: operations["SpeechSamples_upload"];
+        /** Delete all of your recordings */
+        delete: operations["SpeechSamples_deleteAll"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/speech-samples/mine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Your recordings, each with a short-lived link */
+        get: operations["SpeechSamples_mine"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/speech-samples/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete one of your recordings */
+        delete: operations["SpeechSamples_deleteOne"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai-credits/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My AI credit balance and allowance */
+        get: operations["AiCredits_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai-credits/me/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** My AI credit ledger */
+        get: operations["AiCredits_ledger"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/ai-credits/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Available AI credit plans */
+        get: operations["AiCredits_plans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/ai-credits/accounts/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI credit account for a shopper */
+        get: operations["AiCreditsAdmin_account"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change shopper AI credit controls */
+        patch: operations["AiCreditsAdmin_update"];
+        trace?: never;
+    };
+    "/v1/admin/ai-credits/accounts/{userId}/grants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Grant or adjust AI credits idempotently */
+        post: operations["AiCreditsAdmin_grant"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/ai-credits/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI credit plans */
+        get: operations["AiCreditsAdmin_plans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/ai-credits/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI model usage and settled credits by day and agent */
+        get: operations["AiCreditsAdmin_usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/ai-credits/plans/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Change an AI credit plan */
+        patch: operations["AiCreditsAdmin_plan"];
         trace?: never;
     };
 }
@@ -6972,7 +7361,6 @@ export interface components {
             productId: string;
             sku: string;
             productName: string;
-            /** @description Unit the quantities are in: g, ml or pcs. */
             baseUnit: string;
             /**
              * Format: uuid
@@ -6999,7 +7387,6 @@ export interface components {
             qtyRemaining: string;
             remainingCost: components["schemas"]["Money"] | null;
             totalCost: components["schemas"]["Money"] | null;
-            /** @description What was paid for the goods alone, as corrected; null without `stock.cost.read`. */
             purchaseCost: components["schemas"]["Money"] | null;
         };
         InventoryBatchDetailEnvelope: {
@@ -7033,6 +7420,67 @@ export interface components {
             qty: string;
             allocatedQty: string;
             cost: components["schemas"]["Money"] | null;
+        };
+        BatchCorrectionListEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["BatchCorrection"][];
+        };
+        BatchCorrection: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            batchId: string;
+            reason: string;
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            actorId: string;
+            actorName: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            changes: {
+                expiresOn?: {
+                    /** Format: date */
+                    from: string | null;
+                    /** Format: date */
+                    to: string | null;
+                };
+                harvestedOn?: {
+                    /** Format: date */
+                    from: string | null;
+                    /** Format: date */
+                    to: string | null;
+                };
+                qty?: {
+                    from: string;
+                    to: string;
+                };
+                purchaseCostKobo?: {
+                    from: number;
+                    to: number;
+                };
+            };
+        };
+        BatchCorrectionEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 201 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["BatchCorrection"];
         };
         BatchBalanceListEnvelope: {
             /** @enum {boolean} */
@@ -7213,7 +7661,6 @@ export interface components {
             productId: string;
             sku: string;
             productName: string;
-            /** @description Unit the quantities are in: g, ml or pcs. */
             baseUnit: string;
             /**
              * Format: uuid
@@ -7321,7 +7768,6 @@ export interface components {
             productId: string;
             sku: string;
             productName: string;
-            /** @description Unit the quantities are in: g, ml or pcs. */
             baseUnit: string;
             /**
              * Format: uuid
@@ -9884,7 +10330,6 @@ export interface components {
             productId: string;
             sku: string;
             productName: string;
-            /** @description Unit the quantities are in: g, ml or pcs. */
             baseUnit: string;
             receivedQty: string;
             acceptedQty: string;
@@ -9920,6 +10365,504 @@ export interface components {
             allocateBy: "WEIGHT" | "VALUE" | "EQUAL";
             note: string | null;
             allocated: boolean;
+        };
+        AssistantUsageListEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantUsageList"];
+        };
+        AssistantUsageList: {
+            items: {
+                turns: number;
+                tasks: number;
+                inputTokens: number;
+                outputTokens: number;
+                costMicroUsd: number | null;
+                costComplete: boolean;
+                /** Format: uuid */
+                actorId: string;
+                name: string | null;
+                /** Format: email */
+                email: string | null;
+                title: string | null;
+                /** Format: date-time */
+                lastUsedAt: string;
+            }[];
+            totals: {
+                turns: number;
+                tasks: number;
+                inputTokens: number;
+                outputTokens: number;
+                costMicroUsd: number | null;
+                costComplete: boolean;
+            };
+            actorCount: number;
+            page: number;
+            pageSize: number;
+        };
+        AssistantUsageDetailsEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantUsageDetails"];
+        };
+        AssistantUsageDetails: {
+            actor: {
+                turns: number;
+                tasks: number;
+                inputTokens: number;
+                outputTokens: number;
+                costMicroUsd: number | null;
+                costComplete: boolean;
+                /** Format: uuid */
+                actorId: string;
+                name: string | null;
+                /** Format: email */
+                email: string | null;
+                title: string | null;
+                /** Format: date-time */
+                lastUsedAt: string;
+            };
+            daily: {
+                /** Format: date */
+                day: string;
+                turns: number;
+                tasks: number;
+                tokens: number;
+                costMicroUsd: number | null;
+            }[];
+            byAgent: {
+                agent: string;
+                /** @enum {string} */
+                kind: "turn" | "task";
+                calls: number;
+                tokens: number;
+                costMicroUsd: number | null;
+            }[];
+        };
+        AssistantBriefEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantBrief"];
+        };
+        AssistantBrief: {
+            headline: string;
+            points: string[];
+            /** Format: date-time */
+            asOf: string;
+            /** @enum {string} */
+            status: "completed" | "fallback";
+            cached: boolean;
+        };
+        /** @default {} */
+        CreateAssistantSessionRequest: {
+            /**
+             * @default text
+             * @enum {string}
+             */
+            mode: "text" | "voice";
+        };
+        AssistantSessionSnapshot: {
+            /** Format: uuid */
+            sessionId: string;
+            seq: number;
+            latestTurn: {
+                /** Format: uuid */
+                turnId: string;
+                clientMessageId: string;
+                /** @enum {string} */
+                status: "RUNNING" | "COMPLETED" | "CANCELLED" | "INTERRUPTED";
+                text?: string;
+            } | null;
+        };
+        AssistantVoiceSession: {
+            /** Format: uuid */
+            sessionId: string;
+            livekitUrl: string;
+            token: string;
+        };
+        AssistantSessionSnapshotEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantSessionSnapshot"];
+        };
+        AssistantSocketTicketEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 201 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantSocketTicket"];
+        };
+        AssistantSocketTicket: {
+            ticket: string;
+            expiresInMs: number;
+        };
+        AssistantConsentStatusEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantConsentStatus"];
+        };
+        AssistantConsentStatus: {
+            version: string;
+            text: string;
+            accepted: boolean;
+            /** Format: date-time */
+            acceptedAt: string | null;
+        };
+        AcceptAssistantConsentRequest: {
+            version: string;
+            /**
+             * @default text
+             * @enum {string}
+             */
+            channel: "text" | "voice";
+            appVersion?: string;
+        };
+        SpeechSampleScriptEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["SpeechSampleScript"];
+        };
+        SpeechSampleScript: {
+            scriptId: string;
+            consent: {
+                version: string;
+                text: string;
+                accepted: boolean;
+                /** Format: date-time */
+                acceptedAt: string | null;
+            };
+            phrases: {
+                phraseId: string;
+                text: string;
+            }[];
+            limits: {
+                maxBytes: number;
+                maxDurationMs: number;
+                retentionMonths: number;
+            };
+        };
+        AcceptSpeechSampleConsentRequest: {
+            version: string;
+        };
+        UploadSpeechSampleRequest: {
+            /**
+             * Format: binary
+             * @description The recording (WAV, WebM, Ogg, M4A or MP3), at most 2 MB.
+             */
+            audio?: string;
+            phraseId: string;
+            durationMs: number;
+            region?: string;
+            /** @enum {string} */
+            ageBand?: "18-24" | "25-34" | "35-44" | "45-54" | "55+";
+        };
+        SpeechSampleEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 201 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["SpeechSample"];
+        };
+        SpeechSample: {
+            /** Format: uuid */
+            id: string;
+            phraseId: string;
+            phraseText: string;
+            durationMs: number;
+            contentType: string;
+            region: string | null;
+            ageBand: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: uri */
+            url: string;
+            /** Format: date-time */
+            urlExpiresAt: string;
+        };
+        SpeechSampleListEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["SpeechSample"][];
+        };
+        SpeechSamplesDeletedEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["SpeechSamplesDeleted"];
+        };
+        SpeechSamplesDeleted: {
+            deleted: number;
+        };
+        AiCreditViewEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditView"];
+        };
+        AiCreditView: {
+            balance: number;
+            available: number;
+            /** @enum {string} */
+            mode: "OFF" | "SOFT" | "HARD";
+            allowance: number;
+            /** Format: date-time */
+            resetsAt: string;
+            disabledCapabilities: string[];
+        };
+        AiCreditLedgerPageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditLedgerEntry"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        AiCreditLedgerEntry: {
+            /** Format: uuid */
+            id: string;
+            delta: number;
+            balanceAfter: number;
+            /** @enum {string} */
+            reason: "GRANT" | "PURCHASE" | "SETTLE" | "REFUND" | "EXPIRE" | "ADJUST";
+            capability: string | null;
+            /** Format: uuid */
+            turnId: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        AiCreditPlanListEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditPlan"][];
+        };
+        AiCreditPlan: {
+            code: string;
+            name: string;
+            monthlyAllowance: number;
+            /** @enum {string} */
+            enforcement: "OFF" | "SOFT" | "HARD";
+            overageLimit: number;
+        };
+        AiCreditAdminAccountEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditAdminAccount"];
+        };
+        AiCreditAdminAccount: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            userId: string;
+            planCode: string;
+            allowance: number;
+            balance: number;
+            /** @enum {string} */
+            enforcement: "OFF" | "SOFT" | "HARD";
+            overageLimit: number;
+            disabledCapabilities: string[];
+            aiEnabled: boolean;
+            /** Format: date-time */
+            periodStart: string;
+            /** Format: date-time */
+            periodEnd: string;
+            version: number;
+        };
+        AiCreditUsageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditUsage"];
+        };
+        AiCreditUsage: {
+            model: {
+                day: string;
+                agent: string;
+                runs: number;
+                inputTokens: number;
+                outputTokens: number;
+            }[];
+            credits: {
+                day: string;
+                agent: string;
+                credits: number;
+            }[];
+        };
+        AiCreditPlanEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AiCreditPlan"];
+        };
+        AssistantAdminScreenLink: {
+            /** @enum {string} */
+            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+            params: {
+                [key: string]: string;
+            };
+        };
+        AssistantAdminChart: {
+            blockId: string;
+            /** @enum {string} */
+            type: "chart";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                /** @enum {string} */
+                kind: "line" | "bar";
+                valueLabel: string;
+                points: {
+                    label: string;
+                    value: number;
+                    display: string;
+                }[];
+            };
+        };
+        AssistantAdminDataTable: {
+            blockId: string;
+            /** @enum {string} */
+            type: "data_table";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                columns: {
+                    key: string;
+                    label: string;
+                    /** @enum {string} */
+                    align: "start" | "end";
+                }[];
+                rows: {
+                    ref: string | null;
+                    cells: {
+                        [key: string]: string;
+                    };
+                    screen: {
+                        /** @enum {string} */
+                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                        params: {
+                            [key: string]: string;
+                        };
+                    } | null;
+                }[];
+                total: number;
+                hasMore: boolean;
+                viewAll: {
+                    /** @enum {string} */
+                    screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                    params: {
+                        [key: string]: string;
+                    };
+                } | null;
+            };
+        };
+        AssistantAdminKpiCards: {
+            blockId: string;
+            /** @enum {string} */
+            type: "kpi_cards";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                items: {
+                    key: string;
+                    label: string;
+                    value: string;
+                    change: {
+                        display: string;
+                        /** @enum {string} */
+                        direction: "up" | "down" | "flat";
+                    } | null;
+                }[];
+            };
+        };
+        AssistantActionsEvent: {
+            actions: {
+                /** Format: uuid */
+                actionId: string;
+                label: string;
+                /** @enum {string} */
+                kind: "reply" | "execute" | "navigate";
+                refs: (string)[];
+                screen?: {
+                    /** @enum {string} */
+                    screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                    params: {
+                        [key: string]: string;
+                    };
+                };
+            }[];
+        };
+        AssistantNotice: {
+            blockId: string;
+            /** @enum {string} */
+            type: "notice";
+            data: {
+                /** @enum {string} */
+                variant: "credits" | "error" | "busy" | "permission" | "info";
+                text: string;
+            };
+        };
+        AssistantMessageSegment: {
+            text: string;
+            refs: string[];
         };
     };
     responses: never;
@@ -16226,6 +17169,11 @@ export interface operations {
                     kind: string;
                     /** @example images/products/bags-of-rice-1792958412345.jpg */
                     filePath: string;
+                    /**
+                     * Format: uuid
+                     * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                     */
+                    storeId?: string;
                     /** @default false */
                     dryRun?: boolean;
                 };
@@ -17258,6 +18206,106 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InventoryBatchDetailEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    LedgerAdmin_listCorrections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchCorrectionListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    LedgerAdmin_correctBatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    reason: string;
+                    /** Format: date */
+                    expiresOn?: string | null;
+                    /** Format: date */
+                    harvestedOn?: string | null;
+                    /** @example 12.500 */
+                    qtyReceived?: string;
+                    purchaseCostKobo?: number;
+                    /**
+                     * Format: uuid
+                     * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                     */
+                    locationId?: string;
+                    /** @enum {string} */
+                    status?: "AVAILABLE" | "QUARANTINED" | "DAMAGED" | "SPOILED" | "EXPIRED" | "RETURNED" | "PROCESSING";
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BatchCorrectionEnvelope"];
                 };
             };
             /** @description Client error */
@@ -22747,6 +23795,1079 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["GoodsReceivedNoteEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AssistantUsageAdmin_list: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                actorType?: "ADMIN" | "APP";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantUsageListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AssistantUsageAdmin_details: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+                actorType?: "ADMIN" | "APP";
+            };
+            header?: never;
+            path: {
+                actorId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantUsageDetailsEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AssistantTasksAdmin_brief: {
+        parameters: {
+            query?: {
+                refresh?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantBriefEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Assistant_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateAssistantSessionRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        status: true;
+                        /** @example 201 */
+                        statusCode: number;
+                        /** @example Success */
+                        message: string;
+                        data: components["schemas"]["AssistantSessionSnapshot"] | components["schemas"]["AssistantVoiceSession"];
+                    };
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Assistant_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantSessionSnapshotEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Assistant_startTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantSocketTicketEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Assistant_ticket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantSocketTicketEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Consent_status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConsentStatusEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Consent_accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptAssistantConsentRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConsentStatusEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Consent_withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConsentStatusEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_script: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSampleScriptEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AcceptSpeechSampleConsentRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSampleScriptEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSampleScriptEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["UploadSpeechSampleRequest"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSampleEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_deleteAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSamplesDeletedEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_mine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpeechSampleListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    SpeechSamples_deleteOne: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCredits_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditViewEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCredits_ledger: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditLedgerPageEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCredits_plans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditPlanListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_account: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditAdminAccountEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    enforcement?: "OFF" | "SOFT" | "HARD";
+                    allowance?: number;
+                    overageLimit?: number;
+                    disabledCapabilities?: string[];
+                    aiEnabled?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditAdminAccountEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_grant: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    delta: number;
+                    /** @enum {string} */
+                    reason: "GRANT" | "ADJUST";
+                    description: string;
+                    /** Format: uuid */
+                    idempotencyKey: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditAdminAccountEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_plans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditPlanListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_usage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditUsageEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    AiCreditsAdmin_plan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name?: string;
+                    monthlyAllowance?: number;
+                    /** @enum {string} */
+                    enforcement?: "OFF" | "SOFT" | "HARD";
+                    overageLimit?: number;
+                    enabled?: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiCreditPlanEnvelope"];
                 };
             };
             /** @description Client error */

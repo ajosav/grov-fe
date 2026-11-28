@@ -15,11 +15,15 @@ import {
 } from 'lucide-react';
 import {Link} from 'react-router';
 
+import {PERMISSIONS} from '@grov/models';
+import {usePermissions} from '@grov/shared';
 import {Button, cn, Input} from '@grov/ui';
 
+import {adminAssistantPath} from '../../lib/assistant/screens';
 import {greetingFor} from '../../lib/dashboard/greeting';
 import {useSupport} from '../support';
 import {useAssistant} from './assistant-context';
+import {AssistantBlock} from './blocks';
 
 /** Starting points from the plan's assistant (doc 38 §8), each answered from the store's own data. */
 const STARTERS = [
@@ -33,17 +37,29 @@ export interface AssistantPanelProps {
   className?: string;
 }
 
-/**
- * The AI assistant: a conversation with starting points, docked beside the page. It cannot answer
- * yet (no `core/ai`), so it says so and points to the page that holds the numbers.
- */
 export function AssistantPanel({className}: AssistantPanelProps) {
-  const {messages, ask, close, newConversation, expanded, setExpanded, minimize} = useAssistant();
+  const {
+    messages,
+    ask,
+    close,
+    newConversation,
+    expanded,
+    setExpanded,
+    minimize,
+    thinking,
+    canStop,
+    stop,
+    follow,
+  } = useAssistant();
+  const {access, can} = usePermissions();
+  const starters = can(PERMISSIONS.STOCK.COST_READ)
+    ? STARTERS
+    : STARTERS.filter(item => item.title !== 'Margins');
   const support = useSupport();
   const [draft, setDraft] = useState('');
   const [now] = useState(() => new Date());
   const inputRef = useRef<HTMLInputElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLLIElement>(null);
   const started = messages.length > 0;
 
   useEffect(() => {
@@ -55,7 +71,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!draft.trim()) return;
+    if (!draft.trim() || thinking) return;
     ask(draft);
     setDraft('');
   };
@@ -136,17 +152,51 @@ export function AssistantPanel({className}: AssistantPanelProps) {
                     <Sparkles />
                   </span>
                   <div className="grid min-w-0 flex-1 justify-items-start gap-2">
-                    <p className="text-body-sm">{message.text}</p>
-                    {message.link ? (
-                      <Button asChild size="sm" variant="outline">
-                        <Link to={message.link.to}>{message.link.label}</Link>
-                      </Button>
+                    {message.blocks?.map(block => (
+                      <AssistantBlock key={block.blockId} block={block} />
+                    ))}
+                    {message.text &&
+                    !message.blocks?.some(
+                      block => block.type === 'notice' && block.data.text === message.text
+                    ) ? (
+                      <p className="text-body-sm">{message.text}</p>
                     ) : null}
+                    {message.actions?.map(action => {
+                      const to =
+                        action.kind === 'navigate' && action.screen
+                          ? adminAssistantPath(action.screen, access)
+                          : undefined;
+                      if (to)
+                        return (
+                          <Button key={action.actionId} asChild size="sm" variant="outline">
+                            <Link to={to}>{action.label}</Link>
+                          </Button>
+                        );
+                      return action.kind === 'reply' ? (
+                        <Button
+                          key={action.actionId}
+                          size="sm"
+                          variant="outline"
+                          disabled={thinking}
+                          onClick={() => follow(action)}
+                        >
+                          {action.label}
+                        </Button>
+                      ) : null;
+                    })}
                   </div>
                 </li>
               )
             )}
-            <div ref={endRef} />
+            {thinking ? (
+              <li className="flex items-center justify-between gap-2 px-2 text-body-sm text-ink-muted">
+                <span role="status">Thinking…</span>
+                <Button size="sm" variant="ghost" onClick={stop} disabled={!canStop}>
+                  Stop
+                </Button>
+              </li>
+            ) : null}
+            <li ref={endRef} />
           </ol>
         ) : (
           <div className="grid gap-6">
@@ -166,7 +216,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
               </div>
             </div>
             <ul className="grid gap-2">
-              {STARTERS.map(({icon: Icon, title, question}) => (
+              {starters.map(({icon: Icon, title, question}) => (
                 <li key={title}>
                   <button
                     type="button"
@@ -195,8 +245,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
 
       <div className="grid shrink-0 gap-2 p-3">
         <p className="rounded-lg bg-surface-sunken px-3 py-2 text-chip font-normal text-ink-muted">
-          The assistant isn’t switched on yet. Your questions stay in this window and nothing is
-          sent anywhere.
+          Afrike answers from the data you can see in the admin.
         </p>
         <form onSubmit={submit} className="flex items-center gap-2">
           <Input
@@ -204,9 +253,10 @@ export function AssistantPanel({className}: AssistantPanelProps) {
             aria-label="Ask the assistant"
             placeholder="Ask about sales, stock or prices"
             value={draft}
+            maxLength={4096}
             onChange={event => setDraft(event.target.value)}
           />
-          <Button type="submit" size="icon" aria-label="Send" disabled={!draft.trim()}>
+          <Button type="submit" size="icon" aria-label="Send" disabled={!draft.trim() || thinking}>
             <ArrowUp aria-hidden />
           </Button>
         </form>

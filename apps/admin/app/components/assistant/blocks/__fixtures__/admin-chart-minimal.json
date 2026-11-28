@@ -1,0 +1,23 @@
+{
+  "blockId": "chart-1",
+  "type": "chart",
+  "data": {
+    "title": "Operations",
+    "asOf": "2026-11-28T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "kind": "bar",
+    "valueLabel": "Orders",
+    "points": [
+      {
+        "label": "Day 1",
+        "value": 3,
+        "display": "3"
+      },
+      {
+        "label": "Day 2",
+        "value": 4,
+        "display": "4"
+      }
+    ]
+  }
+}
