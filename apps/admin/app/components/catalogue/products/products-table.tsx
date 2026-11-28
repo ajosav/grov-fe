@@ -194,9 +194,7 @@ export function ProductsTable({
                 <div className="tabular">
                   {row.availableQty === null ? '—' : formatQty(row.availableQty, row.baseUnit)}
                 </div>
-                {row.stockState !== 'IN_STOCK' ? (
-                  <StockStateBadge state={row.stockState} />
-                ) : null}
+                {row.stockState !== 'IN_STOCK' ? <StockStateBadge state={row.stockState} /> : null}
               </TableCell>
             ) : null}
             {show('sold') ? (

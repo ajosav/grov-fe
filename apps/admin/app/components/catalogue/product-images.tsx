@@ -145,7 +145,7 @@ export function ProductImages({paths, onChange, disabled}: ProductImagesProps) {
         />
       ) : null}
 
-      { room <= 0 ? (
+      {room <= 0 ? (
         <p className="text-body-sm text-ink-muted">
           A product holds up to {MAX_PRODUCT_IMAGES} photos. Remove one to add another.
         </p>

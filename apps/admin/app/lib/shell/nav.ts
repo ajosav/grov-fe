@@ -15,8 +15,8 @@ import {
   History,
   House,
   Layers,
-  LineChart,
   LayoutDashboard,
+  LineChart,
   ListChecks,
   MapPin,
   MapPinned,
@@ -32,8 +32,8 @@ import {
   Store,
   Tractor,
   Truck,
-  UsersRound,
   UserRound,
+  UsersRound,
   Warehouse,
 } from 'lucide-react';
 import {matchPath} from 'react-router';
