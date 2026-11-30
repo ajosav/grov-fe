@@ -35,6 +35,115 @@
 }
 
 /*
+ * Attention motion. The console is read for hours, so motion only marks what
+ * changed or what needs someone, and every effect runs a fixed number of times.
+ * - row-in: the "Needs your attention" rows arrive as a list (stagger capped).
+ * - settle: a figure comes into focus when its data lands or changes.
+ * - ping: one ring, twice, from an urgent or new thing; then it is still.
+ *   Colour follows `--ping` (defaults to the text colour).
+ * - bump: a count that just grew.
+ * - page-in: route change, opacity only.
+ */
+@keyframes admin-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes admin-settle {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes admin-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes admin-bump {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes admin-page-in {
+  from {
+    opacity: 0;
+  }
+}
+.admin-row-in {
+  animation: admin-row-in var(--duration-state) var(--ease-emphasized) both;
+}
+.admin-row-in:nth-child(2) {
+  animation-delay: 40ms;
+}
+.admin-row-in:nth-child(3) {
+  animation-delay: 80ms;
+}
+.admin-row-in:nth-child(4) {
+  animation-delay: 120ms;
+}
+.admin-row-in:nth-child(n + 5) {
+  animation-delay: 160ms;
+}
+.admin-settle {
+  animation: admin-settle var(--duration-state) var(--ease-emphasized) both;
+}
+.admin-bump {
+  animation: admin-bump var(--duration-state) var(--ease-emphasized) both;
+}
+.admin-page-in {
+  animation: admin-page-in 160ms var(--ease-out) both;
+}
+.admin-ping {
+  position: relative;
+}
+.admin-ping::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--ping, currentColor);
+  opacity: 0;
+  pointer-events: none;
+  animation: admin-ping 1100ms var(--ease-emphasized) 320ms 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the fades that say something arrived; drop the movement and the rings. */
+  .admin-row-in,
+  .admin-settle,
+  .admin-bump {
+    animation-name: grov-fade;
+  }
+  .admin-ping::after {
+    animation: none;
+  }
+}
+
+/*
  * Admin type scale. The console is a desktop, mouse-first tool read for hours,
  * so it runs one step denser than the customer app: 14px regular body, weight
  * for hierarchy only (600 for names and the active item), and tighter titles.

@@ -308,8 +308,9 @@ export function SegmentBar({segments, className}: {segments: Segment[]; classNam
         aria-label={segments.map(s => `${s.label} ${s.value}`).join(', ')}
         className="flex h-2.5 overflow-hidden rounded-pill bg-surface-sunken"
       >
-        {total > 0
-          ? segments
+        {total > 0 ? (
+          <span className="anim-reveal-x flex h-full w-full">
+            {segments
               .filter(segment => segment.value > 0)
               .map(segment => (
                 <span
@@ -317,8 +318,9 @@ export function SegmentBar({segments, className}: {segments: Segment[]; classNam
                   className={cn('h-full', DOT[segment.tone])}
                   style={{width: `${(segment.value / total) * 100}%`}}
                 />
-              ))
-          : null}
+              ))}
+          </span>
+        ) : null}
       </div>
       <ul className="flex flex-wrap gap-x-3 gap-y-1 text-chip text-ink-muted">
         {segments.map(segment => (

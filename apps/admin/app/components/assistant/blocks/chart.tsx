@@ -1,12 +1,15 @@
 import type {AssistantAdminChart} from '@grov/models';
-import {ColumnChart, TrendChart} from '@grov/ui';
+import {ColumnChart, formatNaira, TrendChart} from '@grov/ui';
 
 import {BlockSurface} from './block-surface';
 
 export function AssistantChart({block}: {block: AssistantAdminChart}) {
   const {title, scope, asOf, kind, points, valueLabel} = block.data;
+  // Format from the unit, not by finding the point with the same value: two days with the same
+  // number would otherwise share one label. Money points carry naira as their value.
+  const money = points.some(point => point.display.trim().startsWith('₦'));
   const formatValue = (value: number) =>
-    points.find(point => point.value === value)?.display ?? value.toLocaleString('en-NG');
+    money ? formatNaira(Math.round(value * 100)) : value.toLocaleString('en-NG');
   const props = {
     points: points.map((point, i) => ({x: String(i), value: point.value})),
     label: valueLabel,

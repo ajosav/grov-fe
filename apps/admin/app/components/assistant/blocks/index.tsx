@@ -1,6 +1,7 @@
 import type {AdminAssistantBlock} from '../assistant-context';
-import {DataTable} from './assistant-data-table';
+import {AssistantDataTable} from './assistant-data-table';
 import {AssistantChart} from './chart';
+import {InsightsBlock} from './insights';
 import {KpiCards} from './kpi-cards';
 import {AssistantNoticeBlock} from './notice';
 
@@ -9,9 +10,11 @@ export function AssistantBlock({block}: {block: AdminAssistantBlock}) {
     case 'chart':
       return <AssistantChart block={block} />;
     case 'data_table':
-      return <DataTable block={block} />;
+      return <AssistantDataTable block={block} />;
     case 'kpi_cards':
       return <KpiCards block={block} />;
+    case 'insights':
+      return <InsightsBlock block={block} />;
     case 'notice':
       return <AssistantNoticeBlock block={block} />;
     default:

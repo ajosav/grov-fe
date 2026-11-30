@@ -1,0 +1,70 @@
+{
+  "blockId": "turn-1:present_insights:1:insights",
+  "type": "insights",
+  "data": {
+    "title": "What I found",
+    "asOf": "2026-11-29T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "summary": "Sales are flat mainly because tatashe kept running out of stock.",
+    "findings": [
+      {
+        "text": "Tatashe was out of stock on 4 of 7 days, against 0 days the week before.",
+        "severity": "high",
+        "evidence": [
+          {
+            "id": "e2",
+            "label": "Tatashe was out of stock on 4 of 7 days, against 0 days in the period before.",
+            "screen": {
+              "screen": "catalogue.product",
+              "params": {
+                "productId": "01933b6e-0000-7000-8000-000000000001",
+                "tab": "inventory"
+              }
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Tatashe brought in ₦20,000, down from ₦65,000.",
+            "screen": null
+          }
+        ]
+      },
+      {
+        "text": "Ofada rice went up from ₦3,500 to ₦4,200 (+20%) and its sales fell.",
+        "severity": "high",
+        "evidence": [{"id": "e3", "label": "Ofada rice price rise", "screen": null}]
+      },
+      {
+        "text": "Orders went from 101 to 100 (-0.99%).",
+        "severity": "medium",
+        "evidence": [{"id": "e1", "label": "Orders and average order", "screen": null}]
+      },
+      {
+        "text": "Shoppers asked for semo 17 times.",
+        "severity": "low",
+        "evidence": [{"id": "e6", "label": "Shopper requests", "screen": null}]
+      }
+    ],
+    "actions": [
+      {
+        "text": "Restock tatashe and raise its low-stock threshold.",
+        "screen": {"screen": "stock.restock", "params": {}}
+      },
+      {
+        "text": "Review the rice price on its pricing tab.",
+        "screen": {
+          "screen": "catalogue.product",
+          "params": {
+            "productId": "01933b6e-0000-7000-8000-000000000002",
+            "tab": "pricing"
+          }
+        }
+      },
+      {"text": "Consider listing semo.", "screen": null}
+    ],
+    "caveats": [
+      "Market and competitor prices are not available yet.",
+      "Cancelled orders are not included."
+    ]
+  }
+}

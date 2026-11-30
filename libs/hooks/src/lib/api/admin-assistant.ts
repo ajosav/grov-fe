@@ -1,4 +1,10 @@
-import {keepPreviousData, useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
+import {
+  keepPreviousData,
+  useInfiniteQuery,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from '@tanstack/react-query';
 
 import {queryKeys, useApi} from '@grov/api';
 import type {AssistantUsageDetailsQuery, AssistantUsageListQuery} from '@grov/models';
@@ -26,19 +32,34 @@ export function useAssistantTransport() {
   return useApi().adminAssistant;
 }
 
-export function useAdminBrief() {
+/** The signed-in admin's own Afrike conversations (saved for 90 days), newest first. */
+export function useAssistantConversations(enabled = true) {
   const {adminAssistant} = useApi();
-  return useQuery({
-    queryKey: queryKeys.adminAssistant.brief,
-    queryFn: () => adminAssistant.brief(),
+  return useInfiniteQuery({
+    queryKey: queryKeys.adminAssistant.conversations,
+    queryFn: ({pageParam}) => adminAssistant.assistantConversations(pageParam),
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: last => last.nextCursor,
+    // Saved by a background job after each reply: always re-read when the list opens.
+    refetchOnMount: 'always',
+    enabled,
   });
 }
 
-export function useRefreshAdminBrief() {
+export function useAssistantConversation(id: string | undefined) {
+  const {adminAssistant} = useApi();
+  return useQuery({
+    queryKey: queryKeys.adminAssistant.conversation(id ?? ''),
+    queryFn: () => adminAssistant.assistantConversation(id ?? ''),
+    enabled: Boolean(id),
+  });
+}
+
+export function useDeleteAssistantConversation() {
   const {adminAssistant} = useApi();
   const client = useQueryClient();
   return useMutation({
-    mutationFn: () => adminAssistant.brief(true),
-    onSuccess: brief => client.setQueryData(queryKeys.adminAssistant.brief, brief),
+    mutationFn: (id: string) => adminAssistant.deleteAssistantConversation(id),
+    onSettled: () => client.invalidateQueries({queryKey: queryKeys.adminAssistant.conversations}),
   });
 }

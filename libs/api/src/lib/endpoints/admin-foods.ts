@@ -1,4 +1,4 @@
-import type {Food, FoodProduct, FoodStatus} from '@grov/models';
+import type {Food, FoodProduct, FoodSeasonSummary, FoodStatus} from '@grov/models';
 
 import type {ApiClient} from '../client';
 
@@ -20,6 +20,12 @@ export function adminFoodsApi(client: ApiClient) {
     list: (params: FoodListParams = {}) =>
       client.requestEnvelope<Food[]>({method: 'get', url: '/v1/admin/foods', params}),
     get: (foodId: string) => client.request<Food>({method: 'get', url: url(foodId)}),
+    /** Active foods with their season months, in one read for the dashboard. */
+    seasonSummary: () =>
+      client.request<FoodSeasonSummary>({
+        method: 'get',
+        url: '/v1/admin/foods/season-summary',
+      }),
     /** The products that supply a food, in brand order. */
     products: (foodId: string) =>
       client.request<FoodProduct[]>({method: 'get', url: `${url(foodId)}/products`}),

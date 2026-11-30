@@ -40,6 +40,10 @@ describe('assistant blocks', () => {
     if (block.type === 'kpi_cards')
       expect(screen.getByText(block.data.items[0]?.label ?? '')).toBeInTheDocument();
     if (block.type === 'chart') expect(screen.getByRole('table')).toBeInTheDocument();
+    if (block.type === 'insights') {
+      expect(screen.getByText(block.data.summary)).toBeInTheDocument();
+      expect(screen.getAllByLabelText('Evidence')).toHaveLength(block.data.findings.length);
+    }
   });
 
   it.each(navigations)('filters navigation in %s against current access', (_file, fixture) => {
@@ -54,5 +58,18 @@ describe('assistant blocks', () => {
         admin: {permissions: ['stock.read'], roles: [], stores: 'ALL'},
       })
     ).toBe('/stock/restock');
+  });
+  it('links a saved draft to its receipt in Goods received', () => {
+    expect(
+      adminAssistantPath(
+        {screen: 'stock.grns', params: {status: 'DRAFT', grnId: 'receipt-id'}},
+        {
+          version: 1,
+          audiences: ['admin'],
+          memberships: [],
+          admin: {permissions: ['stock.read'], roles: [], stores: 'ALL'},
+        }
+      )
+    ).toBe('/stock/goods-received?status=DRAFT&grnId=receipt-id');
   });
 });

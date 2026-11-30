@@ -1,4 +1,4 @@
-import {type AssistantFrame, AssistantSocket, assistantSocketUrl} from './socket';
+import {type AssistantFrame, AssistantSocket, assistantSocketUrl, streamEvent} from './socket';
 
 class FakeSocket extends EventTarget {
   static instances: FakeSocket[] = [];
@@ -26,9 +26,9 @@ class FakeSocket extends EventTarget {
     this.dispatchEvent(new MessageEvent('message', {data: JSON.stringify(data)}));
   }
 
-  close(code = 1000) {
+  close(code = 1000, reason = '') {
     this.readyState = 3;
-    this.dispatchEvent(new CloseEvent('close', {code}));
+    this.dispatchEvent(new CloseEvent('close', {code, reason}));
   }
 }
 
@@ -133,10 +133,57 @@ describe('AssistantSocket', () => {
     socket.dispose();
   });
 
+  it('reconnects with a fresh ticket when the login behind the ticket expires', async () => {
+    vi.useFakeTimers();
+    const {socket, get, listeners} = fixture();
+    socket.submit('Restock?');
+    await vi.advanceTimersByTimeAsync(0);
+    get().close(1008, 'Authorization expired');
+    await vi.advanceTimersByTimeAsync(500);
+    expect(get(1).protocols).toEqual(['assistant.v1', 'ticket.second']);
+    expect(listeners.error).not.toHaveBeenCalled();
+    socket.dispose();
+  });
+
+  it('retries a network failure while opening, but not a refused session', async () => {
+    vi.useFakeTimers();
+    const {socket, transport, listeners} = fixture();
+    transport.createAssistantSession
+      .mockReset()
+      .mockRejectedValueOnce(new TypeError('Failed to fetch'))
+      .mockResolvedValueOnce(snapshot);
+    socket.submit('Restock?');
+    await vi.advanceTimersByTimeAsync(500);
+    expect(FakeSocket.instances).toHaveLength(1);
+    expect(listeners.error).not.toHaveBeenCalled();
+    socket.dispose();
+
+    const refused = fixture();
+    refused.transport.createAssistantSession
+      .mockReset()
+      .mockRejectedValue(Object.assign(new Error('Forbidden'), {status: 403}));
+    refused.socket.submit('Restock?');
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(refused.transport.createAssistantSession).toHaveBeenCalledOnce();
+    expect(refused.listeners.error).toHaveBeenCalledOnce();
+    refused.socket.dispose();
+  });
+
   it('uses the configured WebSocket host or the API fallback', () => {
     expect(assistantSocketUrl('https://api.example.test', '')).toBe('wss://api.example.test/ai/ws');
     expect(assistantSocketUrl('https://api.example.test', 'wss://ai.example.test/stream')).toBe(
       'wss://ai.example.test/stream'
     );
+  });
+});
+
+describe('streamEvent', () => {
+  it('types turn events by their type and leaves session frames out', () => {
+    const event = streamEvent({
+      type: 'turn.done',
+      data: {status: 'CANCELLED', tier: 0, creditsCharged: 0},
+    });
+    expect(event?.type === 'turn.done' && event.data.status).toBe('CANCELLED');
+    expect(streamEvent({type: 'turn.ack', data: {}})).toBeUndefined();
   });
 });

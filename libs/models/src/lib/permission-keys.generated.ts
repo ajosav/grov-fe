@@ -27,14 +27,6 @@ export const PERMISSIONS = {
     /** View audit logs: See the history of changes made in the admin console, who made them and when */
     LOGS_READ: 'audit.logs.read',
   },
-  FILES: {
-    /** files.private.read: Existing frontend permission */
-    PRIVATE_READ: 'files.private.read',
-    /** files.private.write: Existing frontend permission */
-    PRIVATE_WRITE: 'files.private.write',
-    /** files.public.write: Existing frontend permission */
-    PUBLIC_WRITE: 'files.public.write',
-  },
   FOODS: {
     /** Manage foods: Create and edit foods, confirm allergens, set substitutes and planner availability */
     MANAGE: 'foods.manage',
@@ -125,9 +117,6 @@ export type PermissionKey =
   | 'ai-credits.read'
   | 'assistant.usage.read'
   | 'audit.logs.read'
-  | 'files.private.read'
-  | 'files.private.write'
-  | 'files.public.write'
   | 'foods.manage'
   | 'foods.read'
   | 'meals.manage'

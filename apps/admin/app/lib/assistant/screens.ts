@@ -21,7 +21,7 @@ const SCREENS: Record<ScreenId, {to: string; keys: string[]; requires?: Permissi
   },
   'stock.grns': {
     to: paths.stockGrns,
-    keys: ['status'],
+    keys: ['status', 'grnId'],
     requires: {allOf: [PERMISSIONS.STOCK.READ]},
   },
   'stock.transfers': {
@@ -46,15 +46,15 @@ const SCREENS: Record<ScreenId, {to: string; keys: string[]; requires?: Permissi
   },
 };
 
-const PRODUCT_TAB: Record<string, string> = {
-  performance: 'analytics',
-  stock: 'inventory',
-  pricing: 'pricing',
-  overview: 'overview',
-  analytics: 'analytics',
-  inventory: 'inventory',
-  information: 'information',
-};
+/** The product page's tabs; the backend sends these ids as they are (ADMIN_PRODUCT_TABS). */
+const PRODUCT_TABS = new Set([
+  'overview',
+  'analytics',
+  'inventory',
+  'pricing',
+  'intelligence',
+  'information',
+]);
 
 export function adminAssistantPath(
   link: AssistantAdminScreenLink,
@@ -67,10 +67,7 @@ export function adminAssistantPath(
     const productId = link.params.productId;
     const tab = link.params.tab;
     if (!productId) return;
-    return productPath(
-      productId,
-      tab && Object.hasOwn(PRODUCT_TAB, tab) ? PRODUCT_TAB[tab] : undefined
-    );
+    return productPath(productId, tab && PRODUCT_TABS.has(tab) ? tab : undefined);
   }
 
   const params = new URLSearchParams();

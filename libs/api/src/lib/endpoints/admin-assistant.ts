@@ -1,5 +1,6 @@
 import type {
-  AssistantBrief,
+  AssistantConversation,
+  AssistantConversationSummary,
   AssistantSessionSnapshot,
   AssistantSocketTicket,
   AssistantUsageDetails,
@@ -13,6 +14,7 @@ import type {ApiClient} from '../client';
 
 const sessions = '/v1/assistant/sessions';
 const usage = '/v1/admin/assistant/usage';
+const conversations = '/v1/assistant/conversations';
 
 export function adminAssistantApi(client: ApiClient) {
   return {
@@ -27,12 +29,19 @@ export function adminAssistantApi(client: ApiClient) {
       }),
     assistantSession: (id: string) =>
       client.request<AssistantSessionSnapshot>({method: 'get', url: `${sessions}/${id}`}),
-    brief: (refresh = false) =>
-      client.request<AssistantBrief>({
+    /** The signed-in admin's own past conversations, newest first. */
+    assistantConversations: async (cursor?: string) => {
+      const page = await client.requestEnvelope<AssistantConversationSummary[]>({
         method: 'get',
-        url: '/v1/admin/assistant/brief',
-        params: {refresh: String(refresh)},
-      }),
+        url: conversations,
+        params: {limit: 20, ...(cursor ? {cursor} : {})},
+      });
+      return {items: page.data, nextCursor: page.meta?.nextCursor ?? undefined};
+    },
+    assistantConversation: (id: string) =>
+      client.request<AssistantConversation>({method: 'get', url: `${conversations}/${id}`}),
+    deleteAssistantConversation: (id: string) =>
+      client.request<void>({method: 'delete', url: `${conversations}/${id}`}),
     adminAiUsage: (params: AssistantUsageListQuery) =>
       client.request<AssistantUsageList>({method: 'get', url: usage, params}),
     adminAiUsageFor: (id: string, params: AssistantUsageDetailsQuery) =>

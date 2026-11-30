@@ -77,6 +77,8 @@ export type Allergen = Schemas['Allergen'];
 export type Food = Schemas['Food'];
 export type FoodStatus = Food['status'];
 export type FoodProduct = Schemas['FoodProduct'];
+export type FoodSeasonEntry = Schemas['FoodSeasonEntry'];
+export type FoodSeasonSummary = Schemas['FoodSeasonSummary'];
 export type StoredFile = Schemas['StoredFile'];
 export type FileUrl = Schemas['FileUrl'];
 
@@ -245,18 +247,23 @@ export type AuditFacets = Schemas['AuditFacets'];
 export type AuditFieldChange = Schemas['AuditFieldChange'];
 export type AuditActionKind = AuditLogItem['kind'];
 export type AssistantUsageList = Schemas['AssistantUsageList'];
-export type AssistantBrief = Schemas['AssistantBrief'];
 export type AssistantUsageDetails = Schemas['AssistantUsageDetails'];
 export type AssistantSessionSnapshot = Schemas['AssistantSessionSnapshot'];
+export type AssistantConversationSummary =
+  Schemas['AssistantConversationListEnvelope']['data'][number];
+export type AssistantConversation = Schemas['AssistantConversation'];
+export type AssistantConversationMessage = AssistantConversation['messages'][number];
 export type AssistantSocketTicket = Schemas['AssistantSocketTicket'];
 export type CreateAssistantSessionRequest = Schemas['CreateAssistantSessionRequest'];
 export type AssistantAdminScreenLink = Schemas['AssistantAdminScreenLink'];
 export type AssistantAdminChart = Schemas['AssistantAdminChart'];
 export type AssistantAdminDataTable = Schemas['AssistantAdminDataTable'];
 export type AssistantAdminKpiCards = Schemas['AssistantAdminKpiCards'];
+export type AssistantAdminInsights = Schemas['AssistantAdminInsights'];
 export type AssistantActionsEvent = Schemas['AssistantActionsEvent'];
 export type AssistantNotice = Schemas['AssistantNotice'];
 export type AssistantMessageSegment = Schemas['AssistantMessageSegment'];
+export type AssistantStreamEvent = Schemas['AssistantStreamEvent'];
 export type AssistantUsageListQuery = NonNullable<
   paths['/v1/admin/assistant/usage']['get']['parameters']['query']
 >;

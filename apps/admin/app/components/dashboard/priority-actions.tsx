@@ -26,7 +26,7 @@ import {Badge, Button, cn, formatNaira, Skeleton} from '@grov/ui';
 import {formatCount} from '../../lib/catalogue/insight-format';
 import {paths, productPath} from '../../paths';
 import type {ReportScope} from '../common/use-report-scope';
-import {useSeasonalFoods} from '../intelligence/use-seasonal-foods';
+import type {SeasonalFoods} from '../intelligence/use-seasonal-foods';
 
 type Urgency = 'urgent' | 'todo' | 'review' | 'season';
 
@@ -52,12 +52,14 @@ interface ActionRowProps {
 function ActionRow({urgency, icon, title, detail, to, cta}: ActionRowProps) {
   const {label, tone, well} = URGENCY[urgency];
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:flex-nowrap">
+    <li className="admin-row-in flex flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3.5 sm:flex-nowrap">
       <span
         aria-hidden
         className={cn(
           'flex size-10 shrink-0 items-center justify-center rounded-md [&_svg]:size-5',
-          well
+          well,
+          // The one thing on the page that should catch the eye: rings twice, then rests.
+          urgency === 'urgent' && 'admin-ping'
         )}
       >
         {icon}
@@ -194,8 +196,7 @@ function SalesActions({scope}: {scope: ReportScope}) {
   );
 }
 
-function SeasonActions() {
-  const season = useSeasonalFoods(true);
+function SeasonActions({season}: {season: SeasonalFoods}) {
   if (season.loading) return <RowSkeleton />;
   const {leaving, coming} = season.summary;
   if (leaving.length + coming.length === 0) return null;
@@ -218,6 +219,7 @@ function SeasonActions() {
 
 export interface PriorityActionsProps {
   scope: ReportScope;
+  season: SeasonalFoods;
 }
 
 /**
@@ -225,7 +227,7 @@ export interface PriorityActionsProps {
  * Built from what the backend reports now (stock, receiving, sales, season); nothing is applied
  * from here.
  */
-export function PriorityActions({scope}: PriorityActionsProps) {
+export function PriorityActions({scope, season}: PriorityActionsProps) {
   const {can} = usePermissions();
   const canStock = can(PERMISSIONS.STOCK.READ);
   const canCatalogue = can(PERMISSIONS.PRODUCTS.READ);
@@ -255,9 +257,9 @@ export function PriorityActions({scope}: PriorityActionsProps) {
         {canStock ? <StockActions /> : null}
         {canStock ? <ReceivingActions /> : null}
         {canCatalogue ? <SalesActions scope={scope} /> : null}
-        {canSeason ? <SeasonActions /> : null}
+        {canSeason ? <SeasonActions season={season} /> : null}
       </ul>
-      <p className="flex items-center gap-3 px-4 py-5 text-body-sm text-ink-muted peer-has-[li]:hidden">
+      <p className="admin-settle flex items-center gap-3 px-4 py-5 text-body-sm text-ink-muted peer-has-[li]:hidden">
         <CircleCheck aria-hidden className="size-5 text-leaf-strong" />
         You’re all caught up. Stock, deliveries and sales look steady.
       </p>

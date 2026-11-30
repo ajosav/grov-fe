@@ -7,7 +7,7 @@ import {Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} f
 import {adminAssistantPath} from '../../../lib/assistant/screens';
 import {BlockSurface} from './block-surface';
 
-export function DataTable({block}: {block: AssistantAdminDataTable}) {
+export function AssistantDataTable({block}: {block: AssistantAdminDataTable}) {
   const {title, scope, asOf, columns, rows, total, hasMore, viewAll} = block.data;
   const {access} = usePermissions();
   const all = viewAll ? adminAssistantPath(viewAll, access) : undefined;
@@ -24,7 +24,7 @@ export function DataTable({block}: {block: AssistantAdminDataTable}) {
         ) : undefined
       }
     >
-      <Table>
+      <Table scrollLabel={title}>
         <TableHeader>
           <TableRow>
             {columns.map(column => (

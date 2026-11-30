@@ -14,6 +14,16 @@ export function useFoods(filters: {q?: string} = {}, options: {enabled?: boolean
   });
 }
 
+/** Active foods with their season months, in one read for the dashboard. */
+export function useFoodSeasonSummary(options: {enabled?: boolean} = {}) {
+  const api = useApi();
+  return useQuery({
+    queryKey: queryKeys.adminFoods.seasonSummary,
+    queryFn: () => api.adminFoods.seasonSummary(),
+    enabled: options.enabled ?? true,
+  });
+}
+
 /** One food, to start a product from it. Pass no id to stay idle. */
 export function useFood(foodId: string | null | undefined) {
   const api = useApi();

@@ -9,76 +9,116 @@ import {
   useState,
 } from 'react';
 
+import {useQueryClient} from '@tanstack/react-query';
+
+import {queryKeys} from '@grov/api';
 import {useAssistantTransport} from '@grov/hooks';
 import {
   appConfig,
   type AssistantActionsEvent,
   type AssistantAdminChart,
   type AssistantAdminDataTable,
+  type AssistantAdminInsights,
   type AssistantAdminKpiCards,
   type AssistantNotice,
 } from '@grov/models';
 
-import {type AssistantFrame, AssistantSocket, assistantSocketUrl} from '../../lib/assistant/socket';
+import {addActivity, type AssistantActivity, parseActivity} from '../../lib/assistant/activity';
+import {
+  type AssistantFrame,
+  AssistantSocket,
+  assistantSocketUrl,
+  streamEvent,
+} from '../../lib/assistant/socket';
 
 export type AdminAssistantBlock =
-  AssistantAdminChart | AssistantAdminDataTable | AssistantAdminKpiCards | AssistantNotice;
+  | AssistantAdminChart
+  | AssistantAdminDataTable
+  | AssistantAdminKpiCards
+  | AssistantAdminInsights
+  | AssistantNotice;
 type AssistantAction = AssistantActionsEvent['actions'][number];
 
 export interface AssistantMessage {
   id: string;
   role: 'user' | 'assistant';
   text: string;
+  /** The live status of this reply: steps and reasoning summaries, timed on arrival. */
+  activity?: AssistantActivity;
   blocks?: AdminAssistantBlock[];
   actions?: AssistantAction[];
+  /** The text repeats a notice block of the same reply; only the notice is shown. */
+  noticeOnly?: boolean;
 }
 
-function isBlock(
-  data: Record<string, unknown>
-): data is Record<string, unknown> & AdminAssistantBlock {
-  return (
-    typeof data.blockId === 'string' &&
-    typeof data.data === 'object' &&
-    data.data !== null &&
-    (data.type === 'kpi_cards' ||
-      data.type === 'data_table' ||
-      data.type === 'chart' ||
-      data.type === 'notice')
-  );
+/** Block types this panel draws; others (shopper cards) are skipped. */
+const ADMIN_BLOCK_TYPES = new Set<string>([
+  'kpi_cards',
+  'data_table',
+  'chart',
+  'insights',
+  'notice',
+] satisfies AdminAssistantBlock['type'][]);
+
+function isAdminBlock(block: {type: string}): block is AdminAssistantBlock {
+  return ADMIN_BLOCK_TYPES.has(block.type);
 }
 
 function updateMessage(message: AssistantMessage, frame: AssistantFrame): AssistantMessage {
-  const {data, type} = frame;
-  if (type === 'assistant.message' && typeof data.text === 'string')
-    return {...message, text: [message.text, data.text].filter(Boolean).join(' ')};
-  if (type === 'ui.render' && isBlock(data)) {
-    const blocks = message.blocks ?? [];
-    const replace = blocks.some(block => block.blockId === data.blockId);
-    return {
-      ...message,
-      blocks: replace
-        ? blocks.map(block => (block.blockId === data.blockId ? data : block))
-        : [...blocks, data],
-    };
+  const event = streamEvent(frame);
+  if (!event) return message;
+  switch (event.type) {
+    case 'turn.activity': {
+      // Timed by arrival: the client clock is the one the elapsed counter uses.
+      const entry = parseActivity(event.data, Date.now());
+      if (!entry || !message.activity) return message;
+      return {...message, activity: addActivity(message.activity, entry)};
+    }
+    case 'assistant.message':
+      return {
+        ...message,
+        text: [message.text, event.data.text].filter(Boolean).join(' '),
+        ...(event.data.noticeOnly ? {noticeOnly: true} : {}),
+      };
+    case 'ui.render': {
+      const block = event.data;
+      if (!isAdminBlock(block)) return message;
+      const blocks = message.blocks ?? [];
+      const replace = blocks.some(item => item.blockId === block.blockId);
+      return {
+        ...message,
+        blocks: replace
+          ? blocks.map(item => (item.blockId === block.blockId ? block : item))
+          : [...blocks, block],
+      };
+    }
+    case 'ui.actions':
+      return {...message, actions: event.data.actions};
+    case 'turn.done': {
+      const ended =
+        message.activity && !message.activity.endedAt
+          ? {...message, activity: {...message.activity, endedAt: Date.now()}}
+          : message;
+      if (ended.text) return ended;
+      if (event.data.status === 'CANCELLED') return {...ended, text: 'Stopped.'};
+      if (event.data.status === 'INTERRUPTED')
+        return {...ended, text: 'This reply was interrupted. Try again.'};
+      return ended;
+    }
+    default:
+      return message;
   }
-  if (type === 'ui.actions' && Array.isArray(data.actions))
-    return {...message, actions: data.actions as AssistantAction[]};
-  if (type === 'turn.done' && frame.data.status === 'CANCELLED' && !message.text)
-    return {...message, text: 'Stopped.'};
-  return message;
 }
 
-interface AssistantState {
+/** Where the panel is: changes rarely, so the top bar and launcher re-render rarely. */
+interface AssistantPanelState {
   open: boolean;
   /** Full-screen instead of docked beside the page. */
   expanded: boolean;
   /** Tucked into a small floating button; the conversation is kept. */
   minimized: boolean;
-  messages: AssistantMessage[];
-  thinking: boolean;
-  canStop: boolean;
-  stop: () => void;
-  follow: (action: AssistantAction) => void;
+  /** Questions asked in this conversation (the launcher's badge). */
+  asked: number;
   show: () => void;
   close: () => void;
   /** Opens, restores from minimized, or closes: what the top-bar button does. */
@@ -86,12 +126,22 @@ interface AssistantState {
   setExpanded: (expanded: boolean) => void;
   minimize: () => void;
   restore: () => void;
+}
+
+/** The conversation: changes with every streamed sentence; only the panel reads it. */
+interface AssistantConversationState {
+  messages: AssistantMessage[];
+  thinking: boolean;
+  canStop: boolean;
+  stop: () => void;
+  follow: (action: AssistantAction) => void;
   /** Adds the question and the assistant's reply, and opens the panel. */
   ask: (question: string) => void;
   newConversation: () => void;
 }
 
-const AssistantContext = createContext<AssistantState | null>(null);
+const PanelContext = createContext<AssistantPanelState | null>(null);
+const ConversationContext = createContext<AssistantConversationState | null>(null);
 
 export function AssistantProvider({children}: {children: ReactNode}) {
   const [open, setOpen] = useState(false);
@@ -101,14 +151,27 @@ export function AssistantProvider({children}: {children: ReactNode}) {
   const [thinking, setThinking] = useState(false);
   const [canStop, setCanStop] = useState(false);
   const transport = useAssistantTransport();
+  const queryClient = useQueryClient();
   const connection = useRef<AssistantSocket | null>(null);
-  const active = useRef<{messageId: string; turnId?: string} | null>(null);
+  const active = useRef<{messageId: string; turnId?: string; confirming: boolean} | null>(null);
 
   const finish = useCallback(() => {
+    if (active.current?.confirming) {
+      const keys = [
+        queryKeys.adminProducts.lists,
+        queryKeys.adminCategories.all,
+        queryKeys.adminFoods.all,
+        queryKeys.adminStock.all,
+        queryKeys.adminInventory.all,
+        queryKeys.adminProductAnalytics.all,
+        queryKeys.adminAuditLogs.all,
+      ];
+      void Promise.all(keys.map(queryKey => queryClient.invalidateQueries({queryKey})));
+    }
     active.current = null;
     setThinking(false);
     setCanStop(false);
-  }, []);
+  }, [queryClient]);
 
   const receive = useCallback(
     (frame: AssistantFrame) => {
@@ -116,7 +179,7 @@ export function AssistantProvider({children}: {children: ReactNode}) {
       if (!running) return;
       if (frame.type === 'turn.ack' && frame.data.clientMessageId === running.messageId) {
         running.turnId = frame.turnId;
-        setCanStop(Boolean(frame.turnId));
+        setCanStop(!running.confirming && Boolean(frame.turnId));
       }
       if (
         frame.type === 'turn.error' &&
@@ -154,7 +217,7 @@ export function AssistantProvider({children}: {children: ReactNode}) {
           const latest = snapshot.latestTurn;
           if (!current || latest?.clientMessageId !== current.messageId) return;
           current.turnId = latest.turnId;
-          setCanStop(latest.status === 'RUNNING');
+          setCanStop(!current.confirming && latest.status === 'RUNNING');
           if (latest.status !== 'RUNNING') {
             setMessages(list =>
               list.map(message =>
@@ -182,6 +245,7 @@ export function AssistantProvider({children}: {children: ReactNode}) {
 
   useEffect(() => () => connection.current?.dispose(), []);
   const stop = useCallback(() => {
+    if (active.current?.confirming) return;
     const turnId = active.current?.turnId;
     if (turnId) connection.current?.cancel(turnId);
   }, []);
@@ -213,20 +277,25 @@ export function AssistantProvider({children}: {children: ReactNode}) {
   }, [finish]);
 
   const start = useCallback(
-    (question: string, actionId?: string) => {
+    (question: string, action?: AssistantAction) => {
       const text = question.trim();
       if (!text || active.current) return;
       const messageId = crypto.randomUUID();
-      active.current = {messageId};
+      active.current = {messageId, confirming: action?.kind === 'execute'};
       setMessages(list => [
         ...list,
         {id: crypto.randomUUID(), role: 'user', text},
-        {id: messageId, role: 'assistant', text: ''},
+        {
+          id: messageId,
+          role: 'assistant',
+          text: '',
+          activity: {startedAt: Date.now(), entries: []},
+        },
       ]);
       setThinking(true);
       setOpen(true);
       setMinimized(false);
-      if (actionId) getConnection().action(actionId, messageId);
+      if (action) getConnection().action(action.actionId, messageId);
       else getConnection().submit(text, messageId);
     },
     [getConnection]
@@ -235,53 +304,42 @@ export function AssistantProvider({children}: {children: ReactNode}) {
   const ask = useCallback((question: string) => start(question), [start]);
   const follow = useCallback(
     (action: AssistantAction) => {
-      if (action.kind === 'reply') start(action.label, action.actionId);
+      if (action.kind === 'reply' || action.kind === 'execute') start(action.label, action);
     },
     [start]
   );
 
-  const value = useMemo<AssistantState>(
-    () => ({
-      open,
-      expanded,
-      minimized,
-      messages,
-      thinking,
-      canStop,
-      stop,
-      follow,
-      show,
-      close,
-      toggle,
-      setExpanded,
-      minimize,
-      restore,
-      ask,
-      newConversation,
-    }),
-    [
-      open,
-      expanded,
-      minimized,
-      messages,
-      thinking,
-      canStop,
-      stop,
-      follow,
-      show,
-      close,
-      toggle,
-      minimize,
-      restore,
-      ask,
-      newConversation,
-    ]
+  const asked = useMemo(
+    () => messages.filter(message => message.role === 'user').length,
+    [messages]
   );
-  return <AssistantContext.Provider value={value}>{children}</AssistantContext.Provider>;
+  const panel = useMemo<AssistantPanelState>(
+    () => ({open, expanded, minimized, asked, show, close, toggle, setExpanded, minimize, restore}),
+    [open, expanded, minimized, asked, show, close, toggle, minimize, restore]
+  );
+  const conversation = useMemo<AssistantConversationState>(
+    () => ({messages, thinking, canStop, stop, follow, ask, newConversation}),
+    [messages, thinking, canStop, stop, follow, ask, newConversation]
+  );
+  return (
+    <PanelContext.Provider value={panel}>
+      <ConversationContext.Provider value={conversation}>{children}</ConversationContext.Provider>
+    </PanelContext.Provider>
+  );
 }
 
-export function useAssistant(): AssistantState {
-  const state = useContext(AssistantContext);
-  if (!state) throw new Error('useAssistant needs <AssistantProvider> (the admin console layout).');
+const MISSING = 'needs <AssistantProvider> (the admin console layout).';
+
+/** Panel position and controls. Does not re-render while a reply streams. */
+export function useAssistantPanel(): AssistantPanelState {
+  const state = useContext(PanelContext);
+  if (!state) throw new Error(`useAssistantPanel ${MISSING}`);
+  return state;
+}
+
+/** Messages and turn controls; re-renders with every streamed sentence. */
+export function useAssistantConversation(): AssistantConversationState {
+  const state = useContext(ConversationContext);
+  if (!state) throw new Error(`useAssistantConversation ${MISSING}`);
   return state;
 }

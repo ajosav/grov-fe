@@ -16,7 +16,7 @@ export function Sparkline({values, className}: SparklineProps) {
       aria-hidden
       viewBox="0 0 100 40"
       preserveAspectRatio="none"
-      className={cn('h-10 w-full', className)}
+      className={cn('anim-reveal-x h-10 w-full', className)}
     >
       <path d={`${line.join(' ')} L100,40 L0,40 Z`} className="fill-chart-4 opacity-15" />
       <path

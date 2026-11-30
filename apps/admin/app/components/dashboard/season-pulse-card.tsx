@@ -3,17 +3,17 @@ import {Link} from 'react-router';
 
 import {Badge, Button, cn, Panel, Skeleton} from '@grov/ui';
 
-import {MONTH_LABELS, MONTH_NAMES} from '../../lib/dashboard/season';
+import {MONTH_LABELS, MONTH_NAMES, type SeasonSummary} from '../../lib/dashboard/season';
 import {paths} from '../../paths';
 import type {InsightSection} from '../intelligence/insights-sections';
-import {useSeasonalFoods} from '../intelligence/use-seasonal-foods';
+import type {SeasonalFoods} from '../intelligence/use-seasonal-foods';
 
 const GROUPS: {
   section: InsightSection;
   label: string;
   icon: typeof Leaf;
   well: string;
-  pick: (s: ReturnType<typeof useSeasonalFoods>['summary']) => number;
+  pick: (s: SeasonSummary) => number;
 }[] = [
   {
     section: 'in-season',
@@ -42,11 +42,11 @@ const insightPath = (section: InsightSection) => `${paths.marketIntelligence}?in
 
 export interface SeasonPulseCardProps {
   className?: string;
+  season: SeasonalFoods;
 }
 
 /** The season at a glance, with a way into Market intelligence for the detail. */
-export function SeasonPulseCard({className}: SeasonPulseCardProps) {
-  const season = useSeasonalFoods(true);
+export function SeasonPulseCard({className, season}: SeasonPulseCardProps) {
   const month = season.month;
   return (
     <Panel

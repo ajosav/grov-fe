@@ -1,28 +1,27 @@
-import {useState} from 'react';
+import {type ReactNode, useState} from 'react';
 
 import {BarChart3} from 'lucide-react';
 import {useSearchParams} from 'react-router';
 
 import {useAdminAiUsage, useAdminAiUsageFor} from '@grov/hooks';
-import {appConfig, type AssistantUsageDetailsQuery, PERMISSIONS} from '@grov/models';
+import {appConfig, PERMISSIONS} from '@grov/models';
 import {errorMessage, PageHeader} from '@grov/shared';
 import {
   Alert,
   Button,
   ColumnChart,
+  type ColumnDef,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
   EmptyState,
-  Input,
   Panel,
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
+  periodParams,
+  PeriodPicker,
+  readPeriod,
   Skeleton,
   StatStrip,
   Table,
@@ -31,6 +30,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
+  writePeriod,
 } from '@grov/ui';
 
 import type {AdminRouteHandle} from '../../lib/access/route-access';
@@ -44,48 +44,61 @@ export const handle = {
 export const meta: Route.MetaFunction = () => [{title: `AI usage · ${appConfig.brandName} admin`}];
 
 const date = new Intl.DateTimeFormat('en-NG', {timeZone: 'Africa/Lagos', dateStyle: 'medium'});
-const dayInLagos = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Africa/Lagos',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
 const count = new Intl.NumberFormat('en-NG');
-const day = (value: Date) => value.toISOString().slice(0, 10);
 
-function bounds(period: string, params: URLSearchParams): AssistantUsageDetailsQuery {
-  if (period === 'custom')
-    return {from: params.get('from') || undefined, to: params.get('to') || undefined};
-  const now = dayInLagos.format(new Date());
-  const today = new Date(now + 'T00:00:00Z');
-  const year = today.getUTCFullYear();
-  const month = today.getUTCMonth();
-  if (period === 'this_month') return {from: day(new Date(Date.UTC(year, month, 1))), to: now};
-  if (period === 'last_month')
-    return {
-      from: day(new Date(Date.UTC(year, month - 1, 1))),
-      to: day(new Date(Date.UTC(year, month, 0))),
-    };
-  const start = new Date(today);
-  start.setUTCDate(start.getUTCDate() - (period === '7' ? 6 : 29));
-  return {from: day(start), to: now};
-}
+/** Numbers line up on the right, headers too. */
+const end = (content: ReactNode) => <span className="block text-right tabular">{content}</span>;
+
+type UsageRow = NonNullable<ReturnType<typeof useAdminAiUsage>['data']>['items'][number];
+
+const COLUMNS: ColumnDef<UsageRow, unknown>[] = [
+  {
+    id: 'name',
+    header: 'Name',
+    cell: ({row}) => (
+      <>
+        <span className="font-semibold">
+          {row.original.name ?? row.original.email ?? 'Unknown account'}
+        </span>
+        {row.original.title ? (
+          <p className="text-chip text-ink-muted">{row.original.title}</p>
+        ) : null}
+      </>
+    ),
+  },
+  {id: 'turns', header: () => end('Turns'), cell: ({row}) => end(count.format(row.original.turns))},
+  {id: 'tasks', header: () => end('Tasks'), cell: ({row}) => end(count.format(row.original.tasks))},
+  {
+    id: 'tokens',
+    header: () => end('Tokens'),
+    cell: ({row}) => end(count.format(row.original.inputTokens + row.original.outputTokens)),
+  },
+  {
+    id: 'cost',
+    header: () => end('Cost'),
+    cell: ({row}) => end(formatUsd(row.original.costMicroUsd)),
+  },
+  {
+    id: 'lastUsed',
+    header: () => end('Last used'),
+    cell: ({row}) => end(date.format(new Date(row.original.lastUsedAt))),
+  },
+];
 
 export default function AiUsage() {
   const [params, setParams] = useSearchParams();
   const [actorId, setActorId] = useState<string>();
-  const period = params.get('period') ?? '30';
+  // The same period picker and URL keys as the analytics pages.
+  const period = readPeriod(params);
   const page = Math.min(1_000_000, Math.max(1, Math.floor(Number(params.get('page')) || 1)));
-  const query = bounds(period, params);
+  const query = periodParams(period);
   const usage = useAdminAiUsage({...query, page});
   const details = useAdminAiUsageFor(actorId, query);
   const totals = usage.data?.totals;
-  const update = (key: string, value: string) => {
+  const update = (patch: (next: URLSearchParams) => void) => {
     const next = new URLSearchParams(params);
-    if (value) next.set(key, value);
-    else next.delete(key);
-    if (key !== 'page') next.delete('page');
-    setParams(next);
+    patch(next);
+    setParams(next, {replace: true, preventScrollReset: true});
   };
   return (
     <div className="grid gap-5">
@@ -93,44 +106,16 @@ export default function AiUsage() {
         title="AI usage"
         description="See activity and model costs for each administrator."
       />
-      <div className="flex flex-wrap items-end gap-3">
-        <div className="grid gap-1 text-body-sm">
-          <span id="ai-usage-period">Period</span>
-          <Select value={period} onValueChange={value => update('period', value)}>
-            <SelectTrigger aria-labelledby="ai-usage-period">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="this_month">This month</SelectItem>
-              <SelectItem value="last_month">Last month</SelectItem>
-              <SelectItem value="custom">Custom</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-        {period === 'custom' ? (
-          <>
-            <label htmlFor="ai-usage-from" className="grid gap-1 text-body-sm">
-              From{' '}
-              <Input
-                id="ai-usage-from"
-                type="date"
-                value={params.get('from') ?? ''}
-                onChange={e => update('from', e.target.value)}
-              />
-            </label>
-            <label htmlFor="ai-usage-to" className="grid gap-1 text-body-sm">
-              To{' '}
-              <Input
-                id="ai-usage-to"
-                type="date"
-                value={params.get('to') ?? ''}
-                onChange={e => update('to', e.target.value)}
-              />
-            </label>
-          </>
-        ) : null}
+      <div className="flex flex-wrap items-center gap-2">
+        <PeriodPicker
+          value={period}
+          onChange={value =>
+            update(next => {
+              writePeriod(next, value);
+              next.delete('page');
+            })
+          }
+        />
       </div>
       <StatStrip
         loading={usage.isPending}
@@ -159,64 +144,33 @@ export default function AiUsage() {
         <EmptyState icon={<BarChart3 />} title="No AI usage in this period" />
       ) : (
         <Panel title="Usage by administrator" flush>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Turns</TableHead>
-                <TableHead>Tasks</TableHead>
-                <TableHead>Tokens</TableHead>
-                <TableHead>Cost</TableHead>
-                <TableHead>Last used</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {usage.data.items.map(row => (
-                <TableRow
-                  key={row.actorId}
-                  onClick={() => setActorId(row.actorId)}
-                  className="cursor-pointer"
+          <DataTable
+            columns={COLUMNS}
+            data={usage.data.items}
+            getRowId={row => row.actorId}
+            onRowClick={row => setActorId(row.actorId)}
+            caption="AI usage by administrator"
+            footer={
+              <div className="flex justify-end gap-2 border-t border-line p-3">
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  disabled={page === 1}
+                  onClick={() => update(next => next.set('page', String(page - 1)))}
                 >
-                  <TableCell>
-                    <button
-                      type="button"
-                      className="text-left font-semibold hover:underline"
-                      onClick={event => {
-                        event.stopPropagation();
-                        setActorId(row.actorId);
-                      }}
-                    >
-                      {row.name ?? row.email ?? 'Unknown account'}
-                    </button>
-                    {row.title ? <p className="text-chip text-ink-muted">{row.title}</p> : null}
-                  </TableCell>
-                  <TableCell>{count.format(row.turns)}</TableCell>
-                  <TableCell>{count.format(row.tasks)}</TableCell>
-                  <TableCell>{count.format(row.inputTokens + row.outputTokens)}</TableCell>
-                  <TableCell>{formatUsd(row.costMicroUsd)}</TableCell>
-                  <TableCell>{date.format(new Date(row.lastUsedAt))}</TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <div className="flex justify-end gap-2 border-t border-line p-3">
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={page === 1}
-              onClick={() => update('page', String(page - 1))}
-            >
-              Previous
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              disabled={page * usage.data.pageSize >= usage.data.actorCount}
-              onClick={() => update('page', String(page + 1))}
-            >
-              Next
-            </Button>
-          </div>
+                  Previous
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  disabled={page * usage.data.pageSize >= usage.data.actorCount}
+                  onClick={() => update(next => next.set('page', String(page + 1)))}
+                >
+                  Next
+                </Button>
+              </div>
+            }
+          />
         </Panel>
       )}
       <Dialog open={Boolean(actorId)} onOpenChange={open => !open && setActorId(undefined)}>
@@ -247,9 +201,9 @@ export default function AiUsage() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Agent or task</TableHead>
-                      <TableHead>Calls</TableHead>
-                      <TableHead>Tokens</TableHead>
-                      <TableHead>Cost</TableHead>
+                      <TableHead className="text-right">Calls</TableHead>
+                      <TableHead className="text-right">Tokens</TableHead>
+                      <TableHead className="text-right">Cost</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -259,9 +213,15 @@ export default function AiUsage() {
                           {item.agent}
                           <p className="text-chip text-ink-muted">{item.kind}</p>
                         </TableCell>
-                        <TableCell>{count.format(item.calls)}</TableCell>
-                        <TableCell>{count.format(item.tokens)}</TableCell>
-                        <TableCell>{formatUsd(item.costMicroUsd)}</TableCell>
+                        <TableCell className="text-right tabular">
+                          {count.format(item.calls)}
+                        </TableCell>
+                        <TableCell className="text-right tabular">
+                          {count.format(item.tokens)}
+                        </TableCell>
+                        <TableCell className="text-right tabular">
+                          {formatUsd(item.costMicroUsd)}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>

@@ -1,3 +1,5 @@
+import {useState} from 'react';
+
 import {Inbox} from 'lucide-react';
 
 import {cn} from '@grov/ui';
@@ -8,6 +10,13 @@ import {useSupport} from './support-context';
 export function InboxButton({disabled}: {disabled?: boolean}) {
   const {mode, open, close, waitingCount} = useSupport();
   const isOpen = mode !== 'closed';
+  // Bump and ping the count only when more conversations start waiting, not when they clear.
+  const [seen, setSeen] = useState(waitingCount);
+  const [grew, setGrew] = useState(false);
+  if (waitingCount !== seen) {
+    setGrew(waitingCount > seen);
+    setSeen(waitingCount);
+  }
   return (
     <button
       type="button"
@@ -24,7 +33,13 @@ export function InboxButton({disabled}: {disabled?: boolean}) {
       <Inbox aria-hidden className="size-4" />
       <span className="hidden md:inline">Inbox</span>
       {waitingCount ? (
-        <span className="min-w-5 rounded-pill bg-flame px-1.5 text-center text-chip text-on-bright">
+        <span
+          key={waitingCount}
+          className={cn(
+            'min-w-5 rounded-pill bg-flame px-1.5 text-center text-chip text-on-bright',
+            grew && 'admin-bump admin-ping [--ping:var(--flame)]'
+          )}
+        >
           {waitingCount}
         </span>
       ) : null}

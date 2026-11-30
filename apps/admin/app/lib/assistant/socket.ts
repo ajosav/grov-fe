@@ -1,4 +1,8 @@
-import type {AssistantSessionSnapshot, AssistantSocketTicket} from '@grov/models';
+import type {
+  AssistantSessionSnapshot,
+  AssistantSocketTicket,
+  AssistantStreamEvent,
+} from '@grov/models';
 
 type Submission =
   | {type: 'turn.submit'; clientMessageId: string; text: string}
@@ -9,6 +13,26 @@ export interface AssistantFrame {
   eventId?: string;
   turnId?: string;
   data: Record<string, unknown>;
+}
+
+const STREAM_EVENTS = new Set<string>([
+  'assistant.message',
+  'ui.render',
+  'ui.actions',
+  'turn.activity',
+  'turn.progress',
+  'turn.done',
+] satisfies AssistantStreamEvent['type'][]);
+
+/**
+ * A turn event typed by the server's contract (`AssistantStreamEvent`, generated from the
+ * backend schema), so callers narrow on `type` instead of checking payloads by hand. Session
+ * control frames (ack, ready, resync, errors) return undefined.
+ */
+export function streamEvent(frame: AssistantFrame): AssistantStreamEvent | undefined {
+  return STREAM_EVENTS.has(frame.type)
+    ? ({type: frame.type, data: frame.data} as AssistantStreamEvent)
+    : undefined;
 }
 
 interface Transport {
@@ -24,6 +48,19 @@ interface Listeners {
 }
 
 const BACKOFF = [500, 1000, 2000, 4000, 8000] as const;
+/** Close reason the gateway sends when the login behind the ticket expires; a fresh ticket fixes it. */
+const AUTH_EXPIRED = 'Authorization expired';
+/** Event ids kept for de-duplicating acks; older ones are already below the replay cursor. */
+const SEEN_LIMIT = 200;
+
+/** A 4xx from the session API won't succeed on retry (except timeouts and rate limits). */
+function permanent(error: unknown): boolean {
+  const status =
+    typeof error === 'object' && error !== null && 'status' in error ? error.status : undefined;
+  return (
+    typeof status === 'number' && status >= 400 && status < 500 && status !== 408 && status !== 429
+  );
+}
 
 function record(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -65,6 +102,7 @@ export class AssistantSocket {
   private connecting = false;
   private disposed = false;
   private stopped = false;
+  private scheduleRetry = false;
   private readonly pending = new Map<string, Submission>();
   private readonly seen = new Set<string>();
 
@@ -128,16 +166,22 @@ export class AssistantSocket {
         this.socket = undefined;
         this.ready = false;
         if (this.disposed || this.stopped || this.connecting) return;
-        if (event.code === 1008 || event.code === 1009) {
+        const policy = event.code === 1008 && event.reason !== AUTH_EXPIRED;
+        if (policy || event.code === 1009) {
           this.fail('The assistant connection ended. Start a new conversation to reconnect.');
           return;
         }
         this.retry();
       });
-    } catch {
-      this.fail('Couldn’t connect to the assistant.');
+    } catch (error) {
+      if (permanent(error)) this.fail('Couldn’t connect to the assistant.');
+      else this.scheduleRetry = true;
     } finally {
       this.connecting = false;
+      if (this.scheduleRetry) {
+        this.scheduleRetry = false;
+        this.retry();
+      }
     }
   }
 
@@ -165,7 +209,7 @@ export class AssistantSocket {
       if (frame.eventId && this.seen.has(frame.eventId)) return;
       if (frame.seq <= (this.lastSeq ?? -1) && frame.type !== 'turn.ack') return;
       this.lastSeq = Math.max(this.lastSeq ?? 0, frame.seq);
-      if (frame.eventId) this.seen.add(frame.eventId);
+      if (frame.eventId) this.remember(frame.eventId);
     }
     this.listeners.frame(frame);
   }
@@ -185,6 +229,13 @@ export class AssistantSocket {
       this.connecting = false;
       if (!this.socket && !this.disposed && !this.stopped) this.retry();
     }
+  }
+
+  private remember(eventId: string) {
+    this.seen.add(eventId);
+    if (this.seen.size <= SEEN_LIMIT) return;
+    const oldest = this.seen.values().next().value;
+    if (oldest !== undefined) this.seen.delete(oldest);
   }
 
   private send(frame: object) {

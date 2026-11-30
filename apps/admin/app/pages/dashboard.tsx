@@ -4,7 +4,6 @@ import {usePermissions} from '@grov/shared';
 
 import {ScopeControls} from '../components/common/scope-controls';
 import {useReportScope} from '../components/common/use-report-scope';
-import {DailyBriefCard} from '../components/dashboard/daily-brief-card';
 import {DashboardHero} from '../components/dashboard/dashboard-hero';
 import {InventoryHealthCard} from '../components/dashboard/inventory-health-card';
 import {KpiTiles} from '../components/dashboard/kpi-tiles';
@@ -12,6 +11,7 @@ import {PriorityActions} from '../components/dashboard/priority-actions';
 import {SalesTrend} from '../components/dashboard/sales-trend';
 import {SeasonPulseCard} from '../components/dashboard/season-pulse-card';
 import {TopProducts} from '../components/dashboard/top-products';
+import {useSeasonalFoods} from '../components/intelligence/use-seasonal-foods';
 import type {Route} from './+types/dashboard';
 
 export const meta: Route.MetaFunction = () => [{title: `Dashboard · ${appConfig.brandName} admin`}];
@@ -29,6 +29,7 @@ export default function Dashboard() {
   const canCatalogue = can(PERMISSIONS.PRODUCTS.READ);
   const canStock = can(PERMISSIONS.STOCK.READ);
   const canSeason = can(PERMISSIONS.FOODS.READ);
+  const season = useSeasonalFoods(canSeason);
   const stores = me?.access.admin?.stores;
   const coverage =
     stores === undefined
@@ -47,8 +48,7 @@ export default function Dashboard() {
           canCatalogue || can(PERMISSIONS.ORDERS.READ) ? <ScopeControls scope={scope} /> : null
         }
       />
-      <DailyBriefCard />
-      <PriorityActions scope={scope} />
+      <PriorityActions scope={scope} season={season} />
       <KpiTiles scope={scope} />
       {canCatalogue ? <SalesTrend scope={scope} /> : null}
       {bottom > 0 ? (
@@ -64,7 +64,10 @@ export default function Dashboard() {
           {canCatalogue ? <TopProducts scope={scope} /> : null}
           {canStock ? <InventoryHealthCard /> : null}
           {canSeason ? (
-            <SeasonPulseCard className={bottom === 3 ? 'lg:col-span-2 xl:col-span-1' : undefined} />
+            <SeasonPulseCard
+              className={bottom === 3 ? 'lg:col-span-2 xl:col-span-1' : undefined}
+              season={season}
+            />
           ) : null}
         </div>
       ) : null}

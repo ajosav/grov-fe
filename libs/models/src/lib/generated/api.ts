@@ -1237,6 +1237,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/foods/season-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active foods and their season months, read against the Lagos month */
+        get: operations["FoodsAdmin_seasonSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/foods/{foodId}": {
         parameters: {
             query?: never;
@@ -4322,23 +4339,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/v1/admin/assistant/brief": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Read the daily operations brief */
-        get: operations["AssistantTasksAdmin_brief"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/v1/assistant/sessions": {
         parameters: {
             query?: never;
@@ -4402,6 +4402,41 @@ export interface paths {
         /** Mint a single-use assistant socket ticket */
         post: operations["Assistant_ticket"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List my assistant conversations, newest first */
+        get: operations["Conversations_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/assistant/conversations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read one of my assistant conversations */
+        get: operations["Conversations_get"];
+        put?: never;
+        post?: never;
+        /** Delete one of my assistant conversations */
+        delete: operations["Conversations_remove"];
         options?: never;
         head?: never;
         patch?: never;
@@ -5192,7 +5227,7 @@ export interface components {
         MyStores: {
             /**
              * Format: uuid
-             * @description The store this session works in. `null` until the admin picks one (several stores, none chosen).
+             * @description The working store for this session. Defaults to the first accessible active store by ID and is null when none is available.
              * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
              */
             activeStoreId: string | null;
@@ -5989,6 +6024,28 @@ export interface components {
             createdAt: string;
             /** Format: date-time */
             updatedAt: string;
+        };
+        FoodSeasonSummaryEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodSeasonSummary"];
+        };
+        FoodSeasonSummary: {
+            month: number;
+            foods: components["schemas"]["FoodSeasonEntry"][];
+        };
+        FoodSeasonEntry: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            name: string;
+            seasonMonths: number[] | null;
         };
         FoodAvailabilityListEnvelope: {
             /** @enum {boolean} */
@@ -10447,24 +10504,6 @@ export interface components {
                 costMicroUsd: number | null;
             }[];
         };
-        AssistantBriefEnvelope: {
-            /** @enum {boolean} */
-            status: true;
-            /** @example 200 */
-            statusCode: number;
-            /** @example Success */
-            message: string;
-            data: components["schemas"]["AssistantBrief"];
-        };
-        AssistantBrief: {
-            headline: string;
-            points: string[];
-            /** Format: date-time */
-            asOf: string;
-            /** @enum {string} */
-            status: "completed" | "fallback";
-            cached: boolean;
-        };
         /** @default {} */
         CreateAssistantSessionRequest: {
             /**
@@ -10513,6 +10552,284 @@ export interface components {
         AssistantSocketTicket: {
             ticket: string;
             expiresInMs: number;
+        };
+        AssistantConversationListEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+                messageCount: number;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                lastMessageAt: string;
+            }[];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        AssistantConversationEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AssistantConversation"];
+        };
+        AssistantConversation: {
+            /** Format: uuid */
+            id: string;
+            title: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastMessageAt: string;
+            messages: {
+                /** Format: uuid */
+                turnId: string;
+                question: string;
+                answer: string;
+                blocks: ({
+                    blockId: string;
+                    /** @enum {string} */
+                    type: "product_list";
+                    data: {
+                        title: string;
+                        /** Format: date-time */
+                        asOf: string;
+                        total: number;
+                        hasMore: boolean;
+                        items: {
+                            ref: string;
+                            /**
+                             * Format: uuid
+                             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                             */
+                            productId: string;
+                            /**
+                             * Format: uuid
+                             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                             */
+                            sizeId: string;
+                            name: string;
+                            size: {
+                                label: string;
+                            };
+                            price: {
+                                /** @example 16850000 */
+                                kobo: number;
+                                /** @enum {string} */
+                                currency: "NGN";
+                                display: string;
+                            };
+                            estimated: boolean;
+                            inStock: boolean;
+                            canAdd: boolean;
+                            highlighted: boolean;
+                        }[];
+                    };
+                } | {
+                    blockId: string;
+                    /** @enum {string} */
+                    type: "order_list";
+                    data: {
+                        items: {
+                            ref: string;
+                            /**
+                             * Format: uuid
+                             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                             */
+                            orderId: string;
+                            code: string | null;
+                            status: string;
+                            delivery: string;
+                            itemCount: number;
+                            total: {
+                                /** @example 16850000 */
+                                kobo: number;
+                                /** @enum {string} */
+                                currency: "NGN";
+                                display: string;
+                            };
+                        }[];
+                    };
+                } | {
+                    blockId: string;
+                    /** @enum {string} */
+                    type: "order_status";
+                    data: {
+                        ref: string;
+                        /**
+                         * Format: uuid
+                         * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                         */
+                        orderId: string;
+                        code: string | null;
+                        status: string;
+                        delivery: string;
+                        itemCount: number;
+                        total: {
+                            /** @example 16850000 */
+                            kobo: number;
+                            /** @enum {string} */
+                            currency: "NGN";
+                            display: string;
+                        };
+                        addressLabel: string;
+                        items: {
+                            name: string;
+                            size: string;
+                            quantity: string;
+                        }[];
+                        timeline: {
+                            status: string;
+                            at: string;
+                        }[];
+                    };
+                } | {
+                    blockId: string;
+                    /** @enum {string} */
+                    type: "notice";
+                    data: {
+                        /** @enum {string} */
+                        variant: "credits" | "error" | "busy" | "permission" | "info";
+                        text: string;
+                    };
+                } | components["schemas"]["AssistantAdminChart"] | components["schemas"]["AssistantAdminDataTable"] | components["schemas"]["AssistantAdminKpiCards"] | components["schemas"]["AssistantAdminInsights"])[];
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+            hiddenCount: number;
+        };
+        AssistantAdminChart: {
+            blockId: string;
+            /** @enum {string} */
+            type: "chart";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                /** @enum {string} */
+                kind: "line" | "bar";
+                valueLabel: string;
+                points: {
+                    label: string;
+                    value: number;
+                    display: string;
+                }[];
+            };
+        };
+        AssistantAdminDataTable: {
+            blockId: string;
+            /** @enum {string} */
+            type: "data_table";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                columns: {
+                    key: string;
+                    label: string;
+                    /** @enum {string} */
+                    align: "start" | "end";
+                }[];
+                rows: {
+                    ref: string | null;
+                    cells: {
+                        [key: string]: string;
+                    };
+                    screen: {
+                        /** @enum {string} */
+                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                        params: {
+                            [key: string]: string;
+                        };
+                    } | null;
+                }[];
+                total: number;
+                hasMore: boolean;
+                viewAll: {
+                    /** @enum {string} */
+                    screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                    params: {
+                        [key: string]: string;
+                    };
+                } | null;
+            };
+        };
+        AssistantAdminScreenLink: {
+            /** @enum {string} */
+            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+            params: {
+                [key: string]: string;
+            };
+        };
+        AssistantAdminKpiCards: {
+            blockId: string;
+            /** @enum {string} */
+            type: "kpi_cards";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                items: {
+                    key: string;
+                    label: string;
+                    value: string;
+                    change: {
+                        display: string;
+                        /** @enum {string} */
+                        direction: "up" | "down" | "flat";
+                    } | null;
+                }[];
+            };
+        };
+        AssistantAdminInsights: {
+            blockId: string;
+            /** @enum {string} */
+            type: "insights";
+            data: {
+                title: string;
+                /** Format: date-time */
+                asOf: string;
+                scope: string;
+                summary: string;
+                findings: {
+                    text: string;
+                    /** @enum {string} */
+                    severity: "high" | "medium" | "low";
+                    evidence: {
+                        id: string;
+                        label: string;
+                        screen: {
+                            /** @enum {string} */
+                            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                            params: {
+                                [key: string]: string;
+                            };
+                        } | null;
+                    }[];
+                }[];
+                actions: {
+                    text: string;
+                    screen: {
+                        /** @enum {string} */
+                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                        params: {
+                            [key: string]: string;
+                        };
+                    } | null;
+                }[];
+                caveats: string[];
+            };
         };
         AssistantConsentStatusEnvelope: {
             /** @enum {boolean} */
@@ -10747,92 +11064,6 @@ export interface components {
             message: string;
             data: components["schemas"]["AiCreditPlan"];
         };
-        AssistantAdminScreenLink: {
-            /** @enum {string} */
-            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
-            params: {
-                [key: string]: string;
-            };
-        };
-        AssistantAdminChart: {
-            blockId: string;
-            /** @enum {string} */
-            type: "chart";
-            data: {
-                title: string;
-                /** Format: date-time */
-                asOf: string;
-                scope: string;
-                /** @enum {string} */
-                kind: "line" | "bar";
-                valueLabel: string;
-                points: {
-                    label: string;
-                    value: number;
-                    display: string;
-                }[];
-            };
-        };
-        AssistantAdminDataTable: {
-            blockId: string;
-            /** @enum {string} */
-            type: "data_table";
-            data: {
-                title: string;
-                /** Format: date-time */
-                asOf: string;
-                scope: string;
-                columns: {
-                    key: string;
-                    label: string;
-                    /** @enum {string} */
-                    align: "start" | "end";
-                }[];
-                rows: {
-                    ref: string | null;
-                    cells: {
-                        [key: string]: string;
-                    };
-                    screen: {
-                        /** @enum {string} */
-                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
-                        params: {
-                            [key: string]: string;
-                        };
-                    } | null;
-                }[];
-                total: number;
-                hasMore: boolean;
-                viewAll: {
-                    /** @enum {string} */
-                    screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
-                    params: {
-                        [key: string]: string;
-                    };
-                } | null;
-            };
-        };
-        AssistantAdminKpiCards: {
-            blockId: string;
-            /** @enum {string} */
-            type: "kpi_cards";
-            data: {
-                title: string;
-                /** Format: date-time */
-                asOf: string;
-                scope: string;
-                items: {
-                    key: string;
-                    label: string;
-                    value: string;
-                    change: {
-                        display: string;
-                        /** @enum {string} */
-                        direction: "up" | "down" | "flat";
-                    } | null;
-                }[];
-            };
-        };
         AssistantActionsEvent: {
             actions: {
                 /** Format: uuid */
@@ -10863,6 +11094,282 @@ export interface components {
         AssistantMessageSegment: {
             text: string;
             refs: string[];
+            /** @enum {boolean} */
+            noticeOnly?: true;
+        };
+        AssistantStreamEvent: {
+            /** @enum {string} */
+            type: "assistant.message";
+            data: {
+                text: string;
+                refs: string[];
+                /** @enum {boolean} */
+                noticeOnly?: true;
+            };
+        } | {
+            /** @enum {string} */
+            type: "ui.render";
+            data: {
+                blockId: string;
+                /** @enum {string} */
+                type: "product_list";
+                data: {
+                    title: string;
+                    /** Format: date-time */
+                    asOf: string;
+                    total: number;
+                    hasMore: boolean;
+                    items: {
+                        ref: string;
+                        /** Format: uuid */
+                        productId: string;
+                        /** Format: uuid */
+                        sizeId: string;
+                        name: string;
+                        size: {
+                            label: string;
+                        };
+                        price: {
+                            kobo: number;
+                            /** @enum {string} */
+                            currency: "NGN";
+                            display: string;
+                        };
+                        estimated: boolean;
+                        inStock: boolean;
+                        canAdd: boolean;
+                        highlighted: boolean;
+                    }[];
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "order_list";
+                data: {
+                    items: {
+                        ref: string;
+                        /** Format: uuid */
+                        orderId: string;
+                        code: string | null;
+                        status: string;
+                        delivery: string;
+                        itemCount: number;
+                        total: {
+                            kobo: number;
+                            /** @enum {string} */
+                            currency: "NGN";
+                            display: string;
+                        };
+                    }[];
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "order_status";
+                data: {
+                    ref: string;
+                    /** Format: uuid */
+                    orderId: string;
+                    code: string | null;
+                    status: string;
+                    delivery: string;
+                    itemCount: number;
+                    total: {
+                        kobo: number;
+                        /** @enum {string} */
+                        currency: "NGN";
+                        display: string;
+                    };
+                    addressLabel: string;
+                    items: {
+                        name: string;
+                        size: string;
+                        quantity: string;
+                    }[];
+                    timeline: {
+                        status: string;
+                        at: string;
+                    }[];
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "notice";
+                data: {
+                    /** @enum {string} */
+                    variant: "credits" | "error" | "busy" | "permission" | "info";
+                    text: string;
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "chart";
+                data: {
+                    title: string;
+                    /** Format: date-time */
+                    asOf: string;
+                    scope: string;
+                    /** @enum {string} */
+                    kind: "line" | "bar";
+                    valueLabel: string;
+                    points: {
+                        label: string;
+                        value: number;
+                        display: string;
+                    }[];
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "data_table";
+                data: {
+                    title: string;
+                    /** Format: date-time */
+                    asOf: string;
+                    scope: string;
+                    columns: {
+                        key: string;
+                        label: string;
+                        /** @enum {string} */
+                        align: "start" | "end";
+                    }[];
+                    rows: {
+                        ref: string | null;
+                        cells: {
+                            [key: string]: string;
+                        };
+                        screen: {
+                            /** @enum {string} */
+                            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                            params: {
+                                [key: string]: string;
+                            };
+                        } | null;
+                    }[];
+                    total: number;
+                    hasMore: boolean;
+                    viewAll: {
+                        /** @enum {string} */
+                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                        params: {
+                            [key: string]: string;
+                        };
+                    } | null;
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "kpi_cards";
+                data: {
+                    title: string;
+                    /** Format: date-time */
+                    asOf: string;
+                    scope: string;
+                    items: {
+                        key: string;
+                        label: string;
+                        value: string;
+                        change: {
+                            display: string;
+                            /** @enum {string} */
+                            direction: "up" | "down" | "flat";
+                        } | null;
+                    }[];
+                };
+            } | {
+                blockId: string;
+                /** @enum {string} */
+                type: "insights";
+                data: {
+                    title: string;
+                    /** Format: date-time */
+                    asOf: string;
+                    scope: string;
+                    summary: string;
+                    findings: {
+                        text: string;
+                        /** @enum {string} */
+                        severity: "high" | "medium" | "low";
+                        evidence: {
+                            id: string;
+                            label: string;
+                            screen: {
+                                /** @enum {string} */
+                                screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                                params: {
+                                    [key: string]: string;
+                                };
+                            } | null;
+                        }[];
+                    }[];
+                    actions: {
+                        text: string;
+                        screen: {
+                            /** @enum {string} */
+                            screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                            params: {
+                                [key: string]: string;
+                            };
+                        } | null;
+                    }[];
+                    caveats: string[];
+                };
+            };
+        } | {
+            /** @enum {string} */
+            type: "ui.actions";
+            data: {
+                actions: {
+                    /** Format: uuid */
+                    actionId: string;
+                    label: string;
+                    /** @enum {string} */
+                    kind: "reply" | "execute" | "navigate";
+                    refs: (string)[];
+                    screen?: {
+                        /** @enum {string} */
+                        screen: "dashboard" | "analytics" | "stock.levels" | "stock.restock" | "stock.batches" | "stock.grns" | "stock.transfers" | "catalogue.products" | "catalogue.product" | "audit.logs";
+                        params: {
+                            [key: string]: string;
+                        };
+                    };
+                }[];
+            };
+        } | {
+            /** @enum {string} */
+            type: "turn.activity";
+            data: {
+                /** @enum {string} */
+                kind: "step";
+                id: string;
+                /** @enum {string} */
+                icon: "search" | "lookup" | "compare" | "open";
+                text: string;
+                chip?: string;
+            } | {
+                /** @enum {string} */
+                kind: "thought";
+                id: string;
+                title: string;
+                text: string;
+            };
+        } | {
+            /** @enum {string} */
+            type: "turn.progress";
+            data: {
+                /** @enum {string} */
+                stage: "tool";
+                tool: string;
+            };
+        } | {
+            /** @enum {string} */
+            type: "turn.done";
+            data: {
+                /** @enum {string} */
+                status: "COMPLETED" | "INTERRUPTED" | "CANCELLED";
+                tier: number;
+                creditsCharged: number;
+            };
         };
     };
     responses: never;
@@ -14439,6 +14946,44 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["FoodDetailEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodsAdmin_seasonSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodSeasonSummaryEnvelope"];
                 };
             };
             /** @description Client error */
@@ -23905,46 +24450,6 @@ export interface operations {
             };
         };
     };
-    AssistantTasksAdmin_brief: {
-        parameters: {
-            query?: {
-                refresh?: "true" | "false";
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Success */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AssistantBriefEnvelope"];
-                };
-            };
-            /** @description Client error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-            /** @description Server error */
-            "5XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorEnvelope"];
-                };
-            };
-        };
-    };
     Assistant_create: {
         parameters: {
             query?: never;
@@ -24092,6 +24597,124 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AssistantSocketTicketEnvelope"];
                 };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Conversations_list: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationListEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Conversations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AssistantConversationEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    Conversations_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Client error */
             "4XX": {

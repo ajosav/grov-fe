@@ -3,9 +3,18 @@ import {type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes} from 
 import {cn} from '../utils/cn';
 
 /** Dense admin tables (the admin uses calm surfaces, no wash). */
-export function Table({className, ...props}: HTMLAttributes<HTMLTableElement>) {
+export function Table({
+  className,
+  scrollLabel,
+  ...props
+}: HTMLAttributes<HTMLTableElement> & {scrollLabel?: string}) {
   return (
-    <div className="w-full overflow-x-auto rounded-sm border border-line bg-surface">
+    <div
+      className="w-full overflow-x-auto rounded-sm border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+      role={scrollLabel ? 'region' : undefined}
+      aria-label={scrollLabel}
+      tabIndex={scrollLabel ? 0 : undefined}
+    >
       <table className={cn('w-full caption-bottom text-body-sm', className)} {...props} />
     </div>
   );

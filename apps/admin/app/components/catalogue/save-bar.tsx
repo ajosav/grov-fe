@@ -38,7 +38,19 @@ export function SaveBar({
         <Button type="button" variant="ghost" disabled={!dirty || saving} onClick={onDiscard}>
           Discard changes
         </Button>
-        {!dirty ? <span className="text-body-sm text-ink-muted">Nothing to save.</span> : null}
+        <span role="status" className="text-body-sm">
+          {dirty ? (
+            <span className="admin-settle inline-flex items-center gap-2 font-semibold text-ink">
+              <span
+                aria-hidden
+                className="admin-ping size-2 rounded-pill bg-flame [--ping:var(--flame)]"
+              />
+              Unsaved changes
+            </span>
+          ) : (
+            <span className="text-ink-muted">Nothing to save.</span>
+          )}
+        </span>
       </div>
     </div>
   );
