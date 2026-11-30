@@ -18,6 +18,7 @@ import {
 
 import {PERMISSIONS} from '@grov/models';
 import {usePermissions} from '@grov/shared';
+import {useAssistantHintStore} from '@grov/store';
 import {Button, cn, Input} from '@grov/ui';
 
 import {greetingFor} from '../../lib/dashboard/greeting';
@@ -27,28 +28,6 @@ import {AssistantHistoryList, AssistantPastConversation} from './assistant-histo
 import {AssistantMessageItem} from './assistant-message';
 
 /** Starting points from the plan's assistant (doc 38 §8), each answered from the store's own data. */
-/** Per browser: once dismissed, the support hint stays hidden. */
-const SUPPORT_HINT_KEY = 'grov.admin.assistant.supportHintDismissed';
-
-function useSupportHint(): [visible: boolean, dismiss: () => void] {
-  const [visible, setVisible] = useState(() => {
-    try {
-      return window.localStorage.getItem(SUPPORT_HINT_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
-  const dismiss = () => {
-    setVisible(false);
-    try {
-      window.localStorage.setItem(SUPPORT_HINT_KEY, '1');
-    } catch {
-      // Private mode: hidden for this visit only.
-    }
-  };
-  return [visible, dismiss];
-}
-
 const STARTERS = [
   {icon: CalendarDays, title: 'Daily summary', question: 'How did sales do this week?'},
   {icon: Boxes, title: 'Restock', question: 'What should I restock?'},
@@ -90,7 +69,8 @@ export function AssistantPanel({className}: AssistantPanelProps) {
   const {can} = usePermissions();
   const starters = STARTERS.filter(item => !('permission' in item) || can(item.permission));
   const support = useSupport();
-  const [supportHint, dismissSupportHint] = useSupportHint();
+  const supportHint = !useAssistantHintStore(s => s.supportHintDismissed);
+  const dismissSupportHint = useAssistantHintStore(s => s.dismissSupportHint);
   const [draft, setDraft] = useState('');
   const [now] = useState(() => new Date());
   const inputRef = useRef<HTMLInputElement>(null);
