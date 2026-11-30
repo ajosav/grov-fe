@@ -1,0 +1,62 @@
+{
+  "blockId": "kpi-1",
+  "type": "kpi_cards",
+  "data": {
+    "title": "Operations",
+    "asOf": "2026-11-28T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "items": [
+      {
+        "key": "0",
+        "label": "Products to restock",
+        "value": "2",
+        "change": null
+      },
+      {
+        "key": "1",
+        "label": "Out of stock",
+        "value": "3",
+        "change": {
+          "display": "+4%",
+          "direction": "up"
+        }
+      },
+      {
+        "key": "2",
+        "label": "Needs attention",
+        "value": "4",
+        "change": {
+          "display": "+4%",
+          "direction": "up"
+        }
+      },
+      {
+        "key": "3",
+        "label": "Tracked products",
+        "value": "5",
+        "change": {
+          "display": "+4%",
+          "direction": "up"
+        }
+      },
+      {
+        "key": "4",
+        "label": "Retail value",
+        "value": "6",
+        "change": {
+          "display": "+4%",
+          "direction": "up"
+        }
+      },
+      {
+        "key": "5",
+        "label": "Low stock",
+        "value": "7",
+        "change": {
+          "display": "+4%",
+          "direction": "up"
+        }
+      }
+    ]
+  }
+}

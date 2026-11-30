@@ -1,0 +1,25 @@
+{
+  "blockId": "turn-1:present_insights:1:insights",
+  "type": "insights",
+  "data": {
+    "title": "What I found",
+    "asOf": "2026-11-29T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "summary": "No clear cause found in the checks.",
+    "findings": [
+      {
+        "text": "Revenue was ₦1,000,000, -0.99% against the week before.",
+        "severity": "low",
+        "evidence": [
+          {
+            "id": "e1",
+            "label": "Revenue was ₦1,000,000 for 23 Nov 2026 – 29 Nov 2026",
+            "screen": null
+          }
+        ]
+      }
+    ],
+    "actions": [],
+    "caveats": []
+  }
+}

@@ -1,4 +1,4 @@
-import {type ReactNode} from 'react';
+import {type CSSProperties, type ReactNode} from 'react';
 
 import {cn} from '../utils/cn';
 
@@ -67,9 +67,10 @@ export function Progress({
             strokeLinecap="round"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - ratio)}
+            style={{'--ring-length': `${c}px`} as CSSProperties}
             className={cn(
               TONE[tone].ring,
-              'transition-[stroke-dashoffset] duration-700 ease-emphasized'
+              'anim-ring-fill transition-[stroke-dashoffset] duration-700 ease-emphasized'
             )}
           />
         </svg>
@@ -93,7 +94,7 @@ export function Progress({
       <div className="h-2.5 overflow-hidden rounded-pill bg-surface-sunken" {...a11y}>
         <div
           className={cn(
-            'h-full rounded-pill transition-[width] duration-700 ease-emphasized',
+            'anim-reveal-x h-full rounded-pill transition-[width] duration-700 ease-emphasized',
             TONE[tone].bar
           )}
           style={{width: `${ratio * 100}%`}}

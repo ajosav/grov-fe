@@ -73,7 +73,17 @@ export default function GoodsReceived() {
   const [params, setParams] = useSearchParams();
   const raw = params.get('status');
   const scope: Scope = SCOPES.find(item => item === raw) ?? 'all';
-  const [openId, setOpenId] = useState<string | null>(null);
+  const openId = params.get('grnId');
+  const setOpenId = (id: string | null) =>
+    setParams(
+      previous => {
+        const next = new URLSearchParams(previous);
+        if (id) next.set('grnId', id);
+        else next.delete('grnId');
+        return next;
+      },
+      {replace: true}
+    );
   const list = useGrns({...(scope === 'all' ? {} : {status: scope}), limit: 50});
   const rows = list.data?.pages.flatMap(page => page.data) ?? [];
 

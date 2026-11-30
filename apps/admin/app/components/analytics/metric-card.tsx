@@ -40,7 +40,11 @@ export function MetricCard({
       {loading ? (
         <Skeleton className="h-8 w-28" />
       ) : (
-        <p className="flex flex-wrap items-baseline gap-2">
+        <p
+          // Re-keyed by the figure so a new period or store visibly lands, not just swaps.
+          key={typeof value === 'string' || typeof value === 'number' ? value : undefined}
+          className="admin-settle flex flex-wrap items-baseline gap-2"
+        >
           <span className="text-title-lg tabular">{value}</span>
           {changeBps ? <ChangeBadge bps={changeBps} invert={invert} /> : null}
         </p>

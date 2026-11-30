@@ -4,47 +4,87 @@ import {
   ArrowUp,
   Boxes,
   CalendarDays,
+  History,
   LineChart,
   Maximize2,
   Minimize2,
   Minus,
+  PackagePlus,
   Plus,
-  Sparkles,
+  Search,
   TrendingDown,
   X,
 } from 'lucide-react';
-import {Link} from 'react-router';
 
+import {PERMISSIONS} from '@grov/models';
+import {usePermissions} from '@grov/shared';
+import {useAssistantHintStore} from '@grov/store';
 import {Button, cn, Input} from '@grov/ui';
 
 import {greetingFor} from '../../lib/dashboard/greeting';
 import {useSupport} from '../support';
-import {useAssistant} from './assistant-context';
+import {useAssistantConversation, useAssistantPanel} from './assistant-context';
+import {AssistantHistoryList, AssistantPastConversation} from './assistant-history';
+import {AssistantMessageItem} from './assistant-message';
 
 /** Starting points from the plan's assistant (doc 38 §8), each answered from the store's own data. */
 const STARTERS = [
   {icon: CalendarDays, title: 'Daily summary', question: 'How did sales do this week?'},
   {icon: Boxes, title: 'Restock', question: 'What should I restock?'},
-  {icon: TrendingDown, title: 'Slow movers', question: 'Which products are selling less?'},
-  {icon: LineChart, title: 'Margins', question: 'Which products have thin margins?'},
+  {icon: TrendingDown, title: 'Why sales moved', question: 'Why have sales not moved this week?'},
+  {
+    icon: LineChart,
+    title: 'Margins',
+    question: 'Which products have thin margins?',
+    permission: PERMISSIONS.STOCK.COST_READ,
+  },
+  {
+    icon: Search,
+    title: 'Find foods',
+    question: 'Show me the food list.',
+    permission: PERMISSIONS.FOODS.READ,
+  },
+  {
+    icon: Plus,
+    title: 'Create product',
+    question: 'Help me create a draft product.',
+    permission: PERMISSIONS.PRODUCTS.MANAGE,
+  },
+  {
+    icon: PackagePlus,
+    title: 'Receive stock',
+    question: 'Help me record a delivery that just arrived.',
+    permission: PERMISSIONS.STOCK.RECEIVE,
+  },
 ] as const;
 
 export interface AssistantPanelProps {
   className?: string;
 }
 
-/**
- * The AI assistant: a conversation with starting points, docked beside the page. It cannot answer
- * yet (no `core/ai`), so it says so and points to the page that holds the numbers.
- */
 export function AssistantPanel({className}: AssistantPanelProps) {
-  const {messages, ask, close, newConversation, expanded, setExpanded, minimize} = useAssistant();
+  const {close, expanded, setExpanded, minimize} = useAssistantPanel();
+  const {messages, ask, newConversation, thinking, canStop, stop, follow} =
+    useAssistantConversation();
+  const {can} = usePermissions();
+  const starters = STARTERS.filter(item => !('permission' in item) || can(item.permission));
   const support = useSupport();
+  const supportHint = !useAssistantHintStore(s => s.supportHintDismissed);
+  const dismissSupportHint = useAssistantHintStore(s => s.dismissSupportHint);
   const [draft, setDraft] = useState('');
   const [now] = useState(() => new Date());
   const inputRef = useRef<HTMLInputElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const endRef = useRef<HTMLLIElement>(null);
   const started = messages.length > 0;
+  /** What the body shows: the live chat, the history list, or one past conversation. */
+  const [view, setView] = useState<'chat' | 'history' | {conversationId: string}>('chat');
+  const browsing = view !== 'chat';
+  // A question asked from elsewhere (an "Ask AI" button) brings the live chat back.
+  const asked = useRef(messages.length);
+  useEffect(() => {
+    if (messages.length > asked.current) setView('chat');
+    asked.current = messages.length;
+  }, [messages.length]);
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -55,7 +95,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!draft.trim()) return;
+    if (!draft.trim() || thinking) return;
     ask(draft);
     setDraft('');
   };
@@ -70,14 +110,26 @@ export function AssistantPanel({className}: AssistantPanelProps) {
     >
       <header className="flex h-14 shrink-0 items-center gap-1 px-3">
         <h2 className="min-w-0 flex-1 truncate px-1 text-body font-bold">
-          {messages[0]?.text ?? 'New conversation'}
+          {browsing ? 'Conversations' : (messages[0]?.text ?? 'New conversation')}
         </h2>
         <Button
           size="icon-sm"
           variant="ghost"
+          aria-label="History"
+          aria-pressed={browsing}
+          onClick={() => setView(browsing ? 'chat' : 'history')}
+        >
+          <History aria-hidden />
+        </Button>
+        <Button
+          size="icon-sm"
+          variant="ghost"
           aria-label="New conversation"
-          disabled={!started}
-          onClick={newConversation}
+          disabled={!started && !browsing}
+          onClick={() => {
+            newConversation();
+            setView('chat');
+          }}
         >
           <Plus aria-hidden />
         </Button>
@@ -103,50 +155,59 @@ export function AssistantPanel({className}: AssistantPanelProps) {
         </Button>
       </header>
 
-      <div className="mx-3 flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
-        <span className="text-body-sm">Need more help?</span>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            close();
-            support.open();
-          }}
-        >
-          Support
-        </Button>
-      </div>
+      {supportHint ? (
+        <div className="relative mx-3 flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
+          <span className="text-body-sm">Need more help?</span>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              close();
+              support.open();
+            }}
+          >
+            Support
+          </Button>
+          {/* Sits on the card's top-right corner, half outside, so it never crowds the Support button. */}
+          <button
+            type="button"
+            aria-label="Dismiss the support hint"
+            onClick={dismissSupportHint}
+            className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-pill border border-line bg-surface text-ink-muted shadow-sm transition-colors before:absolute before:-inset-2 before:content-[''] hover:bg-surface-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus motion-reduce:transition-none"
+          >
+            <X aria-hidden className="size-3" />
+          </button>
+        </div>
+      ) : null}
 
       <div className="min-h-0 flex-1 overflow-y-auto px-3 py-4">
-        {started ? (
+        {view === 'history' ? (
+          <AssistantHistoryList
+            onOpen={conversationId => setView({conversationId})}
+            onBack={() => setView('chat')}
+          />
+        ) : typeof view === 'object' ? (
+          <AssistantPastConversation id={view.conversationId} onBack={() => setView('history')} />
+        ) : started ? (
           <ol className="grid gap-4" aria-live="polite">
-            {messages.map(message =>
-              message.role === 'user' ? (
-                <li key={message.id} className="flex justify-end">
-                  <p className="max-w-[85%] rounded-lg bg-surface-sunken px-3 py-2 text-body-sm">
-                    {message.text}
-                  </p>
-                </li>
-              ) : (
-                <li key={message.id} className="flex gap-2">
-                  <span
-                    aria-hidden
-                    className="flex size-7 shrink-0 items-center justify-center rounded-pill bg-flame-tint text-flame-strong [&_svg]:size-4"
-                  >
-                    <Sparkles />
-                  </span>
-                  <div className="grid min-w-0 flex-1 justify-items-start gap-2">
-                    <p className="text-body-sm">{message.text}</p>
-                    {message.link ? (
-                      <Button asChild size="sm" variant="outline">
-                        <Link to={message.link.to}>{message.link.label}</Link>
-                      </Button>
-                    ) : null}
-                  </div>
-                </li>
-              )
-            )}
-            <div ref={endRef} />
+            {messages.map(message => (
+              <AssistantMessageItem
+                key={message.id}
+                message={message}
+                running={thinking && messages.at(-1)?.id === message.id}
+                busy={thinking}
+                canConfirm={messages.at(-1)?.id === message.id}
+                onFollow={follow}
+              />
+            ))}
+            {thinking ? (
+              <li className="flex justify-end px-2">
+                <Button size="sm" variant="ghost" onClick={stop} disabled={!canStop}>
+                  Stop
+                </Button>
+              </li>
+            ) : null}
+            <li ref={endRef} />
           </ol>
         ) : (
           <div className="grid gap-6">
@@ -166,7 +227,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
               </div>
             </div>
             <ul className="grid gap-2">
-              {STARTERS.map(({icon: Icon, title, question}) => (
+              {starters.map(({icon: Icon, title, question}) => (
                 <li key={title}>
                   <button
                     type="button"
@@ -193,10 +254,9 @@ export function AssistantPanel({className}: AssistantPanelProps) {
         )}
       </div>
 
-      <div className="grid shrink-0 gap-2 p-3">
+      <div className={cn('grid shrink-0 gap-2 p-3', browsing && 'hidden')}>
         <p className="rounded-lg bg-surface-sunken px-3 py-2 text-chip font-normal text-ink-muted">
-          The assistant isn’t switched on yet. Your questions stay in this window and nothing is
-          sent anywhere.
+          Afrike answers from the data you can see in the admin.
         </p>
         <form onSubmit={submit} className="flex items-center gap-2">
           <Input
@@ -204,9 +264,10 @@ export function AssistantPanel({className}: AssistantPanelProps) {
             aria-label="Ask the assistant"
             placeholder="Ask about sales, stock or prices"
             value={draft}
+            maxLength={4096}
             onChange={event => setDraft(event.target.value)}
           />
-          <Button type="submit" size="icon" aria-label="Send" disabled={!draft.trim()}>
+          <Button type="submit" size="icon" aria-label="Send" disabled={!draft.trim() || thinking}>
             <ArrowUp aria-hidden />
           </Button>
         </form>

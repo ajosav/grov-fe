@@ -60,7 +60,28 @@ async function fetchCatalogue(): Promise<PermissionGroup[]> {
   return body.data;
 }
 
-function render(groups: PermissionGroup[]): string {
+/**
+ * Constants are grouped by the key's first segment (`stock.read` → `PERMISSIONS.STOCK.READ`),
+ * not by the API's screen groups (`store-operations`), so a key's constant never moves when the
+ * roles screen regroups permissions.
+ */
+function byKeyPrefix(groups: PermissionGroup[]): PermissionGroup[] {
+  const modules = new Map<string, Permission[]>();
+  for (const permission of groups.flatMap(group => group.permissions)) {
+    const module = permission.key.split('.')[0] ?? permission.key;
+    modules.set(module, [...(modules.get(module) ?? []), permission]);
+  }
+  return [...modules.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([module, permissions]) => ({
+      module,
+      label: module,
+      permissions: permissions.sort((a, b) => a.key.localeCompare(b.key)),
+    }));
+}
+
+function render(apiGroups: PermissionGroup[]): string {
+  const groups = byKeyPrefix(apiGroups);
   const keys: string[] = [];
   const blocks = groups.map(group => {
     const lines = group.permissions.map(p => {

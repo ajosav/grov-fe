@@ -24,6 +24,7 @@ export function createApi(options: ApiClientOptions) {
     adminAuditLogs: endpoints.adminAuditLogsApi(client),
     adminStock: endpoints.adminStockApi(client),
     adminInventory: endpoints.adminInventoryApi(client),
+    adminAssistant: endpoints.adminAssistantApi(client),
     // gen:resource:api (yarn gen:resource adds endpoint groups above this line)
   };
 }

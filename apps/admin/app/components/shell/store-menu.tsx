@@ -69,6 +69,8 @@ export function StoreMenu() {
   }
 
   const active = options.find(s => s.id === activeStoreId);
+  const hasActiveStores = options.some(store => store.status === 'ACTIVE');
+  const storeLabel = hasActiveStores ? 'Choose a store' : 'No active stores';
 
   const choose = (store: AdminStoreOption) => {
     if (store.id === activeStoreId) return;
@@ -80,13 +82,13 @@ export function StoreMenu() {
   return (
     <DropdownMenu>
       <StoreTrigger
-        title={active?.name ?? 'Choose a store'}
+        title={active?.name ?? storeLabel}
         subtitle={
           allStores
             ? 'All stores access'
             : `${options.length} store${options.length === 1 ? '' : 's'}`
         }
-        label={active ? `Working store: ${active.name}. Change store` : 'Choose a store'}
+        label={active ? `Working store: ${active.name}. Change store` : storeLabel}
         tileName={active?.name}
         attention={!active}
         disabled={switchStore.isPending}

@@ -60,6 +60,7 @@ export default [
     route('stores/:storeId', pg('stores/store')),
 
     route('access/staff', pg('access/staff')),
+    route('access/ai-usage', pg('access/ai-usage')),
     route('access/roles', pg('access/roles')),
     route('access/audit-logs', pg('audit/audit-logs')),
     route('settings', pg('settings')),

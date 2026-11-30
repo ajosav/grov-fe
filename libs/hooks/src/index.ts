@@ -14,6 +14,7 @@ export * from './lib/api/admin-product-analytics';
 export * from './lib/api/admin-audit-logs';
 export * from './lib/api/admin-stock';
 export * from './lib/api/admin-inventory';
+export * from './lib/api/admin-assistant';
 // gen:resource:exports
 export * from './lib/util/use-countdown';
 export * from './lib/util/use-debounce';

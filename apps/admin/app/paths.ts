@@ -50,6 +50,7 @@ export const paths = {
   cities: '/stores/cities',
 
   roles: '/access/roles',
+  aiUsage: '/access/ai-usage',
   staff: '/access/staff',
   auditLogs: '/access/audit-logs',
 } as const;

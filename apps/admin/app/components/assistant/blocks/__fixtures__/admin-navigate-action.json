@@ -1,0 +1,14 @@
+{
+  "actions": [
+    {
+      "actionId": "00000000-0000-4000-8000-000000000001",
+      "label": "Open restock planner",
+      "kind": "navigate",
+      "refs": [],
+      "screen": {
+        "screen": "stock.restock",
+        "params": {}
+      }
+    }
+  ]
+}

@@ -1,38 +1,26 @@
-import {useEffect, useMemo} from 'react';
+import {useMemo} from 'react';
 
-import {useFoods} from '@grov/hooks';
+import {useFoodSeasonSummary} from '@grov/hooks';
 
 import {lagosMonth, summariseSeason} from '../../lib/dashboard/season';
 
 /**
- * Every active food, sorted by what the season means today. Reads all pages of the food list
- * (the list is cursor-paginated), so `loading` stays true until the last page arrives.
+ * Every active food, sorted by what the season means today. The server returns
+ * the foods and the Lagos month in one read, so the dashboard never pages the
+ * whole repository. `loading` stays true until that read arrives.
  */
 export function useSeasonalFoods(enabled: boolean) {
-  const foods = useFoods({}, {enabled});
-  const {hasNextPage, isFetchingNextPage, fetchNextPage} = foods;
-  useEffect(() => {
-    if (hasNextPage && !isFetchingNextPage) void fetchNextPage();
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
-
-  const month = lagosMonth(new Date());
-  const pages = foods.data?.pages;
-  const summary = useMemo(
-    () =>
-      summariseSeason(
-        (pages ?? [])
-          .flatMap(page => page.data)
-          .filter(food => food.status === 'ACTIVE')
-          .map(food => ({id: food.id, name: food.name, seasonMonths: food.seasonMonths})),
-        month
-      ),
-    [pages, month]
-  );
+  const query = useFoodSeasonSummary({enabled});
+  const month = query.data?.month ?? lagosMonth(new Date());
+  const foods = query.data?.foods;
+  const summary = useMemo(() => summariseSeason(foods ?? [], month), [foods, month]);
   return {
     summary,
     month,
-    loading: enabled && (foods.isPending || Boolean(hasNextPage)),
-    error: foods.error,
-    refetch: foods.refetch,
+    loading: enabled && query.isPending,
+    error: query.error,
+    refetch: query.refetch,
   };
 }
+
+export type SeasonalFoods = ReturnType<typeof useSeasonalFoods>;

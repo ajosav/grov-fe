@@ -77,3 +77,35 @@
   backdrop-filter: none;
   background: var(--glass-strong);
 }
+
+/*
+ * Figures arrive by filling in from the left, the way the quantity grows
+ * (bars, segment bars, sparklines), and rings sweep to their value. The
+ * resting state is the final one, so nothing hides if animation never runs.
+ * Rings set `--ring-length` to their circumference.
+ */
+@keyframes grov-reveal-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes grov-ring-fill {
+  from {
+    stroke-dashoffset: var(--ring-length);
+  }
+}
+@utility anim-reveal-x {
+  animation: grov-reveal-x var(--duration-moment) var(--ease-emphasized) both;
+}
+@utility anim-ring-fill {
+  animation: grov-ring-fill var(--duration-moment) var(--ease-emphasized) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-reveal-x,
+  .anim-ring-fill {
+    animation: none;
+  }
+}

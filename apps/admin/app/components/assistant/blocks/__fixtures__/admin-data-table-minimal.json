@@ -1,0 +1,28 @@
+{
+  "blockId": "table-1",
+  "type": "data_table",
+  "data": {
+    "title": "Operations",
+    "asOf": "2026-11-28T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "columns": [
+      {
+        "key": "0",
+        "label": "Product",
+        "align": "start"
+      }
+    ],
+    "rows": [
+      {
+        "ref": "s1",
+        "cells": {
+          "0": "Ofada rice"
+        },
+        "screen": null
+      }
+    ],
+    "total": 1,
+    "hasMore": false,
+    "viewAll": null
+  }
+}

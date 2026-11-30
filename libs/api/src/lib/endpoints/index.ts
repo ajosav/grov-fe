@@ -14,4 +14,5 @@ export * from './admin-product-analytics';
 export * from './admin-audit-logs';
 export * from './admin-stock';
 export * from './admin-inventory';
+export * from './admin-assistant';
 // gen:resource:exports

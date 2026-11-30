@@ -2,65 +2,107 @@
 
 export const PERMISSIONS = {
   ACCESS: {
+    /** Manage roles: Create, edit and archive roles and choose which permissions they carry */
     ROLES_MANAGE: 'access.roles.manage',
+    /** View roles and permissions: See every available permission and the roles built from them */
     ROLES_READ: 'access.roles.read',
+    /** Invite staff: Invite people to the admin console, resend and revoke invites */
     STAFF_INVITE: 'access.staff.invite',
+    /** Manage staff access: Change the roles and stores of staff, suspend, restore or remove their access */
     STAFF_MANAGE: 'access.staff.manage',
+    /** View staff: See who has admin access, their roles and stores, and invites */
     STAFF_READ: 'access.staff.read',
   },
+  AI_CREDITS: {
+    /** Manage AI credits: Change account limits and grant credits */
+    MANAGE: 'ai-credits.manage',
+    /** View AI credits: View accounts, usage and plans */
+    READ: 'ai-credits.read',
+  },
+  ASSISTANT: {
+    /** View AI usage: See how much each person uses the AI assistant and what it costs */
+    USAGE_READ: 'assistant.usage.read',
+  },
   AUDIT: {
+    /** View audit logs: See the history of changes made in the admin console, who made them and when */
     LOGS_READ: 'audit.logs.read',
   },
-  FILES: {
-    PRIVATE_READ: 'files.private.read',
-    PRIVATE_WRITE: 'files.private.write',
-    PUBLIC_WRITE: 'files.public.write',
-  },
   FOODS: {
+    /** Manage foods: Create and edit foods, confirm allergens, set substitutes and planner availability */
     MANAGE: 'foods.manage',
+    /** View foods: Browse foods, their names, allergens, substitutes and availability */
     READ: 'foods.read',
   },
   MEALS: {
+    /** Manage meals: Manage foods and meals: create and edit both, replace meal lines, publish and retire meals */
     MANAGE: 'meals.manage',
+    /** View meals: Browse meals and their ingredient lines */
     READ: 'meals.read',
   },
   ORDERS: {
+    /** Pick and pack orders: Start picking a paid order and mark it packed; packing takes the stock off the shelf */
+    FULFIL: 'orders.fulfil',
+    /** View orders: See the orders placed for the stores you manage, their items and timeline */
     READ: 'orders.read',
   },
   PLANNING: {
+    /** Manage household extras: Set the tea, sugar, milk, bread and snacks that plans add for each city */
     EXTRAS_MANAGE: 'planning.extras.manage',
+    /** View how timetables were chosen: See the decisions, scores and rules behind a generated meal timetable, and replay it without saving */
     GENERATION_READ: 'planning.generation.read',
+    /** Request meal-planner changes: File a request to change how the meal planner chooses meals, with proposed rule values */
     GENERATION_REQUEST_CHANGE: 'planning.generation.request-change',
+    /** Review meal-planner change requests: Accept, reject or mark change requests as implemented */
     GENERATION_REVIEW: 'planning.generation.review',
+    /** Preview plans: Run the planner for a made-up household without saving anything */
     PREVIEW: 'planning.preview',
+    /** View meal plans: Inspect a household’s plan, its cycles and household extras */
     READ: 'planning.read',
   },
   PRODUCTS: {
+    /** Manage store listings: List, delist or pause products at the stores you manage */
     LISTINGS_WRITE: 'products.listings.write',
+    /** Manage products: Create and edit categories, products and size ladders */
     MANAGE: 'products.manage',
+    /** View products: Browse categories, products, sizes and listings */
     READ: 'products.read',
   },
   SHOP: {
+    /** Manage shopper requests: Mark shopper requests as seen, planned or declined */
     REQUESTS_MANAGE: 'shop.requests.manage',
+    /** View shopper requests: See what shoppers ask us to stock, and how often */
     REQUESTS_READ: 'shop.requests.read',
   },
   STOCK: {
+    /** Approve stock adjustments: Approve large count variances and write-offs; resolve alerts */
     ADJUST_APPROVE: 'stock.adjust.approve',
+    /** See stock cost: See what stock cost, its value and margins. Hidden unless granted */
     COST_READ: 'stock.cost.read',
+    /** Count stock: Open, enter and submit counts, and approve small variances */
     COUNT: 'stock.count',
+    /** Manage stock locations: Create, rename and retire locations in your stores */
     LOCATIONS_MANAGE: 'stock.locations.manage',
+    /** View stock: See stock levels and movements at the stores you manage */
     READ: 'stock.read',
+    /** Receive stock: Create and post goods received notes at your stores */
     RECEIVE: 'stock.receive',
+    /** Transfer stock: Start, dispatch, receive and cancel transfers between stores */
     TRANSFER: 'stock.transfer',
+    /** Verify transfers: Verify and complete transfers (not the person who received) */
     TRANSFER_VERIFY: 'stock.transfer.verify',
+    /** Manage stock: Change settings, move stock between statuses and write it off at your stores */
     WRITE: 'stock.write',
   },
   STORES: {
+    /** Manage stores: Add and manage stores and cities, including delivery zones and city defaults */
     MANAGE: 'stores.manage',
+    /** View stores: See stores, their delivery zones and pin coverage */
     READ: 'stores.read',
   },
   SUPPLIERS: {
+    /** Manage suppliers: Add and edit suppliers and their farms */
     MANAGE: 'suppliers.manage',
+    /** View suppliers: See the suppliers and farms goods are bought from */
     READ: 'suppliers.read',
   },
 } as const;
@@ -71,14 +113,15 @@ export type PermissionKey =
   | 'access.staff.invite'
   | 'access.staff.manage'
   | 'access.staff.read'
+  | 'ai-credits.manage'
+  | 'ai-credits.read'
+  | 'assistant.usage.read'
   | 'audit.logs.read'
-  | 'files.private.read'
-  | 'files.private.write'
-  | 'files.public.write'
   | 'foods.manage'
   | 'foods.read'
   | 'meals.manage'
   | 'meals.read'
+  | 'orders.fulfil'
   | 'orders.read'
   | 'planning.extras.manage'
   | 'planning.generation.read'

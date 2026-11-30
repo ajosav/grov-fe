@@ -1,0 +1,323 @@
+{
+  "blockId": "chart-1",
+  "type": "chart",
+  "data": {
+    "title": "Operations",
+    "asOf": "2026-11-28T09:00:00.000Z",
+    "scope": "At Lekki store",
+    "kind": "line",
+    "valueLabel": "Orders",
+    "points": [
+      {
+        "label": "Day 1",
+        "value": 3,
+        "display": "3"
+      },
+      {
+        "label": "Day 2",
+        "value": 4,
+        "display": "4"
+      },
+      {
+        "label": "Day 3",
+        "value": 5,
+        "display": "5"
+      },
+      {
+        "label": "Day 4",
+        "value": 6,
+        "display": "6"
+      },
+      {
+        "label": "Day 5",
+        "value": 7,
+        "display": "7"
+      },
+      {
+        "label": "Day 6",
+        "value": 8,
+        "display": "8"
+      },
+      {
+        "label": "Day 7",
+        "value": 9,
+        "display": "9"
+      },
+      {
+        "label": "Day 8",
+        "value": 10,
+        "display": "10"
+      },
+      {
+        "label": "Day 9",
+        "value": 11,
+        "display": "11"
+      },
+      {
+        "label": "Day 10",
+        "value": 12,
+        "display": "12"
+      },
+      {
+        "label": "Day 11",
+        "value": 13,
+        "display": "13"
+      },
+      {
+        "label": "Day 12",
+        "value": 14,
+        "display": "14"
+      },
+      {
+        "label": "Day 13",
+        "value": 15,
+        "display": "15"
+      },
+      {
+        "label": "Day 14",
+        "value": 16,
+        "display": "16"
+      },
+      {
+        "label": "Day 15",
+        "value": 17,
+        "display": "17"
+      },
+      {
+        "label": "Day 16",
+        "value": 18,
+        "display": "18"
+      },
+      {
+        "label": "Day 17",
+        "value": 19,
+        "display": "19"
+      },
+      {
+        "label": "Day 18",
+        "value": 20,
+        "display": "20"
+      },
+      {
+        "label": "Day 19",
+        "value": 21,
+        "display": "21"
+      },
+      {
+        "label": "Day 20",
+        "value": 22,
+        "display": "22"
+      },
+      {
+        "label": "Day 21",
+        "value": 23,
+        "display": "23"
+      },
+      {
+        "label": "Day 22",
+        "value": 24,
+        "display": "24"
+      },
+      {
+        "label": "Day 23",
+        "value": 25,
+        "display": "25"
+      },
+      {
+        "label": "Day 24",
+        "value": 26,
+        "display": "26"
+      },
+      {
+        "label": "Day 25",
+        "value": 27,
+        "display": "27"
+      },
+      {
+        "label": "Day 26",
+        "value": 28,
+        "display": "28"
+      },
+      {
+        "label": "Day 27",
+        "value": 29,
+        "display": "29"
+      },
+      {
+        "label": "Day 28",
+        "value": 30,
+        "display": "30"
+      },
+      {
+        "label": "Day 29",
+        "value": 31,
+        "display": "31"
+      },
+      {
+        "label": "Day 30",
+        "value": 32,
+        "display": "32"
+      },
+      {
+        "label": "Day 31",
+        "value": 33,
+        "display": "33"
+      },
+      {
+        "label": "Day 32",
+        "value": 34,
+        "display": "34"
+      },
+      {
+        "label": "Day 33",
+        "value": 35,
+        "display": "35"
+      },
+      {
+        "label": "Day 34",
+        "value": 36,
+        "display": "36"
+      },
+      {
+        "label": "Day 35",
+        "value": 37,
+        "display": "37"
+      },
+      {
+        "label": "Day 36",
+        "value": 38,
+        "display": "38"
+      },
+      {
+        "label": "Day 37",
+        "value": 39,
+        "display": "39"
+      },
+      {
+        "label": "Day 38",
+        "value": 40,
+        "display": "40"
+      },
+      {
+        "label": "Day 39",
+        "value": 41,
+        "display": "41"
+      },
+      {
+        "label": "Day 40",
+        "value": 42,
+        "display": "42"
+      },
+      {
+        "label": "Day 41",
+        "value": 43,
+        "display": "43"
+      },
+      {
+        "label": "Day 42",
+        "value": 44,
+        "display": "44"
+      },
+      {
+        "label": "Day 43",
+        "value": 45,
+        "display": "45"
+      },
+      {
+        "label": "Day 44",
+        "value": 46,
+        "display": "46"
+      },
+      {
+        "label": "Day 45",
+        "value": 47,
+        "display": "47"
+      },
+      {
+        "label": "Day 46",
+        "value": 48,
+        "display": "48"
+      },
+      {
+        "label": "Day 47",
+        "value": 49,
+        "display": "49"
+      },
+      {
+        "label": "Day 48",
+        "value": 50,
+        "display": "50"
+      },
+      {
+        "label": "Day 49",
+        "value": 51,
+        "display": "51"
+      },
+      {
+        "label": "Day 50",
+        "value": 52,
+        "display": "52"
+      },
+      {
+        "label": "Day 51",
+        "value": 53,
+        "display": "53"
+      },
+      {
+        "label": "Day 52",
+        "value": 54,
+        "display": "54"
+      },
+      {
+        "label": "Day 53",
+        "value": 55,
+        "display": "55"
+      },
+      {
+        "label": "Day 54",
+        "value": 56,
+        "display": "56"
+      },
+      {
+        "label": "Day 55",
+        "value": 57,
+        "display": "57"
+      },
+      {
+        "label": "Day 56",
+        "value": 58,
+        "display": "58"
+      },
+      {
+        "label": "Day 57",
+        "value": 59,
+        "display": "59"
+      },
+      {
+        "label": "Day 58",
+        "value": 60,
+        "display": "60"
+      },
+      {
+        "label": "Day 59",
+        "value": 61,
+        "display": "61"
+      },
+      {
+        "label": "Day 60",
+        "value": 62,
+        "display": "62"
+      },
+      {
+        "label": "Day 61",
+        "value": 63,
+        "display": "63"
+      },
+      {
+        "label": "Day 62",
+        "value": 64,
+        "display": "64"
+      }
+    ]
+  }
+}

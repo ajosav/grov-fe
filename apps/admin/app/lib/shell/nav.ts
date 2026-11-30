@@ -369,6 +369,12 @@ export const ADMIN_NAV: NavGroup[] = [
             requires: {allOf: [PERMISSIONS.ACCESS.ROLES_READ]},
           }),
           page({
+            to: paths.aiUsage,
+            label: 'AI usage',
+            icon: BarChart3,
+            requires: {allOf: [PERMISSIONS.ASSISTANT.USAGE_READ]},
+          }),
+          page({
             to: paths.auditLogs,
             label: 'Audit logs',
             icon: ScrollText,

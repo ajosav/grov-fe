@@ -2,11 +2,11 @@ import {Sparkles} from 'lucide-react';
 
 import {cn} from '@grov/ui';
 
-import {useAssistant} from './assistant-context';
+import {useAssistantPanel} from './assistant-context';
 
 /** Top-bar entry to the assistant panel. */
 export function AskAiButton({disabled}: {disabled?: boolean}) {
-  const {open, toggle} = useAssistant();
+  const {open, toggle} = useAssistantPanel();
   return (
     <button
       type="button"

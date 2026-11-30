@@ -16,7 +16,7 @@ import {
   AssistantLauncher,
   AssistantPanel,
   AssistantProvider,
-  useAssistant,
+  useAssistantPanel,
 } from '../assistant';
 import {InboxButton, SupportPanel, SupportProvider, useSupport} from '../support';
 import {AdminSidebar} from './admin-sidebar';
@@ -40,7 +40,7 @@ export function AdminShell({children}: {children: ReactNode}) {
 function Frame({children}: {children: ReactNode}) {
   const {check} = usePermissions();
   const support = useSupport();
-  const assistant = useAssistant();
+  const assistant = useAssistantPanel();
   const [sidebarTheme] = useSidebarTheme();
   const themeProps = sidebarThemeProps(sidebarTheme);
   const wide = useMediaQuery('(min-width: 80rem)');
@@ -145,7 +145,7 @@ function Frame({children}: {children: ReactNode}) {
         <main
           key={pathname}
           className={cn(
-            'w-full flex-1',
+            'admin-page-in w-full flex-1',
             fullBleed && !onSupportPage
               ? 'flex flex-col'
               : cn(
@@ -161,7 +161,7 @@ function Frame({children}: {children: ReactNode}) {
       {docked ? (
         <aside
           aria-label="Support inbox"
-          className="sticky top-0 hidden h-dvh border-l border-line xl:block"
+          className="admin-slide-in-forward sticky top-0 hidden h-dvh border-l border-line xl:block"
         >
           <SupportPanel canDock />
         </aside>
@@ -169,7 +169,7 @@ function Frame({children}: {children: ReactNode}) {
       {assistantDocked ? (
         <aside
           aria-label="AI assistant"
-          className="sticky top-0 hidden h-dvh border-l border-line xl:block"
+          className="admin-slide-in-forward sticky top-0 hidden h-dvh border-l border-line xl:block"
         >
           <AssistantPanel />
         </aside>

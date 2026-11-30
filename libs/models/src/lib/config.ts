@@ -13,6 +13,7 @@ const brandName = read(env.VITE_BRAND_NAME, 'Grov');
 
 export const appConfig = {
   brandName,
+  aiWsUrl: read(env.VITE_AI_WS_URL, ''),
   apiBaseUrl: read(env.VITE_API_BASE_URL, 'http://localhost:3000').replace(/\/+$/, ''),
   cookiePrefix: read(env.VITE_COOKIE_PREFIX, slug(brandName)),
   googleClientId: read(env.VITE_GOOGLE_CLIENT_ID, ''),

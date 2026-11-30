@@ -33,7 +33,7 @@ export function CoverBar({cover, className}: {cover: StockCover; className?: str
       </div>
       <div className="h-2 rounded-pill bg-surface-sunken" aria-hidden>
         <div
-          className={cn('h-2 rounded-pill', STATUS[cover.status].bar)}
+          className={cn('anim-reveal-x h-2 rounded-pill', STATUS[cover.status].bar)}
           style={{width: `${width}%`}}
         />
       </div>

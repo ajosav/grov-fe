@@ -66,6 +66,7 @@ export const queryKeys = {
   adminFoods: {
     all: ['admin', 'foods'] as const,
     list: (filters: {q?: string}) => ['admin', 'foods', 'list', filters] as const,
+    seasonSummary: ['admin', 'foods', 'season-summary'] as const,
     detail: (id: string) => ['admin', 'foods', 'detail', id] as const,
     products: (id: string) => ['admin', 'foods', 'products', id] as const,
   },
@@ -127,6 +128,13 @@ export const queryKeys = {
     count: (id: string) => ['admin', 'inventory', 'count', id] as const,
     suppliers: (params: object) => ['admin', 'inventory', 'suppliers', params] as const,
     supplier: (id: string) => ['admin', 'inventory', 'supplier', id] as const,
+  },
+  adminAssistant: {
+    all: ['admin', 'assistant'] as const,
+    list: (params: object) => ['admin', 'assistant', 'usage', params] as const,
+    detail: (id: string, params: object) => ['admin', 'assistant', 'usage', id, params] as const,
+    conversations: ['admin', 'assistant', 'conversations'] as const,
+    conversation: (id: string) => ['admin', 'assistant', 'conversations', id] as const,
   },
   // gen:resource:keys
 } as const;
