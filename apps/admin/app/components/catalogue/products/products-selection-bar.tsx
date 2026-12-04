@@ -16,6 +16,8 @@ export interface ProductsSelectionBarProps {
   onUnpublish: () => void;
   onExport: () => void;
   onClear: () => void;
+  /** What is being selected, for the empty hint. Defaults to products. */
+  noun?: string;
   className?: string;
 }
 
@@ -35,6 +37,7 @@ export function ProductsSelectionBar({
   onUnpublish,
   onExport,
   onClear,
+  noun = 'products',
   className,
 }: ProductsSelectionBarProps) {
   const all = pageCount > 0 && count === pageCount;
@@ -68,7 +71,7 @@ export function ProductsSelectionBar({
               {count} of {pageCount} selected
             </span>
           ) : showSelectAll ? null : (
-            <span className="text-ink-muted">Select products to act on them together</span>
+            <span className="text-ink-muted">Select {noun} to act on them together</span>
           )}
         </span>
       </div>

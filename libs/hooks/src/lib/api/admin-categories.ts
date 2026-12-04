@@ -20,6 +20,7 @@ function useCategoryWritten() {
     await Promise.all([
       queryClient.invalidateQueries({queryKey: queryKeys.adminCategories.all}),
       queryClient.invalidateQueries({queryKey: queryKeys.adminProducts.all}),
+      queryClient.invalidateQueries({queryKey: queryKeys.adminFoods.readiness}),
     ]);
   };
 }

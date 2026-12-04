@@ -1226,8 +1226,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Foods, newest first, searchable in any language */
-        get: operations["FoodsAdmin_list"];
+        /** List foods with their market commodity and product links */
+        get: operations["FoodCatalogueAdmin_list"];
         put?: never;
         /** Add a food to the repository */
         post: operations["FoodsAdmin_create"];
@@ -1254,6 +1254,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/foods/{foodId}/commodity": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read the commodity profile for a food */
+        get: operations["FoodsAdmin_readCommodity"];
+        /** Propose a food commodity profile */
+        put: operations["FoodsAdmin_proposeCommodity"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/foods/{foodId}/commodity/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm another admin’s commodity proposal */
+        post: operations["FoodsAdmin_confirmCommodity"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/foods/{foodId}": {
         parameters: {
             query?: never;
@@ -1261,8 +1296,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** A food with names, substitutes and availability */
-        get: operations["FoodsAdmin_get"];
+        /** A food with names, substitutes, availability and meals using it */
+        get: operations["FoodCatalogueAdmin_get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1695,6 +1730,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/products/without-food": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Active products requiring a food link */
+        get: operations["ProductsAdmin_withoutFood"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/products/{productId}": {
         parameters: {
             query?: never;
@@ -1877,6 +1929,40 @@ export interface paths {
          * @description Prefills the name from the food and links it last in brand order. The product starts inactive with no sizes: add the ladder with `PUT /admin/products/{id}/sizes`, set a price, then switch it on and list it.
          */
         post: operations["FoodProductsAdmin_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/foods/table": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Foods A to Z in numbered pages, with the total for the filters */
+        get: operations["FoodCatalogueAdmin_table"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/foods/readiness": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Food commodity readiness checks and totals */
+        get: operations["FoodCatalogueAdmin_readiness"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -4004,6 +4090,60 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/product-analytics/foods/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Food portfolio: counts, food-linked revenue, stock, season, plan demand and setup gaps */
+        get: operations["FoodAnalyticsAdmin_summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/product-analytics/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Foods with their linked products’ sales, stock, cover, margin and plan demand
+         * @description Numbered pages sorted by computed metrics in the database. Retired foods are left out unless `status=RETIRED`.
+         */
+        get: operations["FoodAnalyticsAdmin_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/product-analytics/foods/{foodId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One food’s sales, profit, stock cover, plan demand and daily series, by product and store */
+        get: operations["FoodAnalyticsAdmin_performance"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/product-analytics/products/{productId}/performance": {
         parameters: {
             query?: never;
@@ -5878,6 +6018,11 @@ export interface components {
             kind: "TERM";
             text: string;
         };
+        /** @enum {string} */
+        /** @description FROM_SOURCE follows the season of the food this one is made from. */
+        FoodSeasonStatus: "UNSET" | "ALL_YEAR" | "TAGGED" | "FROM_SOURCE";
+        /** @enum {string} */
+        EffectiveSeasonStatus: "UNSET" | "ALL_YEAR" | "TAGGED";
         FoodName: {
             /** @enum {string} */
             language: "EN" | "YO" | "IG" | "HA" | "PCM" | "OTHER";
@@ -5912,7 +6057,17 @@ export interface components {
             /** Format: date-time */
             allergensCheckedAt: string | null;
             flags: ("PORK" | "BEEF" | "ALCOHOL" | "ANIMAL_PRODUCT" | "FRIED")[];
+            seasonStatus: components["schemas"]["FoodSeasonStatus"];
             seasonMonths: number[] | null;
+            effectiveSeasonStatus: components["schemas"]["EffectiveSeasonStatus"];
+            /** @description The season in force: the source food’s months for a food that follows its source. */
+            effectiveSeasonMonths: number[] | null;
+            /** @description The food this one is made from, if any. */
+            sourceFood: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+            } | null;
             names: components["schemas"]["FoodName"][];
             /** Format: date-time */
             createdAt: string;
@@ -5988,43 +6143,6 @@ export interface components {
             /** @enum {string} */
             status: "DRAFT" | "PUBLISHED" | "RETIRED";
         };
-        FoodPageEnvelope: {
-            /** @enum {boolean} */
-            status: true;
-            /** @example 200 */
-            statusCode: number;
-            /** @example Success */
-            message: string;
-            data: components["schemas"]["Food"][];
-            meta: components["schemas"]["PaginationMeta"];
-        };
-        Food: {
-            /**
-             * Format: uuid
-             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
-             */
-            id: string;
-            slug: string;
-            name: string;
-            /** @enum {string} */
-            status: "CANDIDATE" | "ACTIVE" | "RETIRED";
-            /** @example kg */
-            baseUnit: string;
-            /** @enum {string} */
-            foodGroup: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
-            shelfLifeDays: number;
-            allergens: components["schemas"]["AllergenRef"][];
-            allergensChecked: boolean;
-            /** Format: date-time */
-            allergensCheckedAt: string | null;
-            flags: ("PORK" | "BEEF" | "ALCOHOL" | "ANIMAL_PRODUCT" | "FRIED")[];
-            seasonMonths: number[] | null;
-            names: components["schemas"]["FoodName"][];
-            /** Format: date-time */
-            createdAt: string;
-            /** Format: date-time */
-            updatedAt: string;
-        };
         FoodSeasonSummaryEnvelope: {
             /** @enum {boolean} */
             status: true;
@@ -6045,7 +6163,38 @@ export interface components {
              */
             id: string;
             name: string;
+            /** @description The season in force; a derived food shows its source's. */
+            seasonStatus: components["schemas"]["EffectiveSeasonStatus"];
+            /** @description Months 1–12 for tagged foods. */
             seasonMonths: number[] | null;
+            followsSource: boolean;
+        };
+        CommodityResponseEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["CommodityResponse"];
+        };
+        CommodityResponse: {
+            profile: components["schemas"]["CommodityProfile"] | null;
+        };
+        CommodityProfile: {
+            /** @enum {string} */
+            status: "PROPOSED" | "CONFIRMED";
+            /** @example kg */
+            displayUnit: string;
+            forecastEligible: boolean;
+            displayGrade: string | null;
+            grades: string[];
+            requestedForecastEligibility: boolean;
+            /** Format: date-time */
+            proposedAt: string;
+            /** Format: date-time */
+            confirmedAt: string | null;
+            canConfirm: boolean;
         };
         FoodAvailabilityListEnvelope: {
             /** @enum {boolean} */
@@ -6369,6 +6518,7 @@ export interface components {
             sort: number;
             discretionaryRank: number | null;
             active: boolean;
+            tracksCommodity: boolean;
             productCount: number;
             /** Format: date-time */
             createdAt: string;
@@ -6507,6 +6657,30 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
         };
+        ProductsWithoutFoodPageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["ProductWithoutFood"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        ProductWithoutFood: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            displayName: string;
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            categoryId: string;
+            categoryName: string;
+        };
         StoreListingPageEnvelope: {
             /** @enum {boolean} */
             status: true;
@@ -6603,6 +6777,112 @@ export interface components {
             active: boolean;
             /** @description Brand order for the food: 1 is tried first by the planner. */
             rank: number;
+        };
+        FoodCataloguePageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodCatalogueItem"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        FoodCatalogueItem: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            slug: string;
+            name: string;
+            /** @enum {string} */
+            status: "CANDIDATE" | "ACTIVE" | "RETIRED";
+            /** @example kg */
+            baseUnit: string;
+            /** @enum {string} */
+            foodGroup: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+            shelfLifeDays: number;
+            allergens: components["schemas"]["AllergenRef"][];
+            allergensChecked: boolean;
+            /** Format: date-time */
+            allergensCheckedAt: string | null;
+            flags: ("PORK" | "BEEF" | "ALCOHOL" | "ANIMAL_PRODUCT" | "FRIED")[];
+            seasonStatus: components["schemas"]["FoodSeasonStatus"];
+            seasonMonths: number[] | null;
+            effectiveSeasonStatus: components["schemas"]["EffectiveSeasonStatus"];
+            /** @description The season in force: the source food’s months for a food that follows its source. */
+            effectiveSeasonMonths: number[] | null;
+            /** @description The food this one is made from, if any. */
+            sourceFood: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+            } | null;
+            names: components["schemas"]["FoodName"][];
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+            productCount: number;
+            commodity: components["schemas"]["CommoditySummary"] | null;
+        };
+        CommoditySummary: {
+            /** @enum {string} */
+            status: "PROPOSED" | "CONFIRMED";
+            /** @example kg */
+            displayUnit: string;
+            forecastEligible: boolean;
+        };
+        FoodCatalogueTableEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodCatalogueTable"];
+        };
+        FoodCatalogueTable: {
+            items: components["schemas"]["FoodCatalogueItem"][];
+            total: number;
+            page: number;
+            pageSize: number;
+        };
+        FoodReadinessEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodReadiness"];
+        };
+        FoodReadiness: {
+            foods: components["schemas"]["FoodReadinessItem"][];
+            totals: {
+                foods: number;
+                unmapped: number;
+                seasonUnset: number;
+                profileUnconfirmed: number;
+                unitNotConvertible: number;
+                soldSeasonUnset: number;
+            };
+        };
+        FoodReadinessItem: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            status: "CANDIDATE" | "ACTIVE" | "RETIRED";
+            sold: boolean;
+            mapped: boolean;
+            seasonSet: boolean;
+            profileConfirmed: boolean;
+            unitConverts: boolean;
         };
         PriceSnapshotEnvelope: {
             /** @enum {boolean} */
@@ -9712,6 +9992,226 @@ export interface components {
             field: string;
             before: string | null;
             after: string | null;
+        };
+        FoodPortfolioSummaryEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodPortfolioSummary"];
+        };
+        FoodPortfolioSummary: {
+            period: components["schemas"]["AnalyticsPeriod"];
+            foods: {
+                total: number;
+                active: number;
+                candidate: number;
+                retired: number;
+            };
+            /** @description Non-retired, linked. */
+            withProducts: number;
+            /** @description Non-retired, unlinked. */
+            withoutProducts: number;
+            /** @description Foods with a sale in the period. */
+            sold: number;
+            revenue: components["schemas"]["ComparedMetric"];
+            orders: components["schemas"]["ComparedMetric"];
+            /** @description Share of all product revenue that came from food-linked products. */
+            revenueCoverageBps: number | null;
+            /** @description Published products not linked to a food. */
+            unlinkedProducts: number;
+            outOfStock: number;
+            lowStock: number;
+            inSeason: number;
+            forecastEligible: number;
+            plannedHouseholds: number;
+            gaps: {
+                needsSetup: number;
+                seasonUnset: number;
+                allergensUnchecked: number;
+                noCommodity: number;
+                commodityPending: number;
+            };
+            byGroup: components["schemas"]["FoodGroupShare"][];
+        };
+        FoodGroupShare: {
+            /** @enum {string} */
+            foodGroup: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+            foods: number;
+            revenue: components["schemas"]["Money"];
+        };
+        /**
+         * @description What a non-retired food still needs before it can drive stock and forecasts.
+         * @enum {string}
+         */
+        FoodSetupGap: "NO_PRODUCTS" | "SEASON_UNSET" | "ALLERGENS_UNCHECKED" | "NO_COMMODITY" | "COMMODITY_PENDING";
+        FoodPortfolioPageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodPortfolioPage"];
+        };
+        FoodPortfolioPage: {
+            items: components["schemas"]["FoodPortfolioRow"][];
+            total: number;
+            page: number;
+            pageSize: number;
+            period: components["schemas"]["AnalyticsPeriod"];
+        };
+        FoodPortfolioRow: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            id: string;
+            slug: string;
+            name: string;
+            /** @description First non-English name, for scanning. */
+            localName: string | null;
+            /** @enum {string} */
+            foodGroup: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+            /** @enum {string} */
+            status: "CANDIDATE" | "ACTIVE" | "RETIRED";
+            baseUnit: string;
+            /** @description The season in force: a derived food shows its source's. */
+            seasonStatus: components["schemas"]["EffectiveSeasonStatus"];
+            seasonMonths: number[] | null;
+            seasonFollowsSource: boolean;
+            /** @description The food this one is made from, if any. */
+            madeFrom: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+            } | null;
+            /** @description In season this month. Null when season unset. */
+            inSeason: boolean | null;
+            /** @enum {string|null} */
+            commodityStatus: "PROPOSED" | "CONFIRMED" | null;
+            forecastEligible: boolean;
+            /** @description Linked products. */
+            products: number;
+            /** @description Linked products that are published. */
+            liveProducts: number;
+            /** @description Published meals that use it. */
+            meals: number;
+            revenue: components["schemas"]["Money"];
+            revenueChangeBps: number | null;
+            /** @description Sold in the period, in the food’s base unit. */
+            qtySold: number;
+            orders: number;
+            /** @description On hand minus reserved across linked products, base unit. Null when none is counted. */
+            availableQty: number | null;
+            stockState: components["schemas"]["StockState"];
+            /** @description Available ÷ average daily sales in the period. Null with no sales or no count. */
+            coverDays: number | null;
+            marginBps: number | null;
+            /** @description Households with it in a current or next plan. */
+            plannedHouseholds: number;
+            /** @description Quantity those plans need, base unit. */
+            plannedQty: number;
+            setupGaps: components["schemas"]["FoodSetupGap"][];
+        };
+        FoodPerformanceEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["FoodPerformance"];
+        };
+        FoodPerformance: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            foodId: string;
+            baseUnit: string;
+            period: components["schemas"]["AnalyticsPeriod"];
+            kpis: {
+                revenue: components["schemas"]["ComparedMetric"];
+                grossProfit: components["schemas"]["ComparedMetric"];
+                costCoverageBps: number | null;
+                qtySold: components["schemas"]["ComparedMetric"];
+                orders: components["schemas"]["ComparedMetric"];
+                buyers: components["schemas"]["ComparedMetric"];
+                marginBps: number | null;
+            };
+            stock: {
+                availableQty: number | null;
+                stockState: components["schemas"]["StockState"];
+                trackedStores: number;
+                outStores: number;
+                lowStores: number;
+                coverDays: number | null;
+                /** @description Average sold per day in the period. */
+                dailySales: number;
+            };
+            demand: {
+                plannedHouseholds: number;
+                plannedQty: number;
+                currentQty: number;
+                upcomingQty: number;
+                meals: number;
+            };
+            series: components["schemas"]["FoodSalesPoint"][];
+            products: components["schemas"]["FoodProductPerformance"][];
+            stores: components["schemas"]["FoodStorePerformance"][];
+        };
+        FoodSalesPoint: {
+            /** Format: date */
+            day: string;
+            revenue: components["schemas"]["Money"];
+            orders: number;
+            qty: number;
+        };
+        FoodProductPerformance: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            productId: string;
+            rank: number;
+            sku: string;
+            displayName: string;
+            brand: string | null;
+            coverImagePath: string | null;
+            baseUnit: string;
+            active: boolean;
+            draft: boolean;
+            defaultSizeLabel: string | null;
+            priceMin: components["schemas"]["Money"] | null;
+            priceMax: components["schemas"]["Money"] | null;
+            marginBps: number | null;
+            availableQty: number | null;
+            stockState: components["schemas"]["StockState"];
+            revenue: components["schemas"]["Money"];
+            revenueChangeBps: number | null;
+            qtySold: number;
+            orders: number;
+            /** @description This product’s share of the food’s revenue. */
+            shareBps: number | null;
+        };
+        FoodStorePerformance: {
+            /**
+             * Format: uuid
+             * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+             */
+            storeId: string;
+            name: string;
+            revenue: components["schemas"]["Money"];
+            qtySold: number;
+            orders: number;
+            availableQty: number | null;
+            stockState: components["schemas"]["StockState"];
+            coverDays: number | null;
+            plannedHouseholds: number;
+            plannedQty: number;
         };
         ProductPerformanceEnvelope: {
             /** @enum {boolean} */
@@ -14869,7 +15369,7 @@ export interface operations {
             };
         };
     };
-    FoodsAdmin_list: {
+    FoodCatalogueAdmin_list: {
         parameters: {
             query?: {
                 limit?: number;
@@ -14877,6 +15377,9 @@ export interface operations {
                 q?: string;
                 status?: "CANDIDATE" | "ACTIVE" | "RETIRED";
                 foodGroup?: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+                seasonStatus?: components["schemas"]["FoodSeasonStatus"];
+                forecastEligible?: string;
+                mapped?: string;
             };
             header?: never;
             path?: never;
@@ -14890,7 +15393,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FoodPageEnvelope"];
+                    "application/json": components["schemas"]["FoodCataloguePageEnvelope"];
                 };
             };
             /** @description Client error */
@@ -14933,7 +15436,10 @@ export interface operations {
                     shelfLifeDays: number;
                     allergenIds?: string[];
                     flags?: ("PORK" | "BEEF" | "ALCOHOL" | "ANIMAL_PRODUCT" | "FRIED")[];
+                    seasonStatus?: components["schemas"]["FoodSeasonStatus"];
                     seasonMonths?: number[] | null;
+                    /** @description The food this one is made from. One level only. */
+                    sourceFoodId?: string | null;
                     names?: components["schemas"]["FoodName"][];
                 };
             };
@@ -15006,7 +15512,139 @@ export interface operations {
             };
         };
     };
-    FoodsAdmin_get: {
+    FoodsAdmin_readCommodity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                foodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommodityResponseEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodsAdmin_proposeCommodity: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                foodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @example kg */
+                    displayUnit: string;
+                    displayGrade?: string | null;
+                    grades: string[];
+                    forecastEligible: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommodityResponseEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodsAdmin_confirmCommodity: {
+        parameters: {
+            query: {
+                proposedAt: string;
+            };
+            header?: never;
+            path: {
+                foodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommodityResponseEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodCatalogueAdmin_get: {
         parameters: {
             query?: never;
             header?: never;
@@ -15067,7 +15705,10 @@ export interface operations {
                     foodGroup?: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
                     shelfLifeDays?: number;
                     flags?: ("PORK" | "BEEF" | "ALCOHOL" | "ANIMAL_PRODUCT" | "FRIED")[];
+                    seasonStatus?: components["schemas"]["FoodSeasonStatus"];
                     seasonMonths?: number[] | null;
+                    /** @description The food this one is made from. One level only. */
+                    sourceFoodId?: string | null;
                     names?: components["schemas"]["FoodName"][];
                 };
             };
@@ -16470,6 +17111,7 @@ export interface operations {
                     sort?: number;
                     discretionaryRank?: number | null;
                     active?: boolean;
+                    tracksCommodity?: boolean;
                 };
             };
         };
@@ -16636,6 +17278,47 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    ProductsAdmin_withoutFood: {
+        parameters: {
+            query?: {
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProductsWithoutFoodPageEnvelope"];
                 };
             };
             /** @description Client error */
@@ -17283,6 +17966,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    expectedProductIds?: string[];
                     /** @description The whole list in brand order: the first is rank 1. Products left out are unlinked. */
                     productIds: string[];
                 };
@@ -17352,6 +18036,91 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ProductEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodCatalogueAdmin_table: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: "CANDIDATE" | "ACTIVE" | "RETIRED";
+                foodGroup?: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+                seasonStatus?: components["schemas"]["FoodSeasonStatus"];
+                forecastEligible?: string;
+                mapped?: string;
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodCatalogueTableEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodCatalogueAdmin_readiness: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodReadinessEnvelope"];
                 };
             };
             /** @description Client error */
@@ -23294,6 +24063,165 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ActivityPageEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodAnalyticsAdmin_summary: {
+        parameters: {
+            query?: {
+                /** @description First day (Lagos), inclusive. */
+                from?: string;
+                /** @description Last day (Lagos), inclusive. Defaults to today. */
+                to?: string;
+                /** @description One store. Leave out for every store you can see. */
+                storeId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodPortfolioSummaryEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodAnalyticsAdmin_list: {
+        parameters: {
+            query?: {
+                /** @description First day (Lagos), inclusive. */
+                from?: string;
+                /** @description Last day (Lagos), inclusive. Defaults to today. */
+                to?: string;
+                /** @description One store. Leave out for every store you can see. */
+                storeId?: string;
+                q?: string;
+                foodGroup?: "GRAIN" | "TUBER_ROOT" | "LEGUME" | "VEGETABLE" | "LEAFY_GREEN" | "FRUIT" | "MEAT" | "FISH_SEAFOOD" | "EGG" | "DAIRY" | "OIL_FAT" | "SEED_NUT" | "SPICE_SEASONING" | "SUGAR_SWEET" | "BEVERAGE" | "OTHER";
+                status?: "CANDIDATE" | "ACTIVE" | "RETIRED";
+                /** @description Foods with at least one linked product, or none. */
+                products?: "with" | "without";
+                stock?: components["schemas"]["StockState"];
+                /** @description The season in force. FROM_SOURCE picks foods that follow the season of their source. */
+                seasonStatus?: components["schemas"]["FoodSeasonStatus"];
+                /** @description Made from another food (true), or not (false). */
+                derived?: string;
+                /** @description In season this month (Lagos), or out of it. */
+                inSeason?: string;
+                commodity?: "none" | "proposed" | "confirmed";
+                forecastEligible?: string;
+                /** @description Non-retired foods with at least one setup gap. */
+                needsSetup?: string;
+                /** @description Non-retired foods with this setup gap. */
+                gap?: components["schemas"]["FoodSetupGap"];
+                sort?: "name" | "revenue" | "change" | "sold" | "orders" | "stock" | "cover" | "products" | "demand" | "margin";
+                dir?: "asc" | "desc";
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodPortfolioPageEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    FoodAnalyticsAdmin_performance: {
+        parameters: {
+            query?: {
+                /** @description First day (Lagos), inclusive. */
+                from?: string;
+                /** @description Last day (Lagos), inclusive. Defaults to today. */
+                to?: string;
+                /** @description One store. Leave out for every store you can see. */
+                storeId?: string;
+            };
+            header?: never;
+            path: {
+                foodId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodPerformanceEnvelope"];
                 };
             };
             /** @description Client error */

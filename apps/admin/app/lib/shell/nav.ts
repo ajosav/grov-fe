@@ -6,8 +6,8 @@ import {
   BarChart3,
   Boxes,
   CalendarClock,
-  ChefHat,
   ClipboardCheck,
+  ClipboardList,
   CookingPot,
   FlaskConical,
   FolderTree,
@@ -35,6 +35,7 @@ import {
   UserRound,
   UsersRound,
   Warehouse,
+  Wheat,
 } from 'lucide-react';
 import {matchPath} from 'react-router';
 
@@ -120,6 +121,36 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     label: 'Commerce',
     entries: [
+      // Food drives products, stock and forecasts, so it leads the Commerce group.
+      section({
+        id: 'foods',
+        label: 'Foods',
+        icon: Wheat,
+        children: [
+          page({
+            to: paths.foods,
+            label: 'Food portfolio',
+            icon: Apple,
+            requires: {allOf: [PERMISSIONS.FOODS.READ]},
+            keywords: [
+              'foods',
+              'commodities',
+              'ingredients',
+              'allergens',
+              'substitutes',
+              'season',
+              'demand',
+            ],
+          }),
+          page({
+            to: paths.foodSetup,
+            label: 'Food setup',
+            icon: ClipboardList,
+            requires: {allOf: [PERMISSIONS.FOODS.READ]},
+            keywords: ['readiness', 'unlinked products', 'link products', 'mapping', 'gaps'],
+          }),
+        ],
+      }),
       section({
         id: 'catalogue',
         label: 'Catalogue',
@@ -260,26 +291,12 @@ export const ADMIN_NAV: NavGroup[] = [
   {
     label: 'Food and planning',
     entries: [
-      section({
-        id: 'meals',
+      page({
+        to: paths.meals,
         label: 'Meals',
-        icon: ChefHat,
-        children: [
-          page({
-            to: paths.foods,
-            label: 'Foods',
-            icon: Apple,
-            requires: {allOf: [PERMISSIONS.FOODS.READ]},
-            keywords: ['allergens', 'substitutes'],
-          }),
-          page({
-            to: paths.meals,
-            label: 'Meals',
-            icon: CookingPot,
-            requires: {allOf: [PERMISSIONS.MEALS.READ]},
-            keywords: ['recipes', 'dishes'],
-          }),
-        ],
+        icon: CookingPot,
+        requires: {allOf: [PERMISSIONS.MEALS.READ]},
+        keywords: ['recipes', 'dishes'],
       }),
       section({
         id: 'planning',

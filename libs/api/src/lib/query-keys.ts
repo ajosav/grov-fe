@@ -1,3 +1,5 @@
+import type {FoodListParams} from './endpoints/admin-foods';
+
 /**
  * TanStack Query keys, one factory per resource. Keys are arrays so a prefix
  * invalidates a family: `invalidateQueries({queryKey: queryKeys.admin.all})`.
@@ -44,6 +46,7 @@ export const queryKeys = {
       q?: string;
       active?: boolean;
     }) => ['admin', 'products', 'list', filters] as const,
+    withoutFood: ['admin', 'products', 'without-food'] as const,
     detail: (id: string) => ['admin', 'products', 'detail', id] as const,
     /** Where one product is listed, store by store. */
     listings: ['admin', 'products', 'listings'] as const,
@@ -63,12 +66,21 @@ export const queryKeys = {
     urls: (paths: readonly string[]) => ['files', 'urls', ...paths] as const,
   },
   allergens: ['allergens'] as const,
+  foodUnits: ['admin', 'units'] as const,
   adminFoods: {
     all: ['admin', 'foods'] as const,
-    list: (filters: {q?: string}) => ['admin', 'foods', 'list', filters] as const,
+    list: (filters: FoodListParams) => ['admin', 'foods', 'list', filters] as const,
+    readiness: ['admin', 'foods', 'readiness'] as const,
+    commodity: (id: string) => ['admin', 'foods', 'commodity', id] as const,
+    availability: (id: string) => ['admin', 'foods', 'availability', id] as const,
     seasonSummary: ['admin', 'foods', 'season-summary'] as const,
     detail: (id: string) => ['admin', 'foods', 'detail', id] as const,
     products: (id: string) => ['admin', 'foods', 'products', id] as const,
+    /** Food analytics live under the foods prefix, so any food write refreshes them. */
+    portfolio: (params: object) => ['admin', 'foods', 'portfolio', params] as const,
+    portfolioSummary: (params: object) => ['admin', 'foods', 'portfolio-summary', params] as const,
+    performance: (id: string, params: object) =>
+      ['admin', 'foods', 'performance', id, params] as const,
   },
   /** Catalogue metrics and product intelligence. A product's keys share `product(id)` so one write refreshes them all. */
   adminProductAnalytics: {

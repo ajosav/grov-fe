@@ -29,12 +29,13 @@ describe('admin nav', () => {
     ]);
   });
 
-  it('groups Orders and Customers under Sales, and Market intelligence under Commerce', () => {
+  it('groups Orders and Customers under Sales, and leads Commerce with Foods', () => {
     const {groups} = visibleNav(() => true);
     const labelsOf = (group: string) =>
       groups.find(g => g.label === group)?.entries.map(e => e.label);
     expect(labelsOf('Sales')).toEqual(['Orders', 'Customers']);
-    expect(labelsOf('Commerce')).toEqual(['Catalogue', 'Stock', 'Market intelligence']);
+    expect(labelsOf('Commerce')).toEqual(['Foods', 'Catalogue', 'Stock', 'Market intelligence']);
+    expect(labelsOf('Food and planning')).toEqual(['Meals', 'Planning']);
   });
 
   it('opens a section on its first visible page', () => {
@@ -55,6 +56,9 @@ describe('admin nav', () => {
     expect(activeTrail(trails, paths.customers)?.page.label).toBe('Customers');
     expect(activeTrail(trails, paths.marketIntelligence)?.page.label).toBe('Market intelligence');
     expect(activeTrail(trails, paths.productIntelligence)?.page.label).toBe('Products');
+    expect(activeTrail(trails, '/foods/abc')?.page.label).toBe('Food portfolio');
+    expect(activeTrail(trails, paths.foodSetup)?.page.label).toBe('Food setup');
+    expect(activeTrail(trails, paths.foodSetup)?.sections.map(s => s.id)).toEqual(['foods']);
     expect(activeTrail(trails, paths.productAnalytics)?.sections.map(s => s.id)).toEqual([
       'catalogue',
     ]);
