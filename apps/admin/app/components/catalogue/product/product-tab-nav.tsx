@@ -9,15 +9,20 @@ export interface ProductTabNavItem<T extends string> {
 
 export interface ProductTabNavProps<T extends string> {
   tabs: readonly ProductTabNavItem<T>[];
+  /** What the tabs are for, for screen readers (the food workspace reuses them). */
+  label?: string;
 }
 
 /**
  * The product workspace tabs, drawn like the page strip's route tabs (`SectionTabs`) so every
  * full-bleed page reads as one system. Must sit inside <Tabs>.
  */
-export function ProductTabNav<T extends string>({tabs}: ProductTabNavProps<T>) {
+export function ProductTabNav<T extends string>({
+  tabs,
+  label = 'Product sections',
+}: ProductTabNavProps<T>) {
   return (
-    <TabsList aria-label="Product sections" className={STRIP_TABS.list}>
+    <TabsList aria-label={label} className={STRIP_TABS.list}>
       {tabs.map(tab => (
         <TabsTrigger
           key={tab.value}

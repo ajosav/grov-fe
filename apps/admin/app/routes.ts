@@ -45,7 +45,13 @@ export default [
     route('stock/locations', pg('stock/locations')),
     route('stock/suppliers', pg('stock/suppliers')),
 
+    route('foods', pg('foods/foods')),
+    route('foods/new', pg('foods/new-food')),
+    route('foods/setup', pg('foods/food-setup')),
+    route('foods/:foodId', pg('foods/food')),
+    // Old links from when foods sat under Meals.
     route('meals/foods', pg('meals/foods')),
+    route('meals/foods/:foodId', pg('meals/food-detail')),
     route('meals/library', pg('meals/library')),
 
     route('planning/plans', pg('planning/plans')),

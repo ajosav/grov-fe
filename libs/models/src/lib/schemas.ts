@@ -74,11 +74,36 @@ export type CategoryTint = Category['tintKey'];
 export type Allergen = Schemas['Allergen'];
 
 // Foods (doc 17): the repository products are made from
-export type Food = Schemas['Food'];
+export type Food = Omit<Schemas['FoodCatalogueItem'], 'productCount' | 'commodity'>;
+export type FoodDetail = Schemas['FoodDetail'];
+export type FoodCatalogueItem = Schemas['FoodCatalogueItem'];
+export type FoodReadiness = Schemas['FoodReadiness'];
+export type FoodSeasonStatus = Food['seasonStatus'];
+export type FoodGroup = Food['foodGroup'];
+export type FoodAvailability = Schemas['FoodAvailability'];
+export type CommodityProfile = Schemas['CommodityProfile'];
+export type CommodityResponse = Schemas['CommodityResponse'];
+export type ProductWithoutFood = Schemas['ProductWithoutFood'];
+export type Unit = Schemas['Unit'];
+export type CreateFoodBody = RequestBody<'/v1/admin/foods', 'post'>;
+export type UpdateFoodBody = RequestBody<'/v1/admin/foods/{foodId}', 'patch'>;
+export type CheckFoodAllergensBody = RequestBody<'/v1/admin/foods/{foodId}/allergens', 'put'>;
+export type ReplaceFoodUnitsBody = RequestBody<'/v1/admin/foods/{foodId}/units', 'put'>;
+export type ReplaceFoodSubstitutesBody = RequestBody<'/v1/admin/foods/{foodId}/substitutes', 'put'>;
+export type SetFoodAvailabilityBody = RequestBody<'/v1/admin/foods/{foodId}/availability', 'put'>;
+export type ProposeCommodityBody = RequestBody<'/v1/admin/foods/{foodId}/commodity', 'put'>;
 export type FoodStatus = Food['status'];
 export type FoodProduct = Schemas['FoodProduct'];
 export type FoodSeasonEntry = Schemas['FoodSeasonEntry'];
 export type FoodSeasonSummary = Schemas['FoodSeasonSummary'];
+// Food analytics: linked products' sales, stock and plan demand rolled up to the food
+export type FoodPortfolioRow = Schemas['FoodPortfolioRow'];
+export type FoodPortfolioPage = Schemas['FoodPortfolioPage'];
+export type FoodPortfolioSummary = Schemas['FoodPortfolioSummary'];
+export type FoodSetupGap = Schemas['FoodSetupGap'];
+export type FoodPerformance = Schemas['FoodPerformance'];
+export type FoodProductPerformance = Schemas['FoodProductPerformance'];
+export type FoodStorePerformance = Schemas['FoodStorePerformance'];
 export type StoredFile = Schemas['StoredFile'];
 export type FileUrl = Schemas['FileUrl'];
 

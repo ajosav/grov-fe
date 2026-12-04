@@ -36,7 +36,10 @@ export const paths = {
   stockLocations: '/stock/locations',
   suppliers: '/stock/suppliers',
 
-  foods: '/meals/foods',
+  /** Food is what Grov sells: its own section, ahead of the catalogue. */
+  foods: '/foods',
+  newFood: '/foods/new',
+  foodSetup: '/foods/setup',
   meals: '/meals/library',
 
   householdPlans: '/planning/plans',
@@ -62,3 +65,7 @@ export const storePath = (id: string, tab?: string) =>
 /** A product's workspace; `tab` opens a tab (overview, analytics, inventory, pricing, intelligence, information). */
 export const productPath = (id: string, tab?: string) =>
   `${paths.products}/${encodeURIComponent(id)}${tab ? `?tab=${tab}` : ''}`;
+
+/** A food's workspace; `tab` opens a tab (overview, products, stock, forecasting, details, meals). */
+export const foodPath = (id: string, tab?: string) =>
+  `${paths.foods}/${encodeURIComponent(id)}${tab ? `?tab=${tab}` : ''}`;

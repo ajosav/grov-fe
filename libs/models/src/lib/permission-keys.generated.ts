@@ -28,6 +28,10 @@ export const PERMISSIONS = {
     LOGS_READ: 'audit.logs.read',
   },
   FOODS: {
+    /** Approve commodity profiles: Confirm a profile proposed by another admin */
+    COMMODITY_APPROVE: 'foods.commodity.approve',
+    /** Propose commodity profiles: Set price units and grades and propose foods for forecasting */
+    COMMODITY_MANAGE: 'foods.commodity.manage',
     /** Manage foods: Create and edit foods, confirm allergens, set substitutes and planner availability */
     MANAGE: 'foods.manage',
     /** View foods: Browse foods, their names, allergens, substitutes and availability */
@@ -117,6 +121,8 @@ export type PermissionKey =
   | 'ai-credits.read'
   | 'assistant.usage.read'
   | 'audit.logs.read'
+  | 'foods.commodity.approve'
+  | 'foods.commodity.manage'
   | 'foods.manage'
   | 'foods.read'
   | 'meals.manage'

@@ -1,11 +1,15 @@
 import {describe, expect, it} from 'vitest';
 
+import type {FoodSeasonEntry} from '@grov/models';
+
 import {foodSeason, lagosMonth, seasonSentence, seasonWindow, summariseSeason} from './season';
 
-const food = (id: string, seasonMonths: number[] | null) => ({
+const food = (id: string, seasonMonths: number[] | null): FoodSeasonEntry => ({
   id,
   name: `Food ${id}`,
   seasonMonths,
+  seasonStatus: seasonMonths ? 'TAGGED' : 'UNSET',
+  followsSource: false,
 });
 
 describe('seasonWindow', () => {
@@ -27,6 +31,9 @@ describe('foodSeason', () => {
   it('has no season when none is set', () => {
     expect(foodSeason(food('a', null), 11).status).toBe('UNSET');
     expect(foodSeason(food('a', []), 11).status).toBe('UNSET');
+  });
+  it('treats an explicitly year-round food with no mask as year-round', () => {
+    expect(foodSeason({...food('a', null), seasonStatus: 'ALL_YEAR'}, 3).status).toBe('YEAR_ROUND');
   });
   it('treats twelve months as year-round', () => {
     expect(foodSeason(food('a', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), 3).status).toBe(

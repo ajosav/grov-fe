@@ -1,3 +1,5 @@
+import type {FoodSeasonEntry} from '@grov/models';
+
 export const MONTH_LABELS = [
   'Jan',
   'Feb',
@@ -34,12 +36,7 @@ export type SeasonStatus = 'IN_SEASON' | 'LEAVING' | 'COMING' | 'OUT' | 'YEAR_RO
 /** A season ending (or starting) within this many months is "leaving" (or "coming"). This month counts as the first. */
 export const SOON_MONTHS = 2;
 
-export interface SeasonFood {
-  id: string;
-  name: string;
-  /** Months 1–12 the food is in season; null when nobody has set it. */
-  seasonMonths: number[] | null;
-}
+export type SeasonFood = FoodSeasonEntry;
 
 export interface FoodSeason {
   id: string;
@@ -84,7 +81,10 @@ export function seasonWindow(months: readonly number[]): string {
 }
 
 export function foodSeason(food: SeasonFood, month: number): FoodSeason {
-  const months = [...new Set(food.seasonMonths ?? [])].filter(m => m >= 1 && m <= 12);
+  const months =
+    food.seasonStatus === 'ALL_YEAR'
+      ? MONTH_NAMES.map((_, index) => index + 1)
+      : [...new Set(food.seasonMonths ?? [])].filter(m => m >= 1 && m <= 12);
   const base = {
     id: food.id,
     name: food.name,

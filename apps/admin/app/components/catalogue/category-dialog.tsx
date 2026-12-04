@@ -51,6 +51,7 @@ const schema = z.object({
       message: 'Leave empty, or use a whole number from 0 to 1000',
     }),
   active: z.boolean(),
+  tracksCommodity: z.boolean(),
 });
 type Values = z.input<typeof schema>;
 
@@ -124,6 +125,7 @@ function CategoryForm({
           ? ''
           : String(category.discretionaryRank),
       active: category?.active ?? true,
+      tracksCommodity: category?.tracksCommodity ?? true,
     },
   });
 
@@ -151,6 +153,7 @@ function CategoryForm({
             sort: Number(parsed.sort),
             discretionaryRank: rank,
             active: parsed.active,
+            tracksCommodity: parsed.tracksCommodity,
           },
         },
         {
@@ -291,6 +294,25 @@ function CategoryForm({
           />
         </div>
 
+        {editing ? (
+          <Controller
+            control={form.control}
+            name="tracksCommodity"
+            render={({field}) => (
+              <label
+                htmlFor="category-tracks-commodity"
+                className="flex min-h-12 items-center gap-3"
+              >
+                <Switch
+                  id="category-tracks-commodity"
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+                Track this category in the food-link audit
+              </label>
+            )}
+          />
+        ) : null}
         {editing ? (
           <Controller
             control={form.control}

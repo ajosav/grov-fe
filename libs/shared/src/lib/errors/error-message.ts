@@ -43,6 +43,23 @@ const COPY: Partial<Record<string, string>> = {
   [ErrorCode.CATEGORY_SLUG_TAKEN]: 'A category with this name already exists. Use another name.',
   [ErrorCode.CATEGORY_INVALID_PARENT]:
     'Categories nest one level only. Pick a top-level parent, and a category with sub-categories can’t become one.',
+  FOOD_NOT_FOUND: 'This food no longer exists.',
+  FOOD_NAME_TAKEN: 'A food with this name already exists.',
+  FOOD_IN_USE: 'This change affects meals or measures already using this food.',
+  FOOD_COMMODITY_PROPOSAL_REQUIRED: 'Propose a market profile before approving it.',
+  PRODUCT_LINKED_TO_OTHER_FOOD:
+    'This product already supplies another food. Unlink it there first.',
+  FOOD_PRODUCT_LINKS_CHANGED:
+    'The linked products changed while you were editing. Reload the links and try again.',
+  FOOD_COMMODITY_PROPOSAL_CHANGED:
+    'A newer proposal is available. Reload and review it before confirming.',
+  FOOD_COMMODITY_SELF_APPROVAL:
+    'Ask another admin with approval access to approve this market profile.',
+  FOOD_COMMODITY_FOOD_INACTIVE: 'Make the food active before enabling forecasting.',
+  FOOD_COMMODITY_SEASON_UNSET: 'Set the food’s season before enabling forecasting.',
+  FOOD_COMMODITY_UNIT_UNKNOWN: 'Choose a registered price unit.',
+  FOOD_COMMODITY_UNIT_NOT_CONVERTIBLE:
+    'Choose a price unit that converts to the base unit, or add a food measure first.',
   [ErrorCode.PRODUCT_NOT_FOUND]: 'This product no longer exists.',
   [ErrorCode.PRODUCT_SKU_TAKEN]: 'Another product already uses this SKU.',
   [ErrorCode.CATEGORY_IN_USE]:

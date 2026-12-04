@@ -13,6 +13,7 @@ const make = (id: string, name: string, parentId: string | null = null): Categor
   sort: 100,
   discretionaryRank: null,
   active: true,
+  tracksCommodity: true,
   productCount: 0,
   createdAt: '2026-11-24T10:00:00.000Z',
   updatedAt: '2026-11-24T10:00:00.000Z',

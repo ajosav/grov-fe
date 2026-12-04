@@ -109,7 +109,7 @@ export function TrendChart({
   const point = active === null ? undefined : points[active];
 
   return (
-    <div className={cn('grid gap-3', className)}>
+    <div className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3', className)}>
       {hasPrevious ? (
         <div className="flex flex-wrap items-center gap-4 text-body-sm text-ink-muted" aria-hidden>
           <span className="inline-flex items-center gap-2">
@@ -120,7 +120,7 @@ export function TrendChart({
           </span>
         </div>
       ) : null}
-      <div ref={ref} className="relative" style={{height}}>
+      <div ref={ref} className="relative min-w-0" style={{height}}>
         {width > 0 ? (
           <svg
             width={width}
@@ -230,27 +230,30 @@ export function TrendChart({
           </div>
         ) : null}
       </div>
-      <table className="sr-only">
-        <caption>{label}</caption>
-        <thead>
-          <tr>
-            <th scope="col">Day</th>
-            <th scope="col">{label}</th>
-            {hasPrevious ? <th scope="col">{previousLabel}</th> : null}
-          </tr>
-        </thead>
-        <tbody>
-          {points.map(p => (
-            <tr key={p.x}>
-              <td>{formatX(p.x)}</td>
-              <td>{formatValue(p.value)}</td>
-              {hasPrevious ? (
-                <td>{p.previous === undefined ? '—' : formatValue(p.previous)}</td>
-              ) : null}
+      {/* A table ignores sr-only's clipping and would add its full height to the page. */}
+      <div className="sr-only">
+        <table>
+          <caption>{label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">{label}</th>
+              {hasPrevious ? <th scope="col">{previousLabel}</th> : null}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map(p => (
+              <tr key={p.x}>
+                <td>{formatX(p.x)}</td>
+                <td>{formatValue(p.value)}</td>
+                {hasPrevious ? (
+                  <td>{p.previous === undefined ? '—' : formatValue(p.previous)}</td>
+                ) : null}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
