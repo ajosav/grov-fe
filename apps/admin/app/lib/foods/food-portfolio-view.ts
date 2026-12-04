@@ -83,7 +83,12 @@ export function readFoodPortfolio(params: URLSearchParams): FoodPortfolioState {
     q: params.get('q') ?? '',
     foodGroup: one(params.get('group'), GROUPS),
     status: one(params.get('status'), ['CANDIDATE', 'ACTIVE', 'RETIRED'] as const),
-    seasonStatus: one(params.get('season'), ['UNSET', 'ALL_YEAR', 'TAGGED', 'FROM_SOURCE'] as const),
+    seasonStatus: one(params.get('season'), [
+      'UNSET',
+      'ALL_YEAR',
+      'TAGGED',
+      'FROM_SOURCE',
+    ] as const),
     derived: params.get('derived') === '1' ? true : undefined,
     commodity: one(params.get('commodity'), ['none', 'proposed', 'confirmed'] as const),
     storeId: params.get('storeId') ?? undefined,
@@ -148,6 +153,7 @@ export function foodPortfolioParams(state: FoodPortfolioState): FoodPortfolioPar
 
 /** Filters beyond the lens, for the "Filters" badge and the empty state. */
 export function activeFilterCount(state: FoodPortfolioState): number {
-  return [state.foodGroup, state.status, state.seasonStatus, state.derived, state.commodity].filter(Boolean)
-    .length;
+  return [state.foodGroup, state.status, state.seasonStatus, state.derived, state.commodity].filter(
+    Boolean
+  ).length;
 }

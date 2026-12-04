@@ -324,11 +324,7 @@ export function FoodSeasonSection({food, editable}: FoodSectionProps) {
       title="Season"
       description="When it is plentiful and cheapest. Plans lean on in-season foods and forecasts expect the price swing. A food made from another (cassava flakes from cassava) can follow that food’s season."
     >
-      {editable ? (
-        <FoodSeasonForm food={food} />
-      ) : (
-        <SeasonReadout food={food} />
-      )}
+      {editable ? <FoodSeasonForm food={food} /> : <SeasonReadout food={food} />}
     </Panel>
   );
 }

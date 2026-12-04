@@ -64,7 +64,11 @@ export function commodityTone(status: string) {
 export function foodSeasonLabel(
   food: Pick<
     Food,
-    'seasonStatus' | 'seasonMonths' | 'effectiveSeasonStatus' | 'effectiveSeasonMonths' | 'sourceFood'
+    | 'seasonStatus'
+    | 'seasonMonths'
+    | 'effectiveSeasonStatus'
+    | 'effectiveSeasonMonths'
+    | 'sourceFood'
   >
 ) {
   if (food.seasonStatus === 'FROM_SOURCE') {
@@ -146,7 +150,10 @@ interface FoodSeasonFieldsProps {
 }
 
 export function FoodSeasonFields({value, onChange, error, followSource}: FoodSeasonFieldsProps) {
-  const modes: FoodSeasonStatus[] = [...(followSource ? ['FROM_SOURCE' as const] : []), ...SEASON_STATUSES];
+  const modes: FoodSeasonStatus[] = [
+    ...(followSource ? ['FROM_SOURCE' as const] : []),
+    ...SEASON_STATUSES,
+  ];
   return (
     <div className="grid gap-3">
       <Field label="Season" error={value.seasonStatus === 'TAGGED' ? undefined : error}>
