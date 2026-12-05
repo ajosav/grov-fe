@@ -53,6 +53,10 @@ const COPY: Partial<Record<string, string>> = {
     'The linked products changed while you were editing. Reload the links and try again.',
   FOOD_COMMODITY_PROPOSAL_CHANGED:
     'A newer proposal is available. Reload and review it before confirming.',
+  MARKET_COMMODITY_NOT_FOUND: 'This commodity is no longer available. Choose another.',
+  MARKET_CALENDAR_ENTRY_NOT_FOUND: 'This calendar entry is no longer available. Refresh the list.',
+  MARKET_CALENDAR_ENTRY_EXISTS: 'This commodity already has a calendar entry for that state.',
+  MARKET_CALENDAR_ENTRY_RETIRED: 'Edit this retired entry to propose it again before approval.',
   FOOD_COMMODITY_SELF_APPROVAL:
     'Ask another admin with approval access to approve this market profile.',
   FOOD_COMMODITY_FOOD_INACTIVE: 'Make the food active before enabling forecasting.',
