@@ -99,6 +99,23 @@ export const ADMIN_NAV: NavGroup[] = [
     ],
   },
   {
+    label: 'Market',
+    entries: [
+      page({
+        to: paths.supply,
+        label: 'Supply and availability',
+        icon: Wheat,
+        requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+      }),
+      page({
+        to: paths.cropCalendar,
+        label: 'Crop calendar',
+        icon: CalendarClock,
+        requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+      }),
+    ],
+  },
+  {
     label: 'Sales',
     entries: [
       page({

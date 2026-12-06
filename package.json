@@ -29,6 +29,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify": "yarn format:check && yarn check:arch && nx run-many -t lint typecheck test build",
+    "generate:market-types": "node tools/scripts/generate-market-types.mjs",
     "generate:api-types": "openapi-typescript ../grov-be/openapi/openapi.json -o libs/models/src/lib/generated/api.ts",
     "generate:permissions": "tsx tools/scripts/generate-permissions.ts",
     "sync:tokens": "node tools/scripts/sync-tokens.mjs",

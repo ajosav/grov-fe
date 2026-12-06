@@ -15,4 +15,7 @@ export * from './admin-audit-logs';
 export * from './admin-stock';
 export * from './admin-inventory';
 export * from './admin-assistant';
+export * from './admin-market-supply';
+export * from './admin-market-crop-calendar';
+export * from './admin-market-commodities';
 // gen:resource:exports

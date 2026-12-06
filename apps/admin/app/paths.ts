@@ -21,6 +21,8 @@ export const paths = {
   listings: '/catalogue/listings',
   shopperRequests: '/catalogue/requests',
 
+  supply: '/market/supply',
+  cropCalendar: '/market/crop-calendar',
   marketIntelligence: '/market-intelligence',
 
   stockLevels: '/stock/levels',

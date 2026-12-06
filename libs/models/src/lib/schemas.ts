@@ -1,5 +1,7 @@
 import type {components, paths} from './generated/api';
+import type {components as MarketComponents} from './generated/market';
 
+type MarketSchemas = MarketComponents['schemas'];
 type Schemas = components['schemas'];
 
 /** JSON request body of an operation, e.g. `RequestBody<'/v1/auth/login', 'post'>`. */
@@ -296,4 +298,9 @@ export type AssistantUsageDetailsQuery = NonNullable<
   paths['/v1/admin/assistant/usage/{actorId}']['get']['parameters']['query']
 >;
 
+export type SupplyAssessment = MarketSchemas['SupplyAssessment'];
+export type CropCalendarEntry = MarketSchemas['CropCalendarEntry'];
+export type MarketCommodity = MarketSchemas['MarketCommodity'];
+export type ProposeCropCalendarBody = MarketSchemas['ProposeCropCalendarBody'];
+export type UpdateCropCalendarBody = MarketSchemas['UpdateCropCalendarBody'];
 // gen:resource:types

@@ -37,6 +37,14 @@ export const PERMISSIONS = {
     /** View foods: Browse foods, their names, allergens, substitutes and availability */
     READ: 'foods.read',
   },
+  MARKET: {
+    /** Approve crop calendars: Approve or retire crop calendar entries, which the supply and availability model then reads */
+    CALENDAR_APPROVE: 'market.calendar.approve',
+    /** Manage market prices: Import market prices, confirm how source names map to commodities, and propose crop calendar entries */
+    DATA_MANAGE: 'market.data.manage',
+    /** View market prices: See market price series, commodities and source mappings */
+    DATA_VIEW: 'market.data.view',
+  },
   MEALS: {
     /** Manage meals: Manage foods and meals: create and edit both, replace meal lines, publish and retire meals */
     MANAGE: 'meals.manage',
@@ -125,6 +133,9 @@ export type PermissionKey =
   | 'foods.commodity.manage'
   | 'foods.manage'
   | 'foods.read'
+  | 'market.calendar.approve'
+  | 'market.data.manage'
+  | 'market.data.view'
   | 'meals.manage'
   | 'meals.read'
   | 'orders.fulfil'

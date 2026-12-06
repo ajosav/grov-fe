@@ -31,6 +31,8 @@ export default [
     route('catalogue/listings', pg('catalogue/listings')),
     route('catalogue/requests', pg('catalogue/requests')),
 
+    route('market/supply', pg('market/supply')),
+    route('market/crop-calendar', pg('market/crop-calendar')),
     route('market-intelligence', pg('market-intelligence')),
 
     route('stock/levels', pg('stock/levels')),
