@@ -43,34 +43,68 @@ Returns `{ items: SupplyAssessment[] }`, **newest assessment per commodity**, or
 
 ```json
 {
-  "items": [{
-    "commodityCode": "SORGHUM",
-    "commodityName": "Sorghum",
-    "asOfMonth": "2026-11-01",
-    "cropYear": 2026,
-    "supplyClass": "HIGH_RISK",
-    "reason": "rainfall passed the walk-forward gate",
-    "factors": [
-      { "name": "season_rain_anomaly", "value": -0.6, "unit": "fraction above or below the climate norm",
-        "role": "used", "states": ["Kano"], "cropYear": 2026, "lowCut": null, "highCut": null },
-      { "name": "longest_dry_spell_days", "value": 12, "unit": "days under 1 mm", "role": "context",
-        "states": [], "cropYear": 2026, "lowCut": null, "highCut": null },
-      { "name": "expected_harvest_price_deviation", "value": 0.31, "unit": "log vs trailing 12-month mean",
-        "role": "used", "states": [], "cropYear": null, "lowCut": -0.15, "highCut": 0.15 }
-    ],
-    "gate": { "live": true, "reason": "rainfall beat the baseline in the walk-forward back-test",
-              "nTest": 22, "wins": 20, "cropYears": 26,
-              "maeBaseline": 0.141, "maeRainfall": 0.013, "slope": -0.52 },
-    "calendarConfidence": ["LOW"],
-    "states": ["Kano"],
-    "priceBasis": "WFP_HDX/NW/RETAIL 2014-01..2023-01",
-    "modelVersion": "supply-v1",
-    "createdAt": "2026-12-06T10:15:30Z"
-  }]
+  "items": [
+    {
+      "commodityCode": "SORGHUM",
+      "commodityName": "Sorghum",
+      "asOfMonth": "2026-11-01",
+      "cropYear": 2026,
+      "supplyClass": "HIGH_RISK",
+      "reason": "rainfall passed the walk-forward gate",
+      "factors": [
+        {
+          "name": "season_rain_anomaly",
+          "value": -0.6,
+          "unit": "fraction above or below the climate norm",
+          "role": "used",
+          "states": ["Kano"],
+          "cropYear": 2026,
+          "lowCut": null,
+          "highCut": null
+        },
+        {
+          "name": "longest_dry_spell_days",
+          "value": 12,
+          "unit": "days under 1 mm",
+          "role": "context",
+          "states": [],
+          "cropYear": 2026,
+          "lowCut": null,
+          "highCut": null
+        },
+        {
+          "name": "expected_harvest_price_deviation",
+          "value": 0.31,
+          "unit": "log vs trailing 12-month mean",
+          "role": "used",
+          "states": [],
+          "cropYear": null,
+          "lowCut": -0.15,
+          "highCut": 0.15
+        }
+      ],
+      "gate": {
+        "live": true,
+        "reason": "rainfall beat the baseline in the walk-forward back-test",
+        "nTest": 22,
+        "wins": 20,
+        "cropYears": 26,
+        "maeBaseline": 0.141,
+        "maeRainfall": 0.013,
+        "slope": -0.52
+      },
+      "calendarConfidence": ["LOW"],
+      "states": ["Kano"],
+      "priceBasis": "WFP_HDX/NW/RETAIL 2014-01..2023-01",
+      "modelVersion": "supply-v1",
+      "createdAt": "2026-12-06T10:15:30Z"
+    }
+  ]
 }
 ```
 
 Facts you can rely on (enforced by the database and the server):
+
 - `supplyClass` is one of `LOW_RISK`, `NORMAL`, `HIGH_RISK`, `INSUFFICIENT_EVIDENCE`.
 - A class other than `INSUFFICIENT_EVIDENCE` **always** has a `gate` with `live: true`. The server refuses to return anything else. Still, do not render a risk class if `gate?.live !== true`; render it as insufficient evidence and log nothing.
 - When the class is `INSUFFICIENT_EVIDENCE`, `reason` says why (for example "only 3 scored crop years, need 4 after 4 to fit", "calendar has no planting-to-harvest window, so no rainfall feature", "fewer than 24 months of prices", "harvest window already observed for this crop year"). `gate` may be null (no back-test could run) or have `live: false` with `maeBaseline`/`maeRainfall` null.
@@ -80,20 +114,22 @@ Facts you can rely on (enforced by the database and the server):
 
 ### 4.2 Crop calendar
 
-| Route | Permission | Body | Notes |
-|---|---|---|---|
-| `GET /crop-calendar?status=&commodityCode=&cursor=&limit=` | `market.data.view` | | Cursor page of `CropCalendarEntry`, newest first. `status` is `PROPOSED`, `APPROVED` or `RETIRED`. |
-| `POST /crop-calendar` | `market.data.manage` | `ProposeCropCalendarBody` | Always created `PROPOSED`. 409 `MARKET_CALENDAR_ENTRY_EXISTS` if that commodity and state already has a row (edit it instead). 404 `MARKET_COMMODITY_NOT_FOUND`. |
-| `PATCH /crop-calendar/:id` | `market.data.manage` | `UpdateCropCalendarBody` | **Any change sends the row back to `PROPOSED`** and clears `approvedAt`, including edits to approved or retired rows. At least one field required. |
-| `POST /crop-calendar/:id/approve` | `market.calendar.approve` | none | 422 if there are no harvest months or the shape is invalid. 409 `MARKET_CALENDAR_ENTRY_RETIRED` for a retired row (edit it first). Approving an approved row is a no-op. |
-| `POST /crop-calendar/:id/retire` | `market.calendar.approve` | none | Stops the model reading it. Retiring a retired row is a no-op. |
+| Route                                                      | Permission                | Body                      | Notes                                                                                                                                                                    |
+| ---------------------------------------------------------- | ------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /crop-calendar?status=&commodityCode=&cursor=&limit=` | `market.data.view`        |                           | Cursor page of `CropCalendarEntry`, newest first. `status` is `PROPOSED`, `APPROVED` or `RETIRED`.                                                                       |
+| `POST /crop-calendar`                                      | `market.data.manage`      | `ProposeCropCalendarBody` | Always created `PROPOSED`. 409 `MARKET_CALENDAR_ENTRY_EXISTS` if that commodity and state already has a row (edit it instead). 404 `MARKET_COMMODITY_NOT_FOUND`.         |
+| `PATCH /crop-calendar/:id`                                 | `market.data.manage`      | `UpdateCropCalendarBody`  | **Any change sends the row back to `PROPOSED`** and clears `approvedAt`, including edits to approved or retired rows. At least one field required.                       |
+| `POST /crop-calendar/:id/approve`                          | `market.calendar.approve` | none                      | 422 if there are no harvest months or the shape is invalid. 409 `MARKET_CALENDAR_ENTRY_RETIRED` for a retired row (edit it first). Approving an approved row is a no-op. |
+| `POST /crop-calendar/:id/retire`                           | `market.calendar.approve` | none                      | Stops the model reading it. Retiring a retired row is a no-op.                                                                                                           |
 
 Shapes:
+
 - `CropCalendarEntry`: `id`, `commodity {id, code, name}`, `state`, `plantingMonths[]`, `harvestMonths[]`, `peakHarvestMonths[]`, `leanMonths[]` (all integers 1 to 12, sorted), `confidence` (`LOW|MEDIUM|HIGH`), `sources` and `basis` (nullable text), `status`, `approvedAt` (nullable), `createdAt`, `updatedAt`.
 - `ProposeCropCalendarBody` (strict, no extra keys): `commodityId` (uuid), `state` (one of the 36 states or `FCT`, exact spelling in §4.3), the four month arrays (default `[]`), `confidence` (default `LOW`), `sources?`, `basis?` (max 2000 chars each).
 - `UpdateCropCalendarBody` (strict): any of the four month arrays, `confidence`, `sources`, `basis` (the last two may be `null` to clear). Commodity and state **cannot** change; to correct them, retire the row and propose a new one.
 
 Validation the server applies, which the form should mirror so people are not surprised (the server stays the authority and returns 422 field errors):
+
 - Peak harvest months must all be harvest months.
 - A month cannot be both a planting and a harvest month.
 - Planting months must be one continuous run, cyclic over the year (11, 12, 1 is one run; 2 and 9 is not). Same for harvest months.
@@ -113,7 +149,7 @@ Exactly these, in this spelling (they match the names the weather points use, so
 - **List.** One row per item: commodity name, class chip, one-line reason, crop year, "as of" month. Sort as the server does (commodity). Loading is a skeleton, error is an `Alert`, empty is an `EmptyState`.
 - **Empty state copy** explains what is missing, not "no data": the model needs approved crop calendar rows and stored rainfall before it can assess anything. Link to the calendar page.
 - **Class chip.** Four tones from design tokens only. Colour must never be the only signal: always show the label text (and an icon). `INSUFFICIENT_EVIDENCE` is a **neutral** tone, not an error or warning, and its label should read like "Not enough evidence yet". `HIGH_RISK` means more risk of scarcity or a dear harvest (price pressure up), `LOW_RISK` the opposite, `NORMAL` neither. Say what the chip means in a tooltip or legend, not by colour.
-- **Detail** (side panel or dialog, your call per `components.md`): 
+- **Detail** (side panel or dialog, your call per `components.md`):
   - Evidence: each factor with a plain-language label and value, marked "Used" or "Context only". Context-only factors must say they did not affect the class.
   - The test behind it: when `gate` exists, show crop years scored, years rainfall won, and the two error figures side by side (baseline vs rainfall) with the slope direction in words ("less rain, higher harvest prices"). When `gate.live` is false, show the gate's `reason` as why rainfall was not used.
   - Data basis: `priceBasis`, `states`, `calendarConfidence` (with a note when it is `LOW`: "Based on a starter calendar not yet reviewed in the field"), `modelVersion`.
@@ -148,6 +184,7 @@ Exactly these, in this spelling (they match the names the weather points use, so
 ## 9. If something does not fit
 
 Do not edit generated files, `eslint.config.mjs`, `tools/scripts/check-architecture.ts`, tsconfig or CI to get green, and do not touch grov-be. Report back, with the exact missing field or route, if any of these happen:
+
 - the OpenAPI export lacks the §4 routes or schemas;
 - a field in the real response differs from §4;
 - the state list is not available as a generated enum;

@@ -27,13 +27,13 @@ Two more pages in the **admin console** (`apps/admin`), in the same "Market" are
 
 All under `/v1/admin/market`. Responses use the usual envelope; lists are cursor-paged (`cursor` query, `nextCursor` in the envelope). Use `client.requestEnvelope` for paged lists, as the commodities endpoint does.
 
-| Method and path | Permission | Notes |
-|---|---|---|
-| `GET /mappings?status=&cursor=` | VIEW | `status` is `PROPOSED`, `CONFIRMED` or `IGNORED`; newest first |
-| `PATCH /mappings/:id` | MANAGE | body `{status: 'CONFIRMED'\|'IGNORED', commodityId?, kgPerUnit?}`; returns the updated mapping |
-| `GET /commodities?status=&cursor=` | VIEW | commodity plus `latest[]`: newest month per region and level |
-| `GET /forecasts?commodityCode=&regionCode=&level=&cursor=` | VIEW | one series per commodity, region, source and level, each with `horizons[]` |
-| `GET /freshness` | VIEW | per source: last run, last loaded run, newest price month, and the newest forecast run |
+| Method and path                                            | Permission | Notes                                                                                          |
+| ---------------------------------------------------------- | ---------- | ---------------------------------------------------------------------------------------------- |
+| `GET /mappings?status=&cursor=`                            | VIEW       | `status` is `PROPOSED`, `CONFIRMED` or `IGNORED`; newest first                                 |
+| `PATCH /mappings/:id`                                      | MANAGE     | body `{status: 'CONFIRMED'\|'IGNORED', commodityId?, kgPerUnit?}`; returns the updated mapping |
+| `GET /commodities?status=&cursor=`                         | VIEW       | commodity plus `latest[]`: newest month per region and level                                   |
+| `GET /forecasts?commodityCode=&regionCode=&level=&cursor=` | VIEW       | one series per commodity, region, source and level, each with `horizons[]`                     |
+| `GET /freshness`                                           | VIEW       | per source: last run, last loaded run, newest price month, and the newest forecast run         |
 
 **Mapping row** (`MarketMapping`): `id`, `sourceCode` (`WFP_HDX`, `NBS_FPW`, `LASG_TRACKER`), `externalCommodity`, `externalUnit`, `priceType` (`RETAIL`, `WHOLESALE`, `FARMGATE`), `status`, `baseQtyPerUnit` (grams, or millilitres, in one external unit; null until known), `kgPerUnit` (same size as a string like `"2.600"`), `commodity` (`{id, code, name}` or null), `createdAt`, `updatedAt`.
 
@@ -67,6 +67,7 @@ All under `/v1/admin/market`. Responses use the usual envelope; lists are cursor
 **B. Commodity table.** From `/commodities`: name, category, and the newest price per region and level (`latest[]`): price in ₦ per kg, the month it is for, and the number of observations. A commodity with no `latest` shows "No prices yet." Sort by name; search by name.
 
 **C. Forecast panel** (opens when a commodity is selected, or as an expandable row). From `/forecasts?commodityCode=`. For each series (region, level, source) show each horizon as a **range, not a point**:
+
 - A horizontal range bar from p10 to p90 with the p50 marked, labelled in ₦ per kg (`displayUnit`), and the target month ("March 2027").
 - Under it, the accuracy line when `accuracy` is present: "Back-tested on {n} months: typical error {mapeBps/100}%. {coverage}% of actuals fell inside this range." If `accuracy` is null, say "No back-test yet" and do not hide the range.
 - **Direction:** show a rising or falling arrow **only** when `showDirection` is true. Never infer a direction from p50 against the last price yourself.
@@ -87,6 +88,7 @@ All under `/v1/admin/market`. Responses use the usual envelope; lists are cursor
 ## 8. Tests and done criteria
 
 Follow `market-pages.test.tsx` and `market-display.test.tsx`. Cover at least:
+
 - Mappings: Proposed list renders; Confirm is disabled until commodity and unit size are valid; confirming calls PATCH with the right body and removes the row; Ignore sends `{status: 'IGNORED'}`; a viewer without MANAGE sees no controls.
 - Prices: freshness strip shows the unmapped link when `rowsUnmapped > 0`; the range bar shows p10 and p90 in naira; direction appears only when `showDirection` is true; no-forecast and no-prices empty states; `accuracy: null` still shows the range.
 - Run lint, typecheck, unit tests and the repo's accessibility checks for the touched files. Done when the pages work against a running grov-be with the seed data and the checks pass. State plainly in the PR what you did not run.
