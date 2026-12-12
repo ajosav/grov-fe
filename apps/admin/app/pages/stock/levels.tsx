@@ -335,6 +335,11 @@ export default function StockLevels() {
         {total > 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line px-4 py-3">
             <Pagination
+              loadingLabel={
+                overview.isFetching && overview.isPlaceholderData
+                  ? `Loading page ${state.page}…`
+                  : undefined
+              }
               page={state.page}
               pageCount={Math.ceil(total / state.pageSize)}
               total={total}

@@ -23,6 +23,9 @@ export const paths = {
 
   supply: '/market/supply',
   cropCalendar: '/market/crop-calendar',
+  cropCalendarReview: '/market/crop-calendar/review',
+  marketMappings: '/market/mappings',
+  marketPrices: '/market/prices',
   marketIntelligence: '/market-intelligence',
 
   stockLevels: '/stock/levels',

@@ -50,6 +50,40 @@ export interface paths {
         patch: operations["MarketDataAdmin_updateMapping"];
         trace?: never;
     };
+    "/v1/admin/market/mappings/auto-confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Confirm clean PROPOSED mappings by rule (AUTO_RULE_V1). A dry run, the default, only reports */
+        post: operations["MarketDataAdmin_autoConfirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/market/mappings/auto-confirm/revert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send rule-confirmed mappings back to PROPOSED and stop the rule confirming them again */
+        post: operations["MarketDataAdmin_revertAutoConfirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/market/forecasts": {
         parameters: {
             query?: never;
@@ -134,6 +168,23 @@ export interface paths {
         head?: never;
         /** Change an entry. The entry returns to PROPOSED and needs approving again */
         patch: operations["CropCalendarAdmin_update"];
+        trace?: never;
+    };
+    "/v1/admin/market/crop-calendar/approve-seeded": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve all entries seeded from public sources that nobody has edited */
+        post: operations["CropCalendarAdmin_approveSeeded"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/v1/admin/market/crop-calendar/{id}/approve": {
@@ -284,6 +335,15 @@ export interface components {
                 code: string;
                 name: string;
             } | null;
+            /** @enum {string|null} */
+            confirmationBasis: "MANUAL" | "SEED" | "AUTO_RULE_V1" | null;
+            confirmedBy: string | null;
+            /** Format: date-time */
+            confirmedAt: string | null;
+            autoReview: {
+                [key: string]: unknown;
+            } | null;
+            autoConfirmBlocked: boolean;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
@@ -307,6 +367,71 @@ export interface components {
             /** @example Success */
             message: string;
             data: components["schemas"]["MarketMapping"];
+        };
+        AutoConfirmMarketMappingsBody: {
+            sourceCode?: string;
+            /** @default true */
+            dryRun: boolean;
+        };
+        AutoConfirmMarketMappingsResultEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["AutoConfirmMarketMappingsResult"];
+        };
+        AutoConfirmMarketMappingsResult: {
+            dryRun: boolean;
+            rule: string;
+            rulesVersion: string;
+            evaluated: number;
+            confirmed: number;
+            queued: number;
+            reasonCounts: {
+                [key: string]: number;
+            };
+            items: {
+                /**
+                 * Format: uuid
+                 * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                 */
+                id: string;
+                sourceCode: string;
+                externalCommodity: string;
+                externalUnit: string;
+                /** @enum {string} */
+                priceType: "RETAIL" | "WHOLESALE" | "FARMGATE";
+                /** @enum {string} */
+                decision: "CONFIRM" | "QUEUE";
+                commodityCode: string | null;
+                baseQtyPerUnit: number | null;
+                score: number;
+                reasons: string[];
+            }[];
+        };
+        RevertAutoConfirmBody: {
+            ids?: string[];
+            sourceCode?: string;
+            /** Format: date-time */
+            confirmedSince?: string;
+            /** @default true */
+            dryRun: boolean;
+        };
+        RevertAutoConfirmResultEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["RevertAutoConfirmResult"];
+        };
+        RevertAutoConfirmResult: {
+            dryRun: boolean;
+            reverted: number;
+            ids: string[];
         };
         MarketForecastSeriesPageEnvelope: {
             /** @enum {boolean} */
@@ -414,7 +539,8 @@ export interface components {
             value: number;
             unit: string;
             /** @enum {string} */
-            role: "used" | "context";
+            role: "used" | "context" | "watch";
+            note: string | null;
             states: string[];
             cropYear: number | null;
             lowCut: number | null;
@@ -440,6 +566,33 @@ export interface components {
             data: components["schemas"]["CropCalendarEntry"][];
             meta: components["schemas"]["PaginationMeta"];
         };
+        CropCalendarGroupPageEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["CropCalendarGroup"][];
+            meta: components["schemas"]["PaginationMeta"];
+        };
+        CropCalendarGroup: {
+            title: string;
+            entries: number;
+            foods: number;
+            states: number;
+            statusCounts: {
+                proposed: number;
+                approved: number;
+                retired: number;
+            };
+            consensus: {
+                plantingMonths: number[];
+                harvestMonths: number[];
+                peakHarvestMonths: number[];
+                leanMonths: number[];
+            };
+        };
         CropCalendarEntry: {
             /**
              * Format: uuid
@@ -456,6 +609,8 @@ export interface components {
                 name: string;
             };
             state: string;
+            /** @enum {string} */
+            season: "MAIN" | "SECOND";
             plantingMonths: number[];
             harvestMonths: number[];
             peakHarvestMonths: number[];
@@ -481,6 +636,11 @@ export interface components {
             commodityId: string;
             /** @enum {string} */
             state: "Abia" | "Adamawa" | "Akwa Ibom" | "Anambra" | "Bauchi" | "Bayelsa" | "Benue" | "Borno" | "Cross River" | "Delta" | "Ebonyi" | "Edo" | "Ekiti" | "Enugu" | "FCT" | "Gombe" | "Imo" | "Jigawa" | "Kaduna" | "Kano" | "Katsina" | "Kebbi" | "Kogi" | "Kwara" | "Lagos" | "Nasarawa" | "Niger" | "Ogun" | "Ondo" | "Osun" | "Oyo" | "Plateau" | "Rivers" | "Sokoto" | "Taraba" | "Yobe" | "Zamfara";
+            /**
+             * @default MAIN
+             * @enum {string}
+             */
+            season: "MAIN" | "SECOND";
             /** @default [] */
             plantingMonths: number[];
             /** @default [] */
@@ -515,6 +675,26 @@ export interface components {
             confidence?: "LOW" | "MEDIUM" | "HIGH";
             sources?: string | null;
             basis?: string | null;
+        };
+        ApproveSeededCropCalendarResultEnvelope: {
+            /** @enum {boolean} */
+            status: true;
+            /** @example 200 */
+            statusCode: number;
+            /** @example Success */
+            message: string;
+            data: components["schemas"]["ApproveSeededCropCalendarResult"];
+        };
+        ApproveSeededCropCalendarResult: {
+            approved: number;
+            skipped: {
+                /**
+                 * Format: uuid
+                 * @example 01929b7a-3c3e-7c4a-9f1e-6b2f1c9d8e7a
+                 */
+                id: string;
+                reason: string;
+            }[];
         };
     };
     responses: never;
@@ -573,6 +753,8 @@ export interface operations {
                 limit?: number;
                 cursor?: string;
                 status?: "PROPOSED" | "CONFIRMED" | "IGNORED";
+                basis?: "MANUAL" | "SEED" | "AUTO_RULE_V1";
+                sourceCode?: string;
             };
             header?: never;
             path?: never;
@@ -631,6 +813,90 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MarketMappingEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    MarketDataAdmin_autoConfirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AutoConfirmMarketMappingsBody"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AutoConfirmMarketMappingsResultEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
+    MarketDataAdmin_revertAutoConfirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RevertAutoConfirmBody"];
+            };
+        };
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RevertAutoConfirmResultEnvelope"];
                 };
             };
             /** @description Client error */
@@ -904,6 +1170,44 @@ export interface operations {
             };
         };
     };
+    CropCalendarAdmin_approveSeeded: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Success */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApproveSeededCropCalendarResultEnvelope"];
+                };
+            };
+            /** @description Client error */
+            "4XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+            /** @description Server error */
+            "5XX": {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelope"];
+                };
+            };
+        };
+    };
     CropCalendarAdmin_approve: {
         parameters: {
             query?: never;
@@ -995,20 +1299,26 @@ type ReadonlyArray<T> = [
 ] ? Readonly<Exclude<T, undefined>> : Readonly<Exclude<T, undefined>[]>;
 export const pathsV1AdminMarketCommoditiesGetParametersQueryStatusValues: ReadonlyArray<FlattenedDeepRequired<paths>["/v1/admin/market/commodities"]["get"]["parameters"]["query"]["status"]> = ["ACTIVE", "INACTIVE"];
 export const pathsV1AdminMarketMappingsGetParametersQueryStatusValues: ReadonlyArray<FlattenedDeepRequired<paths>["/v1/admin/market/mappings"]["get"]["parameters"]["query"]["status"]> = ["PROPOSED", "CONFIRMED", "IGNORED"];
+export const pathsV1AdminMarketMappingsGetParametersQueryBasisValues: ReadonlyArray<FlattenedDeepRequired<paths>["/v1/admin/market/mappings"]["get"]["parameters"]["query"]["basis"]> = ["MANUAL", "SEED", "AUTO_RULE_V1"];
 export const pathsV1AdminMarketForecastsGetParametersQueryLevelValues: ReadonlyArray<FlattenedDeepRequired<paths>["/v1/admin/market/forecasts"]["get"]["parameters"]["query"]["level"]> = ["RETAIL", "WHOLESALE", "FARMGATE"];
 export const pathsV1AdminMarketCropCalendarGetParametersQueryStatusValues: ReadonlyArray<FlattenedDeepRequired<paths>["/v1/admin/market/crop-calendar"]["get"]["parameters"]["query"]["status"]> = ["PROPOSED", "APPROVED", "RETIRED"];
 export const marketCommodityStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketCommodity"]["status"]> = ["ACTIVE", "INACTIVE"];
 export const marketLatestPriceLevelValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketLatestPrice"]["level"]> = ["RETAIL", "WHOLESALE", "FARMGATE"];
 export const marketMappingPriceTypeValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketMapping"]["priceType"]> = ["RETAIL", "WHOLESALE", "FARMGATE"];
 export const marketMappingStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketMapping"]["status"]> = ["PROPOSED", "CONFIRMED", "IGNORED"];
+export const marketMappingConfirmationBasisValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketMapping"]["confirmationBasis"]> = ["MANUAL", "SEED", "AUTO_RULE_V1"];
 export const updateMarketMappingBodyStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["UpdateMarketMappingBody"]["status"]> = ["CONFIRMED", "IGNORED"];
+export const autoConfirmMarketMappingsResultItemsPriceTypeValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["AutoConfirmMarketMappingsResult"]["items"]["priceType"]> = ["RETAIL", "WHOLESALE", "FARMGATE"];
+export const autoConfirmMarketMappingsResultItemsDecisionValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["AutoConfirmMarketMappingsResult"]["items"]["decision"]> = ["CONFIRM", "QUEUE"];
 export const marketForecastSeriesLevelValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketForecastSeries"]["level"]> = ["RETAIL", "WHOLESALE", "FARMGATE"];
 export const marketFreshnessLastForecastRunStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketFreshness"]["lastForecastRunStatus"]> = ["RUNNING", "SUCCEEDED", "FAILED"];
 export const marketSourceFreshnessLastRunStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["MarketSourceFreshness"]["lastRunStatus"]> = ["RUNNING", "SUCCEEDED", "FAILED", "PARTIAL", "SKIPPED"];
 export const supplyAssessmentSupplyClassValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["SupplyAssessment"]["supplyClass"]> = ["LOW_RISK", "NORMAL", "HIGH_RISK", "INSUFFICIENT_EVIDENCE"];
 export const supplyFactorRoleValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["SupplyFactor"]["role"]> = ["used", "context"];
+export const cropCalendarEntrySeasonValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["CropCalendarEntry"]["season"]> = ["MAIN", "SECOND"];
 export const cropCalendarEntryConfidenceValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["CropCalendarEntry"]["confidence"]> = ["LOW", "MEDIUM", "HIGH"];
 export const cropCalendarEntryStatusValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["CropCalendarEntry"]["status"]> = ["PROPOSED", "APPROVED", "RETIRED"];
 export const proposeCropCalendarBodyStateValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["ProposeCropCalendarBody"]["state"]> = ["Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "FCT", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara"];
+export const proposeCropCalendarBodySeasonValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["ProposeCropCalendarBody"]["season"]> = ["MAIN", "SECOND"];
 export const proposeCropCalendarBodyConfidenceValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["ProposeCropCalendarBody"]["confidence"]> = ["LOW", "MEDIUM", "HIGH"];
 export const updateCropCalendarBodyConfidenceValues: ReadonlyArray<FlattenedDeepRequired<components>["schemas"]["UpdateCropCalendarBody"]["confidence"]> = ["LOW", "MEDIUM", "HIGH"];

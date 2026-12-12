@@ -18,4 +18,6 @@ export * from './admin-assistant';
 export * from './admin-market-supply';
 export * from './admin-market-crop-calendar';
 export * from './admin-market-commodities';
+export * from './admin-market-mappings';
+export * from './admin-market-forecasts';
 // gen:resource:exports

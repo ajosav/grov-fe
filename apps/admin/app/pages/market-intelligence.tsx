@@ -12,7 +12,7 @@ export const handle = {
 } satisfies AdminRouteHandle;
 
 export const meta: Route.MetaFunction = () => [
-  {title: `Market intelligence · ${appConfig.brandName} admin`},
+  {title: `Intelligence · ${appConfig.brandName} admin`},
 ];
 
 /** Season, stock cover, rule-based suggestions and (as sources connect) market prices and supply. */
@@ -21,7 +21,7 @@ export default function MarketIntelligence() {
   return (
     <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)]">
       <PageHeader
-        title="Market intelligence"
+        title="Intelligence"
         description="What the season, your stock and the market mean for what to buy and sell next."
         actions={<ScopeControls scope={scope} />}
       />

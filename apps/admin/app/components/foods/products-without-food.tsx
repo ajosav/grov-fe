@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 
 import {Package} from 'lucide-react';
 
@@ -10,11 +10,14 @@ import {
   useUpdateCategory,
 } from '@grov/hooks';
 import {PERMISSIONS, type ProductWithoutFood} from '@grov/models';
-import {Can, usePermissions} from '@grov/shared';
+import {Can, errorMessage, usePermissions} from '@grov/shared';
 import {
+  Alert,
   Button,
+  type ColumnDef,
   Combobox,
   ConfirmDialog,
+  DataTable,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -22,46 +25,70 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  EmptyState,
   Field,
 } from '@grov/ui';
 
-import {ListSection} from '../inventory/list-section';
 import {FoodFormError} from './food-fields';
 
-/** Published products in tracked categories that no food claims yet, with a link action each. */
+const columns: ColumnDef<ProductWithoutFood>[] = [
+  {
+    accessorKey: 'displayName',
+    header: 'Product',
+    cell: ({row}) => <span className="font-semibold">{row.original.displayName}</span>,
+  },
+  {accessorKey: 'categoryName', header: 'Category'},
+  {
+    id: 'actions',
+    header: 'Actions',
+    cell: ({row}) => (
+      <Can permission={PERMISSIONS.PRODUCTS.MANAGE}>
+        <div className="flex flex-wrap gap-2">
+          <LinkFoodDialog product={row.original} />
+          <ExemptCategory product={row.original} />
+        </div>
+      </Can>
+    ),
+  },
+];
+
 export function ProductsWithoutFood() {
   const query = useProductsWithoutFood();
-  const rows = query.data?.pages.flatMap(page => page.data) ?? [];
+  const {hasNextPage, isFetching, isError, fetchNextPage} = query;
+  useEffect(() => {
+    if (hasNextPage && !isFetching && !isError) void fetchNextPage();
+  }, [hasNextPage, isFetching, isError, fetchNextPage]);
+  const rows = useMemo(() => query.data?.pages.flatMap(page => page.data) ?? [], [query.data]);
+  if (query.isError)
+    return (
+      <Alert tone="danger" title="Couldn’t load products without a food">
+        {errorMessage(query.error)}
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => void (query.isFetchNextPageError ? fetchNextPage() : query.refetch())}
+        >
+          Try again
+        </Button>
+      </Alert>
+    );
   return (
-    <div className="grid gap-2">
-      <ListSection
-        label="Products without a food"
-        query={query}
-        count={rows.length}
-        empty={{
-          icon: <Package />,
-          title: 'No products to link',
-          description: 'Every active product in a tracked category is linked to a food.',
-        }}
-      >
-        <ul className="divide-y divide-line">
-          {rows.map(product => (
-            <li key={product.id} className="flex flex-wrap items-center justify-between gap-3 p-3">
-              <div>
-                <p className="font-semibold">{product.displayName}</p>
-                <p className="text-body-sm text-ink-muted">{product.categoryName}</p>
-              </div>
-              <Can permission={PERMISSIONS.PRODUCTS.MANAGE}>
-                <div className="flex flex-wrap gap-2">
-                  <LinkFoodDialog product={product} />
-                  <ExemptCategory product={product} />
-                </div>
-              </Can>
-            </li>
-          ))}
-        </ul>
-      </ListSection>
-    </div>
+    <DataTable
+      columns={columns}
+      data={rows}
+      getRowId={row => row.id}
+      caption="Products without a food"
+      pageSize={10}
+      loading={query.isPending}
+      loadingMore={query.isFetchingNextPage}
+      empty={
+        <EmptyState
+          icon={<Package />}
+          title="No products to link"
+          description="Every active product in a tracked category is linked to a food."
+        />
+      }
+    />
   );
 }
 

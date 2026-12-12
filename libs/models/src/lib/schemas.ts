@@ -300,7 +300,15 @@ export type AssistantUsageDetailsQuery = NonNullable<
 
 export type SupplyAssessment = MarketSchemas['SupplyAssessment'];
 export type CropCalendarEntry = MarketSchemas['CropCalendarEntry'];
+export type CropCalendarGroup = MarketSchemas['CropCalendarGroup'];
 export type MarketCommodity = MarketSchemas['MarketCommodity'];
+export type ApproveSeededCropCalendarResult = MarketSchemas['ApproveSeededCropCalendarResult'];
 export type ProposeCropCalendarBody = MarketSchemas['ProposeCropCalendarBody'];
 export type UpdateCropCalendarBody = MarketSchemas['UpdateCropCalendarBody'];
+export type AutoConfirmMarketMappingsBody = MarketSchemas['AutoConfirmMarketMappingsBody'];
+export type AutoConfirmMarketMappingsResult = MarketSchemas['AutoConfirmMarketMappingsResult'];
+export type MarketMapping = MarketSchemas['MarketMapping'];
+export type UpdateMarketMappingBody = MarketSchemas['UpdateMarketMappingBody'];
+export type MarketForecastSeries = MarketSchemas['MarketForecastSeries'];
+export type MarketFreshness = MarketSchemas['MarketFreshness'];
 // gen:resource:types

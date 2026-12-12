@@ -40,6 +40,8 @@ export const PERMISSIONS = {
   MARKET: {
     /** Approve crop calendars: Approve or retire crop calendar entries, which the supply and availability model then reads */
     CALENDAR_APPROVE: 'market.calendar.approve',
+    /** Run mapping auto-confirmation: Run the rule that confirms clean source mappings, and bulk-revert what it confirmed */
+    DATA_AUTOMAP: 'market.data.automap',
     /** Manage market prices: Import market prices, confirm how source names map to commodities, and propose crop calendar entries */
     DATA_MANAGE: 'market.data.manage',
     /** View market prices: See market price series, commodities and source mappings */
@@ -134,6 +136,7 @@ export type PermissionKey =
   | 'foods.manage'
   | 'foods.read'
   | 'market.calendar.approve'
+  | 'market.data.automap'
   | 'market.data.manage'
   | 'market.data.view'
   | 'meals.manage'

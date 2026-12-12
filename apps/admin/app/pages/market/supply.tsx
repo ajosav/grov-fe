@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {type ReactNode, useState} from 'react';
 
 import {Link} from 'react-router';
 
@@ -14,29 +14,58 @@ import {
   EmptyState,
   Panel,
   Skeleton,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from '@grov/ui';
 
-import {SupplyClassChip} from '../../components/market/supply-class-chip';
-import {supplyFactorDisplay} from '../../lib/market/supply';
+import {SeasonWatchChip, SupplyClassChip} from '../../components/market/supply-class-chip';
+import {formatMonth} from '../../lib/market/prices';
+import {seasonWatch, supplyFactorDisplay} from '../../lib/market/supply';
 import {paths} from '../../paths';
 
 export const handle = {requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]}};
 export const meta = () => [{title: 'Supply and availability · ' + appConfig.brandName + ' admin'}];
+function Fact({label, children}: {label: string; children: ReactNode}) {
+  return (
+    <div className="grid gap-0.5 sm:grid-cols-[9rem_1fr] sm:gap-3">
+      <dt className="text-body-sm text-ink-muted">{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
 function SupplyEvidence({row}: {row: SupplyAssessment}) {
   const {gate} = row;
   return (
     <div className="grid gap-4">
       <p>{row.reason}</p>
       <Panel title="Evidence">
-        {row.factors.map((factor, index) => {
-          const display = supplyFactorDisplay(factor.name, factor.value, factor.unit);
-          return (
-            <p key={factor.name + index}>
-              <strong>{display.label}</strong> · {display.text} ·{' '}
-              {factor.role === 'used' ? 'Used' : 'Context only. Did not affect the class.'}
-            </p>
-          );
-        })}
+        <dl className="grid gap-3">
+          {row.factors.map((factor, index) => {
+            const display = supplyFactorDisplay(
+              factor.name,
+              factor.value,
+              factor.unit,
+              factor.note
+            );
+            return (
+              <Fact key={factor.name + index} label={display.label}>
+                {display.text} ·{' '}
+                <span className="text-ink-muted">
+                  {factor.role === 'used'
+                    ? 'Used'
+                    : factor.role === 'watch'
+                      ? 'Rule-based. Not back-tested. Did not affect the class.'
+                      : 'Context only. Did not affect the class.'}
+                </span>
+              </Fact>
+            );
+          })}
+        </dl>
       </Panel>
       {gate && (
         <Panel title="Rainfall back-test">
@@ -60,17 +89,39 @@ function SupplyEvidence({row}: {row: SupplyAssessment}) {
         </Panel>
       )}
       <Panel title="Data basis">
-        <p>Price series · {row.priceBasis ?? 'Unavailable'}</p>
-        <p>States · {row.states.join(', ') || 'Unavailable'}</p>
-        <p>Calendar confidence · {row.calendarConfidence.join(', ') || 'Unavailable'}</p>
+        <dl className="grid gap-3">
+          <Fact label="Price series">{row.priceBasis ?? 'Unavailable'}</Fact>
+          <Fact label="States">{row.states.join(', ') || 'Unavailable'}</Fact>
+          <Fact label="Calendar confidence">
+            {row.calendarConfidence.join(', ') || 'Unavailable'}
+          </Fact>
+          <Fact label="Model">{row.modelVersion}</Fact>
+        </dl>
         {row.calendarConfidence.includes('LOW') && (
-          <p>Based on a starter calendar not yet reviewed in the field.</p>
+          <p className="mt-3 text-body-sm text-ink-muted">
+            Based on a starter calendar not yet reviewed in the field.
+          </p>
         )}
-        <p>Model · {row.modelVersion}</p>
       </Panel>
     </div>
   );
 }
+function SeasonWatchCell({row}: {row: SupplyAssessment}) {
+  const watch = seasonWatch(row.factors);
+  if (!watch) return <span className="text-ink-muted">Unavailable</span>;
+  return (
+    <div className="grid gap-1">
+      <div className="flex flex-wrap items-center gap-2">
+        <SeasonWatchChip watching={watch.watching} />
+        {watch.watching && watch.states.length > 0 && (
+          <span className="text-body-sm text-ink-muted">{watch.states.join(', ')}</span>
+        )}
+      </div>
+      {watch.phase && <p className="text-body-sm text-ink-muted">{watch.phase}</p>}
+    </div>
+  );
+}
+
 export default function Supply() {
   const query = useMarketSupply();
   const [detail, setDetail] = useState<SupplyAssessment | null>(null);
@@ -78,7 +129,7 @@ export default function Supply() {
     <>
       <PageHeader
         title="Supply and availability"
-        description="Higher scarcity risk means more pressure on harvest prices. Lower risk means less pressure."
+        description="Higher scarcity risk means more pressure on harvest prices. The class needs years of price history to be earned. The season watch needs none: it reads the crop calendar, recent rain and recent prices with plain rules, and is not back-tested."
       />
       {query.isPending ? (
         <div role="status" aria-label="Loading supply assessments">
@@ -93,23 +144,47 @@ export default function Supply() {
           action={<Link to={paths.cropCalendar}>Open crop calendar</Link>}
         />
       ) : (
-        <div className="grid gap-3">
-          {query.data.map(row => (
-            <Panel
-              key={row.commodityCode}
-              title={row.commodityName}
-              actions={<SupplyClassChip supplyClass={row.supplyClass} live={row.gate?.live} />}
-            >
-              <p>{row.reason}</p>
-              <p>
-                Crop year · {row.cropYear ?? 'Unavailable'} · As of {row.asOfMonth.slice(0, 7)}
-              </p>
-              <Button variant="outline" onClick={() => setDetail(row)}>
-                View evidence
-              </Button>
-            </Panel>
-          ))}
-        </div>
+        <Table scrollLabel="Supply assessments">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Commodity</TableHead>
+              <TableHead>Season watch</TableHead>
+              <TableHead>Scarcity risk</TableHead>
+              <TableHead>Why</TableHead>
+              <TableHead>Basis</TableHead>
+              <TableHead>
+                <span className="sr-only">Evidence</span>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {query.data.map(row => (
+              <TableRow key={row.commodityCode} className="admin-row-in">
+                <TableCell className="align-top font-semibold">{row.commodityName}</TableCell>
+                <TableCell className="max-w-xs align-top">
+                  <SeasonWatchCell row={row} />
+                </TableCell>
+                <TableCell className="align-top">
+                  <SupplyClassChip supplyClass={row.supplyClass} live={row.gate?.live} />
+                </TableCell>
+                <TableCell className="max-w-md align-top">{row.reason}</TableCell>
+                <TableCell className="align-top text-ink-muted">
+                  Crop year {row.cropYear ?? 'unavailable'} · as of {formatMonth(row.asOfMonth)}
+                </TableCell>
+                <TableCell className="text-right align-top">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    aria-label={`View evidence for ${row.commodityName}`}
+                    onClick={() => setDetail(row)}
+                  >
+                    View evidence
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
       )}
       <Dialog
         open={!!detail}
