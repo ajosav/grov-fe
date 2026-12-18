@@ -42,7 +42,7 @@ export const handle = {
   requires: {allOf: [PERMISSIONS.FOODS.READ]},
   fullBleed: true,
 } satisfies AdminRouteHandle;
-export const meta: Route.MetaFunction = () => [{title: `Foods · ${appConfig.brandName} admin`}];
+export const meta: Route.MetaFunction = () => [{title: `All foods · ${appConfig.brandName} admin`}];
 
 function exportRows(rows: FoodPortfolioRow[]) {
   const csv = toCsv([
@@ -146,7 +146,7 @@ export default function Foods() {
     <PageFrame
       header={
         <PageHeader
-          title="Foods"
+          title="All foods"
           description={`Every food ${appConfig.brandName} sells, the products that supply it, and how it sells, stocks and plans.`}
           actions={
             <>
@@ -324,6 +324,11 @@ export default function Foods() {
         {total > 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-line px-4 py-3">
             <Pagination
+              loadingLabel={
+                portfolio.isFetching && portfolio.isPlaceholderData
+                  ? `Loading page ${state.page}…`
+                  : undefined
+              }
               page={state.page}
               pageCount={Math.ceil(total / state.pageSize)}
               total={total}

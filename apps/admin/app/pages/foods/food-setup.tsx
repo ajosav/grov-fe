@@ -11,6 +11,7 @@ import {
   formatNaira,
   Pagination,
   Panel,
+  RECORDS_PER_PAGE,
   Segmented,
   Select,
   SelectContent,
@@ -42,12 +43,11 @@ export const handle = {
   fullBleed: true,
 } satisfies AdminRouteHandle;
 export const meta: Route.MetaFunction = () => [
-  {title: `Food setup · ${appConfig.brandName} admin`},
+  {title: `Setup gaps · ${appConfig.brandName} admin`},
 ];
 
 type Section = 'foods' | 'products';
 type GapView = 'all' | FoodSetupGap;
-const PAGE_SIZE = 25;
 
 /**
  * The work list that keeps the portfolio healthy: foods that can’t yet drive stock, plans or
@@ -57,6 +57,7 @@ export default function FoodSetup() {
   const [params, setParams] = useSearchParams();
   const section: Section = params.get('tab') === 'products' ? 'products' : 'foods';
   const gap = (SETUP_GAPS.find(value => value === params.get('gap')) ?? 'all') as GapView;
+  const pageSize = RECORDS_PER_PAGE.find(size => size === Number(params.get('pageSize'))) ?? 10;
   const page = Math.max(1, Number(params.get('page')) || 1);
   const set = (patch: Record<string, string | undefined>) =>
     setParams(
@@ -143,7 +144,7 @@ export default function FoodSetup() {
     <PageFrame
       header={
         <PageHeader
-          title="Food setup"
+          title="Setup gaps"
           description="Foods that can’t yet drive stock, plans or forecasts, and products no food claims. Most-sold first, so the gaps that cost most come first."
         />
       }
@@ -196,7 +197,13 @@ export default function FoodSetup() {
           {gap !== 'all' ? (
             <p className="text-body-sm text-ink-muted">{SETUP_GAP[gap].why}</p>
           ) : null}
-          <FoodsToFinish gap={gap} page={page} onPage={next => set({page: String(next)})} />
+          <FoodsToFinish
+            pageSize={pageSize}
+            onPageSize={size => set({pageSize: size === 10 ? undefined : String(size)})}
+            gap={gap}
+            page={page}
+            onPage={next => set({page: String(next)})}
+          />
         </div>
       )}
     </PageFrame>
@@ -207,9 +214,13 @@ function FoodsToFinish({
   gap,
   page,
   onPage,
+  pageSize,
+  onPageSize,
 }: {
   gap: GapView;
   page: number;
+  pageSize: number;
+  onPageSize: (size: number) => void;
   onPage: (page: number) => void;
 }) {
   const query = useFoodPortfolio({
@@ -217,7 +228,7 @@ function FoodsToFinish({
     sort: 'revenue',
     dir: 'desc',
     page,
-    pageSize: PAGE_SIZE,
+    pageSize,
   });
   const rows = query.data?.items ?? [];
   const total = query.data?.total ?? 0;
@@ -299,13 +310,17 @@ function FoodsToFinish({
           </TableBody>
         </Table>
       )}
-      {total > PAGE_SIZE ? (
+      {total > 0 ? (
         <div className="border-t border-line px-4 py-3">
           <Pagination
+            loadingLabel={
+              query.isFetching && query.isPlaceholderData ? `Loading page ${page}…` : undefined
+            }
             page={page}
-            pageCount={Math.ceil(total / PAGE_SIZE)}
+            pageCount={Math.ceil(total / pageSize)}
             total={total}
-            pageSize={PAGE_SIZE}
+            pageSize={pageSize}
+            onPageSizeChange={onPageSize}
             onPageChange={onPage}
           />
         </div>
