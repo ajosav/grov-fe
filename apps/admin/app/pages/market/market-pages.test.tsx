@@ -57,7 +57,10 @@ function renderCalendar(
     adminMarketCropCalendar: {list, review, update, approveSeeded},
   } as unknown as Partial<Api>;
   return {
-    ...renderRoutes([{path: '/', Component: CropCalendarReview}], {api}),
+    ...renderRoutes([{path: '/', Component: CropCalendarReview}], {
+      api,
+      initialPath: '/?group=none',
+    }),
     review,
     list,
     update,
@@ -86,7 +89,7 @@ it('confirms retirement before sending the action and updates the URL filter', a
   expect(review).not.toHaveBeenCalled();
   await user.click(screen.getByRole('button', {name: 'Retire entry'}));
   expect(review).toHaveBeenCalledWith('entry', 'retire');
-  expect(router.state.location.search).toBe('?status=RETIRED');
+  expect(router.state.location.search).toContain('status=RETIRED');
 });
 
 it('lets an editor change harvest months with the keyboard and save the proposal', async () => {

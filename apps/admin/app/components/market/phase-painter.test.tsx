@@ -16,6 +16,7 @@ function Harness({initial = []}: {initial?: number[]}) {
 it('is one Tab stop that lands on the first chosen month, and arrows move between months', async () => {
   const user = userEvent.setup();
   render(<Harness initial={[10, 11]} />);
+  await user.tab(); // the Clear button comes first
   await user.tab();
   const october = screen.getByRole('button', {name: 'October'});
   expect(october).toHaveFocus();
@@ -63,7 +64,7 @@ it('starts a new run on the next pick, clears a lone month, and has a Clear butt
   expect(pressed('March')).toBe(false);
   expect(pressed('August')).toBe(true);
   await user.keyboard('{Escape}');
-  expect(screen.getByText('Aug')).toBeInTheDocument();
+  expect(screen.getByText('Aug', {selector: '[aria-live]'})).toBeInTheDocument();
   await user.click(screen.getByRole('button', {name: 'August'}));
   expect(screen.getByText('Not set')).toBeInTheDocument();
   await user.click(screen.getByRole('button', {name: 'June'}));
