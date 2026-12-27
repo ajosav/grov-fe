@@ -7,7 +7,7 @@ import {paths} from '../paths';
 const NAV: NavItem[] = [
   {to: paths.home, label: 'Home', icon: House, end: true},
   {to: paths.shop, label: 'Shop', icon: Store},
-  {to: paths.plan, label: 'Plan', icon: Sparkles, center: true},
+  {to: paths.plan, label: 'Plan', icon: Sparkles},
   {to: paths.orders, label: 'Orders', icon: ClipboardList},
   {to: paths.savings, label: 'Savings', icon: PiggyBank},
 ];

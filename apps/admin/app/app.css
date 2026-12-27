@@ -38,10 +38,11 @@
  * Admin type scale. The console is a desktop, mouse-first tool read for hours,
  * so it runs one step denser than the customer app: 14px regular body, weight
  * for hierarchy only (600 for names and the active item), and tighter titles.
- * Same family (Plus Jakarta Sans) and tokens; only sizes and weights change.
+ * Same family (Inter) and tokens; only sizes and weights change.
  * Touch screens keep 44px rows (pointer-coarse in the components).
  */
 :root {
+  --field-h: 44px;
   --text-body-lg: 15px;
   --text-body-lg--line-height: 22px;
   --text-body-lg--font-weight: 400;
@@ -56,16 +57,16 @@
   --text-label--font-weight: 600;
   --text-chip: 11.5px;
   --text-chip--line-height: 16px;
-  --text-chip--font-weight: 600;
+  --text-chip--font-weight: 500;
   --text-title-sm: 15px;
   --text-title-sm--line-height: 20px;
   --text-title-sm--font-weight: 600;
   --text-title-md: 18px;
   --text-title-md--line-height: 24px;
-  --text-title-md--font-weight: 650;
+  --text-title-md--font-weight: 600;
   --text-title-lg: 26px;
   --text-title-lg--line-height: 32px;
-  --text-title-lg--font-weight: 700;
+  --text-title-lg--font-weight: 600;
 }
 body {
   letter-spacing: -0.005em;
@@ -80,7 +81,7 @@ body {
  * `data-theme="light"` or `"dark"`, so the design-system tokens (tokens.css)
  * apply there first. A theme then overrides only what makes it that theme.
  * - Night and Grey are brand palettes: they only pick brand tokens, so a change
- *   to tokens.json reaches them on the next `yarn sync:tokens`.
+ *   to the design tokens reaches them.
  * - Ember, Forest, Ocean and Lavender add their own hue for the surface and
  *   text; Grey and Ember keep the brand flame accent.
  * Contrast and token names are checked in lib/design-contract.test.ts.

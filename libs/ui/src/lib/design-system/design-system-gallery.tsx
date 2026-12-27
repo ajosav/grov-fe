@@ -84,7 +84,8 @@ const COLOURS: {group: string; tokens: {name: string; className: string; ink?: s
   {
     group: 'Brand and action',
     tokens: [
-      {name: 'primary (flame)', className: 'bg-primary', ink: 'text-primary-foreground'},
+      {name: 'primary', className: 'bg-primary', ink: 'text-primary-foreground'},
+      {name: 'flame (accent)', className: 'bg-flame', ink: 'text-on-bright'},
       {name: 'flame-strong', className: 'bg-flame-strong', ink: 'text-on-night'},
       {name: 'flame-tint', className: 'bg-flame-tint', ink: 'text-flame-strong'},
       {name: 'action-disabled', className: 'bg-action-disabled', ink: 'text-on-action-disabled'},
@@ -98,8 +99,50 @@ const COLOURS: {group: string; tokens: {name: string; className: string; ink?: s
       {name: 'palm', className: 'bg-palm', ink: 'text-on-bright'},
       {name: 'palm-tint', className: 'bg-palm-tint', ink: 'text-palm-strong'},
       {name: 'sky-tint', className: 'bg-sky-tint', ink: 'text-sky-strong'},
-      {name: 'danger', className: 'bg-danger', ink: 'text-destructive-foreground'},
+      {name: 'danger-base', className: 'bg-danger-base', ink: 'text-destructive-foreground'},
       {name: 'danger-tint', className: 'bg-danger-tint', ink: 'text-danger'},
+    ],
+  },
+  {
+    group: 'Tiles',
+    tokens: [
+      {name: 'tile-peach', className: 'bg-tile-peach'},
+      {name: 'tile-butter', className: 'bg-tile-butter'},
+      {name: 'tile-sky', className: 'bg-tile-sky'},
+      {name: 'tile-lilac', className: 'bg-tile-lilac'},
+      {name: 'tile-mint', className: 'bg-tile-mint'},
+      {name: 'tile-pink', className: 'bg-tile-pink'},
+    ],
+  },
+  {
+    group: 'Stage and accents',
+    tokens: [
+      {name: 'stage-peach', className: 'bg-stage-peach'},
+      {name: 'stage-butter', className: 'bg-stage-butter'},
+      {name: 'stage-sky', className: 'bg-stage-sky'},
+      {name: 'stage-lilac', className: 'bg-stage-lilac'},
+      {name: 'stage-mint', className: 'bg-stage-mint'},
+      {name: 'stage-lime', className: 'bg-stage-lime'},
+      {name: 'accent-lime', className: 'bg-accent-lime', ink: 'text-on-bright'},
+      {name: 'accent-lime-strong', className: 'bg-accent-lime-strong', ink: 'text-on-bright'},
+      {name: 'accent-forest', className: 'bg-accent-forest', ink: 'text-on-night'},
+    ],
+  },
+  {
+    group: 'Services',
+    tokens: [
+      {name: 'service-shop', className: 'bg-service-shop', ink: 'text-service-shop-on'},
+      {name: 'service-packages', className: 'bg-service-packages', ink: 'text-service-packages-on'},
+      {name: 'service-cooked', className: 'bg-service-cooked', ink: 'text-service-cooked-on'},
+      {name: 'service-bulk', className: 'bg-service-bulk', ink: 'text-service-bulk-on'},
+      {name: 'service-savings', className: 'bg-service-savings', ink: 'text-service-savings-on'},
+      {name: 'service-invest', className: 'bg-service-invest', ink: 'text-service-invest-on'},
+      {
+        name: 'service-market-day',
+        className: 'bg-service-market-day',
+        ink: 'text-service-market-day-on',
+      },
+      {name: 'service-meat', className: 'bg-service-meat', ink: 'text-service-meat-on'},
     ],
   },
   {
@@ -107,6 +150,7 @@ const COLOURS: {group: string; tokens: {name: string; className: string; ink?: s
     tokens: [
       {name: 'ink', className: 'bg-ink', ink: 'text-canvas'},
       {name: 'ink-muted', className: 'bg-ink-muted', ink: 'text-canvas'},
+      {name: 'ink-tertiary', className: 'bg-ink-tertiary', ink: 'text-canvas'},
       {name: 'line', className: 'bg-line'},
       {name: 'line-strong', className: 'bg-line-strong', ink: 'text-canvas'},
     ],
@@ -114,8 +158,8 @@ const COLOURS: {group: string; tokens: {name: string; className: string; ink?: s
 ];
 
 const TYPE: {className: string; label: string}[] = [
-  {className: 'font-display text-display-xl', label: 'display-xl · ₦184,500'},
-  {className: 'font-display text-display-lg', label: 'display-lg · ₦52,400'},
+  {className: 'text-display-xl', label: 'display-xl · ₦184,500'},
+  {className: 'text-display-lg', label: 'display-lg · ₦52,400'},
   {className: 'text-title-lg', label: 'title-lg · Your plan for October'},
   {className: 'text-title-md', label: 'title-md · Stock list'},
   {className: 'text-title-sm', label: 'title-sm · Rice, local parboiled'},
@@ -125,6 +169,9 @@ const TYPE: {className: string; label: string}[] = [
   {className: 'text-label', label: 'label · Continue'},
   {className: 'text-chip', label: 'chip · LOCKED'},
   {className: 'text-money', label: 'money · ₦21,000'},
+  {className: 'text-money-md', label: 'money-md · ₦21,000'},
+  {className: 'text-money-lg', label: 'money-lg · ₦52,400'},
+  {className: 'text-money-xl', label: 'money-xl · ₦84,000'},
 ];
 
 export function DesignSystemGallery() {
@@ -147,7 +194,7 @@ export function DesignSystemGallery() {
           <a
             key={s}
             href={`#${sectionId(s)}`}
-            className="rounded-pill bg-surface-sunken px-3 py-1.5 text-body-sm font-semibold hover:bg-line"
+            className="rounded-pill bg-surface px-3 py-1.5 text-body-sm font-medium shadow-input hover:bg-surface-sunken"
           >
             {s}
           </a>
@@ -191,6 +238,7 @@ export function DesignSystemGallery() {
       <Section title="Buttons">
         <Row label="Variants">
           <Button>Primary</Button>
+          <Button variant="accent">Accent</Button>
           <Button variant="night">Night</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="outline">Outline</Button>
@@ -324,7 +372,7 @@ export function DesignSystemGallery() {
           <PriceStatus status="out-of-stock" />
         </Row>
         <Row label="Money (integer kobo in)">
-          <Money kobo={18_450_000} className="font-display text-display-lg" />
+          <Money kobo={18_450_000} className="text-display-lg" />
           <Money kobo={-120_000} className="text-money" />
           <Money kobo={50_000} signed className="text-money" />
           <Money kobo={123_456} showKobo className="text-money" />

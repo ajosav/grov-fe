@@ -14,6 +14,10 @@
   --stroke-on-photo: color-mix(in srgb, var(--on-night) 26%, transparent);
   --field-dim: color-mix(in srgb, var(--night) 62%, transparent);
 }
+/* Full-width dark panels use the card grey in dark mode; the lighter float grey is for small pills. */
+[data-theme='dark'] {
+  --night: var(--surface);
+}
 *,
 *::before,
 *::after {
@@ -85,7 +89,7 @@ select {
 h1,
 h2 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.03em;
   margin: 0;
   text-wrap: balance;
@@ -95,7 +99,7 @@ h2 {
   line-height: 1.02;
 }
 h3 {
-  font: 700 20px/1.3 var(--font-sans);
+  font: 600 20px/1.3 var(--font-sans);
   margin: 0;
   letter-spacing: -0.005em;
 }
@@ -181,7 +185,7 @@ p {
 .nav-links a {
   color: var(--on-night);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   padding: 12px 14px;
   border-radius: var(--radius-pill);
@@ -248,7 +252,7 @@ p {
   padding: 0 22px;
   border-radius: var(--radius-pill);
   border: 0;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   text-decoration: none;
   cursor: pointer;
@@ -276,14 +280,14 @@ p {
   padding: 0 6px 0 12px;
   border-radius: var(--radius-pill);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   background: var(--glass-on-photo);
   border: 1px solid var(--stroke-on-photo);
   color: var(--on-night);
 }
 .soon small {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 9px;
   border-radius: var(--radius-pill);
   background: var(--on-night);
@@ -297,7 +301,7 @@ p {
   gap: 5px;
   font-size: 12px;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 600;
   padding: 6px 9px;
   border-radius: var(--radius-pill);
   white-space: nowrap;
@@ -431,7 +435,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   margin-bottom: 22px;
   padding: 8px 14px 8px 12px;
@@ -482,7 +486,7 @@ p {
   align-items: center;
   gap: 6px;
   padding: 0 6px 0 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
   color: var(--on-night);
 }
@@ -542,7 +546,7 @@ p {
   padding: 0 16px;
   border-radius: var(--radius-pill);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--on-night-muted);
   transition:
     background 0.3s var(--ease),
@@ -561,7 +565,7 @@ p {
   align-items: center;
   gap: 8px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--on-night-muted);
 }
 .wl select {
@@ -572,7 +576,7 @@ p {
   color: var(--on-night);
   padding: 0 38px 0 16px;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   appearance: none;
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F7F5F0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
@@ -690,7 +694,7 @@ p {
   background: color-mix(in srgb, var(--on-night) 12%, transparent);
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 12px;
 }
 .h-hi small {
@@ -701,7 +705,7 @@ p {
 }
 .h-hi b {
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .h-bell {
   margin-left: auto;
@@ -741,7 +745,7 @@ p {
   height: 14px;
 }
 .h-big {
-  font: 800 31px/1.08 var(--font-display);
+  font: 600 31px/1.08 var(--font-display);
   letter-spacing: -0.02em;
   margin-top: 4px;
 }
@@ -753,7 +757,7 @@ p {
   padding: 3px 4px 3px 10px;
   border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--on-night) 12%, transparent);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 10.5px;
   letter-spacing: 0.02em;
 }
@@ -781,7 +785,7 @@ p {
   border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 11px;
   background: var(--on-night);
   color: var(--on-bright);
@@ -807,7 +811,7 @@ p {
   gap: 6px;
   text-align: center;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .h-tiles span {
   display: grid;
@@ -833,7 +837,7 @@ p {
 .h-news b {
   display: block;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   position: relative;
 }
 .h-news small {
@@ -851,7 +855,7 @@ p {
   background: var(--on-night);
   color: var(--on-bright);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 9.5px;
   position: relative;
 }
@@ -870,7 +874,7 @@ p {
   justify-content: space-between;
   align-items: baseline;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .h-row a {
   color: var(--flame-strong);
@@ -883,7 +887,7 @@ p {
   gap: 4px;
   text-align: center;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .h-drops b {
@@ -895,7 +899,7 @@ p {
   border-radius: 50%;
   background: var(--surface-sunken);
   color: var(--ink);
-  font: 800 11px var(--font-display);
+  font: 600 11px var(--font-display);
 }
 .h-drops .on b {
   background: var(--leaf);
@@ -914,7 +918,7 @@ p {
   display: flex;
   justify-content: space-between;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
 }
 .h-save i {
   font-style: normal;
@@ -947,7 +951,7 @@ p {
   justify-content: space-around;
   align-items: center;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
 }
 .h-nav span {
@@ -994,7 +998,7 @@ p {
 }
 .callout b {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--on-night);
 }
 .callout::before {
@@ -1097,10 +1101,10 @@ p {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font: 800 14px var(--font-display);
+  font: 600 14px var(--font-display);
 }
 .tk b {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
 }
 .tk .u {
@@ -1108,7 +1112,7 @@ p {
   font-size: 15px;
 }
 .tk .money {
-  font-weight: 800;
+  font-weight: 600;
 }
 .ticker-note {
   text-align: center;
@@ -1168,7 +1172,7 @@ p {
 .ctl b {
   display: block;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ctl small {
   display: block;
@@ -1188,7 +1192,7 @@ p {
   border: 0;
   background: var(--surface-sunken);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   transition:
@@ -1208,7 +1212,7 @@ p {
 .step-ctl output {
   min-width: 34px;
   text-align: center;
-  font: 800 24px var(--font-display);
+  font: 600 24px var(--font-display);
 }
 .seg-light {
   display: inline-flex;
@@ -1238,7 +1242,7 @@ p {
   padding: 0 14px;
   border-radius: var(--radius-pill);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
   transition:
     background 0.3s var(--ease),
@@ -1268,7 +1272,7 @@ p {
   padding: 0 16px;
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
-  font-weight: 800;
+  font-weight: 600;
   border: 2px solid transparent;
   flex: none;
 }
@@ -1279,7 +1283,7 @@ p {
   width: 96px;
   border: 0;
   background: transparent;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 17px;
   outline: none;
   font-variant-numeric: tabular-nums;
@@ -1361,7 +1365,7 @@ p {
 }
 .slip-lines b {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .slip-lines small {
   font-size: 13px;
@@ -1374,7 +1378,7 @@ p {
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 15px;
 }
 .slip-sum {
@@ -1389,7 +1393,7 @@ p {
   justify-content: space-between;
 }
 .slip-sum .money {
-  font-weight: 700;
+  font-weight: 600;
 }
 .slip-total {
   display: flex;
@@ -1399,10 +1403,10 @@ p {
   padding: 14px 0 6px;
 }
 .slip-total span {
-  font-weight: 700;
+  font-weight: 600;
 }
 .slip-total b {
-  font: 800 clamp(34px, 3.4vw, 46px)/1 var(--font-display);
+  font: 600 clamp(34px, 3.4vw, 46px)/1 var(--font-display);
   letter-spacing: -0.03em;
 }
 .slip-budget {
@@ -1429,7 +1433,7 @@ p {
   border-radius: var(--radius-md);
   background: var(--surface-sunken);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .slip-drops .d {
   width: 30px;
@@ -1438,7 +1442,7 @@ p {
   display: grid;
   place-items: center;
   background: var(--surface);
-  font: 800 14px var(--font-display);
+  font: 600 14px var(--font-display);
 }
 .slip-drops li:first-child .d {
   background: var(--flame);
@@ -1451,7 +1455,7 @@ p {
   color: var(--ink-muted);
 }
 .slip-drops .money {
-  font-weight: 800;
+  font-weight: 600;
 }
 @media (max-width: 900px) {
   .try-grid {
@@ -1485,7 +1489,7 @@ p {
   border-radius: 50%;
   background: var(--surface-sunken);
   color: var(--ink-muted);
-  font: 800 18px var(--font-display);
+  font: 600 18px var(--font-display);
   margin-bottom: 20px;
   transition:
     background 0.4s,
@@ -1496,7 +1500,7 @@ p {
   color: var(--on-bright);
 }
 .step h3 {
-  font: 800 clamp(28px, 3.2vw, 42px)/1.06 var(--font-display);
+  font: 600 clamp(28px, 3.2vw, 42px)/1.06 var(--font-display);
   letter-spacing: -0.03em;
   color: var(--ink-muted);
   transition: color 0.5s var(--ease);
@@ -1520,7 +1524,7 @@ p {
 }
 .step li {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -1597,7 +1601,7 @@ p {
 }
 .s-head b {
   display: block;
-  font: 800 19px/1.15 var(--font-display);
+  font: 600 19px/1.15 var(--font-display);
   letter-spacing: -0.01em;
   margin-top: 2px;
 }
@@ -1620,7 +1624,7 @@ p {
   border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  font: 800 12px var(--font-display);
+  font: 600 12px var(--font-display);
   flex: none;
 }
 .s-item .t {
@@ -1663,7 +1667,7 @@ p {
   background: var(--surface-sunken);
   display: grid;
   place-items: center;
-  font-weight: 800;
+  font-weight: 600;
   font-size: 13px;
 }
 .tog {
@@ -1688,7 +1692,7 @@ p {
   gap: 4px;
   align-items: center;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--flame-strong);
   background: var(--flame-tint);
   padding: 3px 7px;
@@ -1708,7 +1712,7 @@ p {
 }
 .s-total b {
   display: block;
-  font: 800 22px var(--font-display);
+  font: 600 22px var(--font-display);
   margin: 2px 0;
 }
 .s-total p {
@@ -1738,7 +1742,7 @@ p {
   color: var(--on-night);
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 12px;
 }
 .opt {
@@ -1801,13 +1805,13 @@ p {
 .dr .d small {
   display: block;
   font-size: 8.5px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .dr .d b {
-  font: 800 15px var(--font-display);
+  font: 600 15px var(--font-display);
 }
 .dr.paid .d {
   background: var(--leaf-tint);
@@ -1824,7 +1828,7 @@ p {
   color: var(--ink-muted);
 }
 .dr .money {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 12px;
 }
 .pa {
@@ -1843,7 +1847,7 @@ p {
   color: var(--ink-muted);
 }
 .pa-big {
-  font: 800 24px/1.1 var(--font-display);
+  font: 600 24px/1.1 var(--font-display);
   margin-top: 6px;
 }
 .pa .bars {
@@ -1875,7 +1879,7 @@ p {
   font-size: 9px;
   text-align: center;
   color: var(--ink-muted);
-  font-weight: 700;
+  font-weight: 600;
   margin-top: 4px;
 }
 
@@ -1907,7 +1911,7 @@ p {
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--on-night-muted);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 16px;
   cursor: pointer;
   transition: color 0.35s;
@@ -1997,7 +2001,7 @@ p {
   flex: none;
 }
 .who h3.big {
-  font: 800 clamp(30px, 3.4vw, 46px)/1.04 var(--font-display);
+  font: 600 clamp(30px, 3.4vw, 46px)/1.04 var(--font-display);
   letter-spacing: -0.03em;
 }
 .who h3 em {
@@ -2110,7 +2114,7 @@ p {
   place-items: center;
   background: var(--surface);
   border: 2px solid var(--line);
-  font: 800 16px var(--font-display);
+  font: 600 16px var(--font-display);
   transition:
     background 0.4s,
     border-color 0.4s,
@@ -2129,7 +2133,7 @@ p {
 }
 .drop b {
   display: block;
-  font: 800 clamp(17px, 1.7vw, 22px) var(--font-display);
+  font: 600 clamp(17px, 1.7vw, 22px) var(--font-display);
   margin-top: 12px;
   letter-spacing: -0.01em;
 }
@@ -2161,7 +2165,7 @@ p {
   margin-top: 3px;
 }
 .facts b {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------- Budget / price status ---------- */
@@ -2171,7 +2175,7 @@ p {
   gap: 20px;
 }
 .big-n {
-  font: 800 clamp(48px, 6vw, 80px)/1 var(--font-display);
+  font: 600 clamp(48px, 6vw, 80px)/1 var(--font-display);
   letter-spacing: -0.035em;
 }
 .compare {
@@ -2187,7 +2191,7 @@ p {
   font-size: 16px;
 }
 .cmp-row b {
-  font: 800 22px var(--font-display);
+  font: 600 22px var(--font-display);
 }
 .bigbar {
   height: 18px;
@@ -2254,7 +2258,7 @@ p {
   font-size: 15px;
 }
 .status-list .money {
-  font-weight: 800;
+  font-weight: 600;
 }
 .status-list s {
   color: var(--ink-muted);
@@ -2283,7 +2287,7 @@ p {
   align-items: center;
 }
 .goal small {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
   font-size: 15px;
 }
@@ -2323,7 +2327,7 @@ p {
   border-radius: var(--radius-md);
   background: var(--surface-sunken);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .ways .icon {
   width: 22px;
@@ -2398,7 +2402,7 @@ p {
   max-width: 420px;
 }
 .city-card h3 {
-  font: 800 clamp(28px, 3vw, 40px)/1.05 var(--font-display);
+  font: 600 clamp(28px, 3vw, 40px)/1.05 var(--font-display);
   letter-spacing: -0.03em;
 }
 .city-card p {
@@ -2490,7 +2494,7 @@ p {
   border-radius: var(--radius-pill);
   background: var(--glass-strong);
   color: var(--ink);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 15px;
   box-shadow: var(--shadow-raised);
 }
@@ -2556,7 +2560,7 @@ summary {
   align-items: center;
   gap: 16px;
   padding: 20px 0;
-  font: 700 clamp(17px, 1.6vw, 20px)/1.3 var(--font-sans);
+  font: 600 clamp(17px, 1.6vw, 20px)/1.3 var(--font-sans);
 }
 summary::-webkit-details-marker {
   display: none;
@@ -2608,7 +2612,7 @@ footer {
   align-items: flex-end;
 }
 .foot-big {
-  font: 800 clamp(48px, 9vw, 140px)/0.9 var(--font-display);
+  font: 600 clamp(48px, 9vw, 140px)/0.9 var(--font-display);
   letter-spacing: -0.05em;
 }
 .foot-big em {
@@ -2654,7 +2658,7 @@ footer {
   margin-bottom: 10px;
 }
 .cal-h b {
-  font: 800 20px var(--font-display);
+  font: 600 20px var(--font-display);
   letter-spacing: -0.01em;
 }
 .cal-key {
@@ -2689,7 +2693,7 @@ footer {
 }
 .wd {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-muted);
   padding-bottom: 4px;
 }
@@ -2700,7 +2704,7 @@ footer {
   aspect-ratio: 1/0.78;
   border-radius: var(--radius-sm);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   background: var(--canvas);
 }
@@ -2726,7 +2730,7 @@ footer {
   aspect-ratio: 1;
   justify-self: center;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   transform: scale(0.4);
   opacity: 0;
   transition:
@@ -2832,7 +2836,7 @@ footer {
   justify-items: start;
 }
 .cty-txt h3 {
-  font: 800 28px/1.05 var(--font-display);
+  font: 600 28px/1.05 var(--font-display);
   letter-spacing: -0.03em;
 }
 .cty-txt p {
@@ -2988,7 +2992,7 @@ footer {
   transform: translate(6px, -50%);
   white-space: nowrap;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
   background: var(--surface);
@@ -3171,7 +3175,7 @@ footer {
   height: 34px;
   margin-top: 6px;
   overflow: hidden;
-  font: 800 24px/34px var(--font-display);
+  font: 600 24px/34px var(--font-display);
   letter-spacing: -0.02em;
 }
 .c-q span {
@@ -3357,7 +3361,7 @@ footer {
 .pin {
   position: absolute;
   font-size: 9.5px;
-  font-weight: 800;
+  font-weight: 600;
   padding: 3px 7px;
   border-radius: var(--radius-pill);
   background: var(--night);
@@ -3481,7 +3485,7 @@ footer {
   border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  font: 800 11px var(--font-display);
+  font: 600 11px var(--font-display);
   flex: none;
 }
 .bk-row .t {
@@ -3519,10 +3523,10 @@ footer {
   align-items: baseline;
   padding-top: 7px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .bk-total b {
-  font: 800 16px var(--font-display);
+  font: 600 16px var(--font-display);
 }
 #home-screen .scene[data-scene='shop'].on .bk-row,
 #home-screen .scene[data-scene='shop'].on .bk-total {
@@ -3671,11 +3675,11 @@ footer {
 }
 .bb-face small {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: #5a574e;
 }
 .bb-face b {
-  font: 800 clamp(20px, 2.2vw, 28px)/1.05 var(--font-display);
+  font: 600 clamp(20px, 2.2vw, 28px)/1.05 var(--font-display);
   letter-spacing: -0.02em;
 }
 .bb-face span:not(.chip) {
@@ -3912,7 +3916,7 @@ footer {
     color: var(--on-bright);
     font-size: 12px;
     font-style: normal;
-    font-weight: 800;
+    font-weight: 600;
     margin-bottom: 4px;
   }
   .stage {

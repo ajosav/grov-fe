@@ -168,7 +168,7 @@ function StoreTile({name, small}: {name?: string; small?: boolean}) {
     <span
       aria-hidden
       className={cn(
-        'flex shrink-0 items-center justify-center rounded-sm bg-ink font-bold text-canvas',
+        'flex shrink-0 items-center justify-center rounded-xs bg-ink font-semibold text-canvas',
         small ? 'size-6 text-body-sm' : 'size-8 text-body-sm'
       )}
     >

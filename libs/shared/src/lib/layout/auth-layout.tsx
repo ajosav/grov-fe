@@ -24,7 +24,7 @@ export function AuthLayout({
   footer,
 }: AuthLayoutProps) {
   return (
-    <div className="grid min-h-dvh bg-canvas lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
+    <div className="grid min-h-dvh bg-surface lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
       <aside className="relative hidden overflow-hidden bg-night p-10 text-on-night lg:flex lg:flex-col lg:justify-between">
         <div
           aria-hidden
@@ -36,7 +36,7 @@ export function AuthLayout({
             <span className="rounded-pill bg-night-hi px-3 py-1 text-chip">{badge}</span>
           ) : null}
         </div>
-        <p className="relative max-w-md font-display text-display-lg text-balance">
+        <p className="relative max-w-md text-display-lg text-balance">
           {tagline ?? 'Plan your household food budget. Know what to buy.'}
         </p>
         <p className="relative text-body-sm text-on-night-muted">

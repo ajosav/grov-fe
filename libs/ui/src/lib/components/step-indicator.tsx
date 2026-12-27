@@ -26,8 +26,8 @@ export function StepIndicator({steps, current, className}: StepIndicatorProps) {
             <span
               className={cn(
                 'flex size-7 shrink-0 items-center justify-center rounded-pill text-chip tabular',
-                state === 'done' && 'bg-leaf text-on-night',
-                state === 'current' && 'bg-flame text-ink',
+                state === 'done' && 'bg-action text-on-action',
+                state === 'current' && 'bg-flame text-on-bright',
                 state === 'todo' && 'border border-line-strong/40 text-ink-muted'
               )}
             >
@@ -45,7 +45,7 @@ export function StepIndicator({steps, current, className}: StepIndicatorProps) {
             {index < steps.length - 1 ? (
               <span
                 aria-hidden
-                className={cn('h-px flex-1', index < current ? 'bg-leaf' : 'bg-line')}
+                className={cn('h-px flex-1', index < current ? 'bg-ink' : 'bg-line')}
               />
             ) : null}
           </li>

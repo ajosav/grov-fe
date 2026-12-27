@@ -180,7 +180,7 @@ export function GrovSection() {
         <Tag tone="bright-flame">Best value</Tag>
       </Row>
       <Row label="Icon tiles">
-        {(['flame', 'sky', 'palm', 'leaf', 'night'] as const).map(tone => (
+        {(['flame', 'sky', 'palm', 'leaf', 'lilac', 'pink', 'night'] as const).map(tone => (
           <IconTile key={tone} tone={tone} icon={<Wheat />} />
         ))}
       </Row>
@@ -329,6 +329,7 @@ export function NavigationSection() {
     <Section title="Navigation">
       <Phone>
         <AppBar
+          className="px-3"
           title="Your plan"
           onBack={() => undefined}
           action={
@@ -359,7 +360,7 @@ export function NavigationSection() {
               items={[
                 {key: 'home', label: 'Home', icon: <House />, href: '/home'},
                 {key: 'shop', label: 'Shop', icon: <Store />, href: '/shop'},
-                {key: 'plan', label: 'Plan', icon: <Sparkles />, href: '/plan', center: true},
+                {key: 'plan', label: 'Plan', icon: <Sparkles />, href: '/plan'},
                 {key: 'orders', label: 'Orders', icon: <ClipboardList />, href: '/orders'},
                 {key: 'savings', label: 'Savings', icon: <PiggyBank />, href: '/savings'},
               ]}

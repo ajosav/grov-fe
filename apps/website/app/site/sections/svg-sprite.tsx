@@ -120,66 +120,66 @@ export function SvgSprite() {
           width="56"
           height="18"
           rx="4"
-          fill="#FFC72C"
-          stroke="#0B0B0B"
+          fill="#F5B700"
+          stroke="#0B0B0C"
           strokeWidth="1.6"
         />
-        <path d="M2 16h56M2 12.5h56" stroke="#0B0B0B" strokeWidth="1.3" />
-        <rect x="7" y="7" width="9" height="5" rx="1" fill="#0B0B0B" opacity=".82" />
-        <rect x="18" y="7" width="9" height="5" rx="1" fill="#0B0B0B" opacity=".82" />
-        <rect x="29" y="7" width="9" height="5" rx="1" fill="#0B0B0B" opacity=".82" />
-        <path d="M45 7h7l4 6h-11z" fill="#0B0B0B" opacity=".82" />
-        <circle cx="14" cy="23" r="4.4" fill="#0B0B0B" />
-        <circle cx="14" cy="23" r="1.6" fill="#F7F5F0" />
-        <circle cx="47" cy="23" r="4.4" fill="#0B0B0B" />
-        <circle cx="47" cy="23" r="1.6" fill="#F7F5F0" />
+        <path d="M2 16h56M2 12.5h56" stroke="#0B0B0C" strokeWidth="1.3" />
+        <rect x="7" y="7" width="9" height="5" rx="1" fill="#0B0B0C" opacity=".82" />
+        <rect x="18" y="7" width="9" height="5" rx="1" fill="#0B0B0C" opacity=".82" />
+        <rect x="29" y="7" width="9" height="5" rx="1" fill="#0B0B0C" opacity=".82" />
+        <path d="M45 7h7l4 6h-11z" fill="#0B0B0C" opacity=".82" />
+        <circle cx="14" cy="23" r="4.4" fill="#0B0B0C" />
+        <circle cx="14" cy="23" r="1.6" fill="#FFFFFF" />
+        <circle cx="47" cy="23" r="4.4" fill="#0B0B0C" />
+        <circle cx="47" cy="23" r="1.6" fill="#FFFFFF" />
       </symbol>{' '}
       <symbol id="v-keke" viewBox="0 0 46 30">
-        <path d="M6 6h26l6 6v8H6z" fill="#FFC72C" stroke="#0B0B0B" strokeWidth="1.6" />
-        <path d="M4 6h30" stroke="#0B0B0B" strokeWidth="3" strokeLinecap="round" />
-        <rect x="11" y="9" width="9" height="6" rx="1" fill="#0B0B0B" opacity=".82" />
-        <path d="M26 9h6l3 4h-9z" fill="#0B0B0B" opacity=".82" />
-        <circle cx="12" cy="23" r="4" fill="#0B0B0B" />
-        <circle cx="35" cy="23" r="4" fill="#0B0B0B" />
+        <path d="M6 6h26l6 6v8H6z" fill="#F5B700" stroke="#0B0B0C" strokeWidth="1.6" />
+        <path d="M4 6h30" stroke="#0B0B0C" strokeWidth="3" strokeLinecap="round" />
+        <rect x="11" y="9" width="9" height="6" rx="1" fill="#0B0B0C" opacity=".82" />
+        <path d="M26 9h6l3 4h-9z" fill="#0B0B0C" opacity=".82" />
+        <circle cx="12" cy="23" r="4" fill="#0B0B0C" />
+        <circle cx="35" cy="23" r="4" fill="#0B0B0C" />
       </symbol>{' '}
       <symbol id="v-van" viewBox="0 0 66 30">
         <path
           d="M2 5h40v17H2z"
-          fill="#F7F5F0"
-          stroke="#0B0B0B"
+          fill="#FFFFFF"
+          stroke="#0B0B0C"
           strokeWidth="1.6"
           strokeLinejoin="round"
         />
         <path
           d="M42 9h10l8 7v6H42z"
-          fill="#F7F5F0"
-          stroke="#0B0B0B"
+          fill="#FFFFFF"
+          stroke="#0B0B0C"
           strokeWidth="1.6"
           strokeLinejoin="round"
         />
-        <path d="M45 11h6l5 5h-11z" fill="#0B0B0B" opacity=".82" />
+        <path d="M45 11h6l5 5h-11z" fill="#0B0B0C" opacity=".82" />
         <rect x="2" y="15" width="40" height="3" fill="#FF550C" />
         <text
           x="8"
           y="13"
-          fontFamily="Bricolage Grotesque,sans-serif"
+          fontFamily="Inter,sans-serif"
           fontWeight="800"
           fontSize="8"
-          fill="#0B0B0B"
+          fill="#0B0B0C"
         >
           grov
         </text>
-        <circle cx="13" cy="23" r="4.4" fill="#0B0B0B" />
-        <circle cx="13" cy="23" r="1.6" fill="#F7F5F0" />
-        <circle cx="50" cy="23" r="4.4" fill="#0B0B0B" />
-        <circle cx="50" cy="23" r="1.6" fill="#F7F5F0" />
+        <circle cx="13" cy="23" r="4.4" fill="#0B0B0C" />
+        <circle cx="13" cy="23" r="1.6" fill="#FFFFFF" />
+        <circle cx="50" cy="23" r="4.4" fill="#0B0B0C" />
+        <circle cx="50" cy="23" r="1.6" fill="#FFFFFF" />
       </symbol>{' '}
       <symbol id="v-okada" viewBox="0 0 44 30">
-        <circle cx="9" cy="23" r="5" fill="none" stroke="#0B0B0B" strokeWidth="2.4" />
-        <circle cx="35" cy="23" r="5" fill="none" stroke="#0B0B0B" strokeWidth="2.4" />
+        <circle cx="9" cy="23" r="5" fill="none" stroke="#0B0B0C" strokeWidth="2.4" />
+        <circle cx="35" cy="23" r="5" fill="none" stroke="#0B0B0C" strokeWidth="2.4" />
         <path
           d="M9 23l9-8h10l7 8M28 15l3-6h4"
-          stroke="#0B0B0B"
+          stroke="#0B0B0C"
           strokeWidth="2.4"
           fill="none"
           strokeLinecap="round"
@@ -192,13 +192,13 @@ export function SvgSprite() {
           height="9"
           rx="1.5"
           fill="#FF550C"
-          stroke="#0B0B0B"
+          stroke="#0B0B0C"
           strokeWidth="1.4"
         />
-        <circle cx="24" cy="4.5" r="3" fill="#0B0B0B" />
+        <circle cx="24" cy="4.5" r="3" fill="#0B0B0C" />
         <path
           d="M23 8l-2 8h6"
-          stroke="#0B0B0B"
+          stroke="#0B0B0C"
           strokeWidth="2.6"
           fill="none"
           strokeLinecap="round"

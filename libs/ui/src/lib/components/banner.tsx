@@ -5,12 +5,12 @@ import {CircleAlert, CircleCheck, Info, PiggyBank, WifiOff} from 'lucide-react';
 import {cn} from '../utils/cn';
 
 const TONE = {
-  info: {box: 'bg-sky-tint', icon: 'text-sky-strong', Icon: Info},
+  info: {box: 'bg-tile-sky', icon: 'text-sky-strong', Icon: Info},
   offline: {box: 'bg-surface-sunken', icon: 'text-ink-muted', Icon: WifiOff},
   success: {box: 'bg-leaf-tint', icon: 'text-leaf-strong', Icon: CircleCheck},
   error: {box: 'bg-danger-tint', icon: 'text-danger', Icon: CircleAlert},
   neutral: {box: 'bg-surface-sunken', icon: 'text-ink', Icon: Info},
-  savings: {box: 'bg-palm-tint', icon: 'text-palm-strong', Icon: PiggyBank},
+  savings: {box: 'bg-tile-butter', icon: 'text-palm-strong', Icon: PiggyBank},
 } as const;
 
 export interface BannerProps {
@@ -27,7 +27,11 @@ export function Banner({tone = 'info', title, children, actions, icon, className
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={cn('flex flex-wrap items-start gap-3 rounded-lg p-4 text-ink', box, className)}
+      className={cn(
+        'flex flex-wrap items-start gap-3 rounded-lg p-4 text-ink shadow-glass',
+        box,
+        className
+      )}
     >
       <span aria-hidden className={cn('mt-0.5 [&_svg]:size-5', iconClass)}>
         {icon ?? <Icon />}

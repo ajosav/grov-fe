@@ -39,7 +39,7 @@ export function SelectContent({
       <SelectPrimitive.Content
         position={position}
         className={cn(
-          'anim-pop relative z-50 max-h-80 min-w-[8rem] overflow-hidden rounded-md border border-line bg-surface-raised text-ink shadow-raised',
+          'anim-pop relative z-50 max-h-80 min-w-[8rem] overflow-hidden rounded-md bg-surface-raised text-ink shadow-raised',
           position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)] translate-y-1',
           className
         )}

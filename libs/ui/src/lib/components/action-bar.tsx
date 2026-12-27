@@ -28,7 +28,7 @@ export function ActionBar({amountKobo, label = 'To pay', sub, action, className}
     >
       <div className="grid min-w-0 flex-1">
         <span className="text-body-sm text-ink-muted">{label}</span>
-        <Money kobo={amountKobo} className="font-display text-title-lg" />
+        <Money kobo={amountKobo} className="text-title-md" />
         {sub ? <span className="truncate text-body-sm text-ink-muted">{sub}</span> : null}
       </div>
       <div className="shrink-0">{action}</div>

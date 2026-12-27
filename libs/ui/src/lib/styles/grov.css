@@ -3,9 +3,181 @@
  * that is a design decision belongs in tokens.json, not here.
  */
 
+/* Type scale, radius and typeface from the Figma "Grov DS v2" text styles: Inter, regular to semi bold. */
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --text-display-xl: 56px;
+  --text-display-xl--line-height: 60px;
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 44px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg--letter-spacing: -0.03em;
+  --text-title-lg: 28px;
+  --text-title-lg--line-height: 34px;
+  --text-title-lg--font-weight: 600;
+  --text-title-lg--letter-spacing: -0.015em;
+  --text-title-md: 20px;
+  --text-title-md--line-height: 26px;
+  --text-title-md--font-weight: 600;
+  --text-title-md--letter-spacing: -0.008em;
+  --text-title-sm: 17px;
+  --text-title-sm--line-height: 22px;
+  --text-title-sm--font-weight: 600;
+  --text-title-sm--letter-spacing: -0.004em;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 500;
+  --text-body-lg--letter-spacing: -0.002em;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: -0.002em;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm--letter-spacing: 0em;
+  --text-label: 15px;
+  --text-label--line-height: 20px;
+  --text-label--font-weight: 500;
+  --text-label--letter-spacing: -0.002em;
+  --text-chip: 12px;
+  --text-chip--line-height: 16px;
+  --text-chip--font-weight: 500;
+  --text-chip--letter-spacing: 0em;
+  --text-money: 16px;
+  --text-money--line-height: 24px;
+  --text-money--font-weight: 500;
+  --text-money--letter-spacing: -0.002em;
+  --text-money-md: 28px;
+  --text-money-md--line-height: 32px;
+  --text-money-md--font-weight: 600;
+  --text-money-md--letter-spacing: -0.015em;
+  --text-money-lg: 44px;
+  --text-money-lg--line-height: 48px;
+  --text-money-lg--font-weight: 600;
+  --text-money-lg--letter-spacing: -0.025em;
+  --text-money-xl: 64px;
+  --text-money-xl--line-height: 68px;
+  --text-money-xl--font-weight: 600;
+  --text-money-xl--letter-spacing: -0.03em;
+}
+
 @theme inline {
-  --color-primary-hover: color-mix(in srgb, var(--flame) 88%, var(--ink));
-  --color-primary-pressed: color-mix(in srgb, var(--flame) 76%, var(--ink));
+  --color-primary-hover: var(--action-hover);
+  --color-primary-pressed: var(--action-pressed);
+  --color-tile-peach: var(--tile-peach);
+  --color-tile-butter: var(--tile-butter);
+  --color-tile-sky: var(--tile-sky);
+  --color-tile-lilac: var(--tile-lilac);
+  --color-tile-mint: var(--tile-mint);
+  --color-tile-pink: var(--tile-pink);
+  --color-stage-peach: var(--stage-peach);
+  --color-stage-butter: var(--stage-butter);
+  --color-stage-sky: var(--stage-sky);
+  --color-stage-lilac: var(--stage-lilac);
+  --color-stage-mint: var(--stage-mint);
+  --color-stage-lime: var(--stage-lime);
+  --color-service-shop: var(--service-shop);
+  --color-service-shop-on: var(--service-shop-on);
+  --color-service-packages: var(--service-packages);
+  --color-service-packages-on: var(--service-packages-on);
+  --color-service-cooked: var(--service-cooked);
+  --color-service-cooked-on: var(--service-cooked-on);
+  --color-service-bulk: var(--service-bulk);
+  --color-service-bulk-on: var(--service-bulk-on);
+  --color-service-savings: var(--service-savings);
+  --color-service-savings-on: var(--service-savings-on);
+  --color-service-invest: var(--service-invest);
+  --color-service-invest-on: var(--service-invest-on);
+  --color-service-market-day: var(--service-market-day);
+  --color-service-market-day-on: var(--service-market-day-on);
+  --color-service-market-day-tile: var(--service-market-day-tile);
+  --color-service-market-day-gold: var(--service-market-day-gold);
+  --color-service-meat: var(--service-meat);
+  --color-service-meat-deep: var(--service-meat-deep);
+  --color-service-meat-glow: var(--service-meat-glow);
+  --color-service-meat-pick: var(--service-meat-pick);
+  --color-service-meat-on: var(--service-meat-on);
+  --color-accent-lime: var(--accent-lime);
+  --color-accent-lime-strong: var(--accent-lime-strong);
+  --color-accent-forest: var(--accent-forest);
+  --color-shop-surface: var(--shop-surface);
+  --color-shop-deal-ink: var(--shop-deal-ink);
+  --color-shop-deal-surface: var(--shop-deal-surface);
+  --color-shop-previous-price: var(--shop-previous-price);
+  --color-shop-deal-label: var(--shop-deal-label);
+  --color-shop-label-ink: var(--shop-label-ink);
+  --color-nouri-player-control: var(--nouri-player-control);
+  --color-nouri-end-control: var(--nouri-end-control);
+  --color-nouri-player-state: var(--nouri-player-state);
+  --color-nouri-end-icon: var(--nouri-end-icon);
+  --color-nouri-message: var(--nouri-message);
+  --color-nouri-listening: var(--nouri-listening);
+  --color-nouri-apricot: var(--nouri-apricot);
+  --color-person-sky: var(--person-sky);
+  --color-person-pink: var(--person-pink);
+  --color-person-mint: var(--person-mint);
+  --color-person-lilac: var(--person-lilac);
+  --color-person-orange: var(--person-orange);
+  --color-person-teal: var(--person-teal);
+  --color-avatar-rose: var(--avatar-rose);
+  --color-avatar-rose-on: var(--avatar-rose-on);
+  --color-avatar-coral: var(--avatar-coral);
+  --color-avatar-coral-on: var(--avatar-coral-on);
+  --color-avatar-orange: var(--avatar-orange);
+  --color-avatar-orange-on: var(--avatar-orange-on);
+  --color-avatar-yellow: var(--avatar-yellow);
+  --color-avatar-yellow-on: var(--avatar-yellow-on);
+  --color-avatar-lime: var(--avatar-lime);
+  --color-avatar-lime-on: var(--avatar-lime-on);
+  --color-avatar-green: var(--avatar-green);
+  --color-avatar-green-on: var(--avatar-green-on);
+  --color-avatar-mint: var(--avatar-mint);
+  --color-avatar-mint-on: var(--avatar-mint-on);
+  --color-avatar-teal: var(--avatar-teal);
+  --color-avatar-teal-on: var(--avatar-teal-on);
+  --color-avatar-sky: var(--avatar-sky);
+  --color-avatar-sky-on: var(--avatar-sky-on);
+  --color-avatar-blue: var(--avatar-blue);
+  --color-avatar-blue-on: var(--avatar-blue-on);
+  --color-avatar-pink: var(--avatar-pink);
+  --color-avatar-pink-on: var(--avatar-pink-on);
+  --color-ink-tertiary: var(--ink-tertiary);
+  --color-danger-base: var(--danger-base);
+  --color-flame-tint-strong: var(--flame-tint-strong);
+}
+
+@utility shadow-outline {
+  box-shadow: var(--shadow-outline);
+}
+@utility shadow-input {
+  box-shadow: var(--shadow-input);
+}
+@utility shadow-badge {
+  box-shadow: var(--shadow-badge);
+}
+@utility shadow-modal {
+  box-shadow: var(--shadow-modal);
+}
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+/* Hatched fill of the brand progress bar (Figma "Progress bar", Hatched). */
+@utility hatched {
+  background-image: repeating-linear-gradient(
+    115deg,
+    transparent 0 6px,
+    color-mix(in srgb, white 28%, transparent) 6px 9px
+  );
 }
 
 @layer base {

@@ -16,7 +16,7 @@ export function RadioGroupItem({
     <RadioGroupPrimitive.Item
       className={cn(
         'peer flex size-5 shrink-0 items-center justify-center rounded-pill border border-line-strong bg-surface outline-none',
-        'focus-visible:ring-4 focus-visible:ring-flame/20 disabled:cursor-not-allowed disabled:opacity-60',
+        'focus-visible:ring-4 focus-visible:ring-flame/16 disabled:cursor-not-allowed disabled:opacity-60',
         'data-[state=checked]:border-ink',
         className
       )}

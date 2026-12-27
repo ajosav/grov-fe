@@ -20,6 +20,7 @@ const uiStyles = readdirSync(stylesDir)
   .map(name => readFileSync(join(stylesDir, name), 'utf8'))
   .join('\n');
 const tokensCss = read('../../../../libs/ui/src/lib/styles/tokens.css');
+const overridesCss = read('../../../../libs/ui/src/lib/styles/brand-overrides.css');
 
 type Vars = Record<string, string>;
 
@@ -37,8 +38,15 @@ function vars(body: string): Vars {
 }
 
 const brand = {
-  light: vars(block(tokensCss, ':root, [data-theme="light"]')),
-  dark: vars(block(tokensCss, '[data-theme="dark"], .dark')),
+  // What the browser applies: the synced tokens, then the design system v2 values.
+  light: {
+    ...vars(block(tokensCss, ':root, [data-theme="light"]')),
+    ...vars(block(overridesCss, "[data-theme='light']")),
+  },
+  dark: {
+    ...vars(block(tokensCss, '[data-theme="dark"], .dark')),
+    ...vars(block(overridesCss, "[data-theme='dark']")),
+  },
 };
 
 const themeBlock = (id: string) => vars(block(adminCss, `[data-sidebar-theme='${id}']`));

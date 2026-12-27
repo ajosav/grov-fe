@@ -7,10 +7,13 @@ export interface MoneyProps extends FormatNairaOptions {
   className?: string;
 }
 
+/** Kobo is greyed so the naira reads first (Figma "Money"). */
 export function Money({kobo, className, ...options}: MoneyProps) {
+  const [whole, decimals] = formatNaira(kobo, options).split('.');
   return (
     <span data-money className={cn('tabular whitespace-nowrap', className)}>
-      {formatNaira(kobo, options)}
+      {whole}
+      {decimals ? <span className="opacity-60">.{decimals}</span> : null}
     </span>
   );
 }
