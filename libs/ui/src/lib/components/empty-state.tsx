@@ -14,7 +14,7 @@ export function EmptyState({icon, title, description, action, className}: EmptyS
   return (
     <div className={cn('flex flex-col items-center gap-3 px-6 py-12 text-center', className)}>
       {icon ? (
-        <div className="flex size-14 items-center justify-center rounded-lg bg-flame-tint text-flame-strong [&_svg]:size-7">
+        <div className="flex size-14 items-center justify-center rounded-lg bg-tile-peach text-ink [&_svg]:size-7">
           {icon}
         </div>
       ) : null}

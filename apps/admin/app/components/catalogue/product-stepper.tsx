@@ -27,8 +27,8 @@ export function ProductStepper({steps, current, reached, onSelect, disabled}: Pr
               <span
                 className={cn(
                   'flex size-8 items-center justify-center rounded-pill text-chip tabular-nums',
-                  state === 'done' && 'bg-leaf text-on-night',
-                  state === 'current' && 'bg-flame text-ink',
+                  state === 'done' && 'bg-action text-on-action',
+                  state === 'current' && 'bg-flame text-on-bright',
                   state === 'todo' && 'border border-line-strong/40 bg-surface text-ink-muted'
                 )}
               >

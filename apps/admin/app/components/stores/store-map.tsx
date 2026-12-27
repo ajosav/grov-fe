@@ -270,7 +270,7 @@ function MapCanvas({
     }
     if (!probeMarker.current) {
       const color = container.current
-        ? token(container.current, '--sky-strong', '#1D5BD8')
+        ? token(container.current, '--sky-strong', '#175CD3')
         : undefined;
       probeMarker.current = new Marker({color}).setLngLat([probe.lng, probe.lat]).addTo(m);
     } else probeMarker.current.setLngLat([probe.lng, probe.lat]);
@@ -299,7 +299,7 @@ function MapCanvas({
     const start = () => {
       const element = container.current ?? document.body;
       const flame = token(element, '--flame', '#FF550C');
-      const ink = token(element, '--night', '#0B0B0B');
+      const ink = token(element, '--night', '#0B0B0C');
       const surface = token(element, '--surface', '#FFFFFF');
       const d = new TerraDraw({
         adapter: new TerraDrawMapLibreGLAdapter({map: m, coordinatePrecision: 6}),

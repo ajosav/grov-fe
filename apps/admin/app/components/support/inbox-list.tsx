@@ -90,7 +90,10 @@ function Row({
       <span className="grid min-w-0 gap-0.5">
         <span className="flex items-baseline gap-2">
           <span
-            className={cn('truncate text-body', c.unread ? 'font-bold text-ink' : 'font-semibold')}
+            className={cn(
+              'truncate text-body',
+              c.unread ? 'font-semibold text-ink' : 'font-medium'
+            )}
           >
             {c.customer.name}
           </span>

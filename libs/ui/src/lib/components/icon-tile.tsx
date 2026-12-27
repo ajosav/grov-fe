@@ -2,12 +2,15 @@ import {type ReactNode} from 'react';
 
 import {cn} from '../utils/cn';
 
+/** Pastel tiles from the design system; the icon stays ink. */
 const TONE = {
-  flame: 'from-flame to-flame-strong text-on-bright',
-  sky: 'from-sky-tint to-sky-strong text-on-night',
-  palm: 'from-palm to-palm-strong text-on-bright',
-  leaf: 'from-leaf to-leaf-strong text-on-bright',
-  night: 'from-night-hi to-night text-on-night',
+  flame: 'bg-tile-peach text-ink',
+  sky: 'bg-tile-sky text-ink',
+  palm: 'bg-tile-butter text-ink',
+  leaf: 'bg-tile-mint text-ink',
+  lilac: 'bg-tile-lilac text-ink',
+  pink: 'bg-tile-pink text-ink',
+  night: 'bg-action text-on-action',
 } as const;
 
 export interface IconTileProps {
@@ -23,7 +26,7 @@ export function IconTile({icon, tone = 'flame', size = 48, className}: IconTileP
       aria-hidden
       style={{width: size, height: size}}
       className={cn(
-        'inline-flex shrink-0 items-center justify-center rounded-md bg-gradient-to-br shadow-glass [&_svg]:size-1/2',
+        'inline-flex shrink-0 items-center justify-center rounded-md [&_svg]:size-1/2',
         TONE[tone],
         className
       )}

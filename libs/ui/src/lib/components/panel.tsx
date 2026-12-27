@@ -29,7 +29,7 @@ export function Panel({
   return (
     <section
       aria-labelledby={id && title ? `${id}-title` : undefined}
-      className={cn('min-w-0 rounded-lg border border-line bg-surface', className)}
+      className={cn('min-w-0 rounded-lg bg-surface shadow-glass', className)}
     >
       {title || actions ? (
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">

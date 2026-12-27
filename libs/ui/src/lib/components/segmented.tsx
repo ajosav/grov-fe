@@ -45,7 +45,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'inline-flex flex-wrap items-center gap-1 rounded-pill bg-surface-sunken',
+        'inline-flex flex-wrap items-center gap-1 rounded-pill bg-line',
         SIZE[size].track,
         className
       )}
@@ -62,9 +62,9 @@ export function Segmented<T extends string>({
             onKeyDown={event => move(event, index)}
             onClick={() => onChange(option.value)}
             className={cn(
-              'inline-flex items-center rounded-pill text-body-sm font-semibold text-ink-muted transition-colors hover:text-ink',
+              'inline-flex items-center rounded-pill text-body-sm font-medium text-ink-muted transition-colors hover:text-ink',
               SIZE[size].button,
-              checked && 'bg-night text-on-night hover:text-on-night'
+              checked && 'bg-action text-on-action hover:text-on-action'
             )}
           >
             {option.label}

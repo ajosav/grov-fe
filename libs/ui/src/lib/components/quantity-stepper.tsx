@@ -36,41 +36,48 @@ export function QuantityStepper({
     onUnitChange(units[(i + 1) % units.length] ?? unit);
   };
   return (
-    <div className={cn('inline-grid justify-items-center gap-1', className)}>
-      <div role="group" aria-label={`${itemLabel} quantity`} className="flex items-center gap-2">
+    <div className={cn('inline-grid content-start justify-items-center gap-1', className)}>
+      <div
+        role="group"
+        aria-label={`${itemLabel} quantity`}
+        className="flex h-11 items-center rounded-pill bg-action text-on-action"
+      >
         <button
           type="button"
           aria-label={`One less ${itemLabel}`}
           disabled={value - step < min}
           onClick={() => onChange(Math.max(min, value - step))}
-          className="flex size-12 items-center justify-center rounded-pill border border-line-strong/40 text-ink transition-colors hover:bg-surface-sunken disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-pill transition-colors hover:bg-action-hover disabled:opacity-40"
         >
-          <Minus aria-hidden className="size-5" />
+          <Minus aria-hidden className="size-4" />
         </button>
-        <output aria-live="polite" className="min-w-16 text-center">
-          <span className="tabular block text-title-sm">{value}</span>
-          {units && units.length > 1 && onUnitChange ? (
-            <button
-              type="button"
-              onClick={nextUnit}
-              className="text-body-sm text-ink-muted underline underline-offset-2"
-            >
-              {unit}
-            </button>
-          ) : (
-            <span className="block text-body-sm text-ink-muted">{unit}</span>
-          )}
+        <output aria-live="polite" className="min-w-8 text-center">
+          <span className="tabular text-body-lg">{value}</span>
+          <span className="sr-only"> {unit}</span>
         </output>
         <button
           type="button"
           aria-label={`One more ${itemLabel}`}
           disabled={value + step > max}
           onClick={() => onChange(Math.min(max, value + step))}
-          className="flex size-12 items-center justify-center rounded-pill bg-primary text-primary-foreground transition-colors hover:bg-primary-hover disabled:opacity-40"
+          className="flex size-11 items-center justify-center rounded-pill transition-colors hover:bg-action-hover disabled:opacity-40"
         >
-          <Plus aria-hidden className="size-5" />
+          <Plus aria-hidden className="size-4" />
         </button>
       </div>
+      {units && units.length > 1 && onUnitChange ? (
+        <button
+          type="button"
+          onClick={nextUnit}
+          className="text-body-sm text-ink-muted underline underline-offset-2"
+        >
+          {unit}
+        </button>
+      ) : (
+        <span aria-hidden className="text-body-sm text-ink-muted">
+          {unit}
+        </span>
+      )}
       {eq ? <span className="text-body-sm text-ink-muted">{eq}</span> : null}
     </div>
   );

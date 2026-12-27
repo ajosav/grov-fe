@@ -36,9 +36,9 @@ function Slot({char, hasFakeCaret, isActive}: SlotProps) {
   return (
     <div
       className={cn(
-        'relative flex h-14 w-12 items-center justify-center rounded-md border border-line-strong/40 bg-surface',
-        'font-display text-title-lg text-ink tabular transition-[border-color,box-shadow]',
-        isActive && 'border-ink ring-4 ring-flame/20'
+        'relative flex h-16 min-w-0 max-w-13 flex-1 items-center justify-center rounded-md border-2 border-transparent bg-surface-sunken shadow-input',
+        'text-title-lg text-ink tabular transition-[border-color,background-color]',
+        isActive && 'border-ink bg-surface'
       )}
     >
       {char}

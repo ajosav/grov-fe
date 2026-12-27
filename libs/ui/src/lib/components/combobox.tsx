@@ -88,13 +88,13 @@ export function MultiCombobox(props: MultiComboboxProps) {
         <ul className="flex flex-wrap gap-2" aria-label="Selected">
           {chosen.map(option => (
             <li key={option.value}>
-              <span className="inline-flex items-center gap-1 rounded-pill bg-surface-sunken py-1 pl-3 pr-1 text-body-sm">
+              <span className="inline-flex items-center gap-1 rounded-pill bg-line py-1 pl-3 pr-1 text-body-sm">
                 {option.label}
                 <button
                   type="button"
                   aria-label={`Remove ${option.label}`}
                   onClick={() => props.onChange(props.value.filter(v => v !== option.value))}
-                  className="flex size-6 items-center justify-center rounded-pill hover:bg-line"
+                  className="flex size-6 items-center justify-center rounded-pill hover:bg-surface"
                 >
                   <X aria-hidden className="size-3.5" />
                 </button>

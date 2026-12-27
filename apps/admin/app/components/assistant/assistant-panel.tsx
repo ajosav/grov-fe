@@ -109,7 +109,7 @@ export function AssistantPanel({className}: AssistantPanelProps) {
       )}
     >
       <header className="flex h-14 shrink-0 items-center gap-1 px-3">
-        <h2 className="min-w-0 flex-1 truncate px-1 text-body font-bold">
+        <h2 className="min-w-0 flex-1 truncate px-1 text-body font-semibold">
           {browsing ? 'Conversations' : (messages[0]?.text ?? 'New conversation')}
         </h2>
         <Button

@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react';
 
-import {ArrowLeft} from 'lucide-react';
+import {ChevronLeft} from 'lucide-react';
 
 import {cn} from '../utils/cn';
 import {Button} from './button';
@@ -17,8 +17,8 @@ export function AppBar({title, onBack, action, className}: AppBarProps) {
     <header className={cn('grid h-14 grid-cols-[3rem_1fr_3rem] items-center gap-2', className)}>
       <div>
         {onBack ? (
-          <Button variant="ghost" size="icon" aria-label="Back" onClick={onBack}>
-            <ArrowLeft />
+          <Button variant="outline" size="icon-sm" aria-label="Back" onClick={onBack}>
+            <ChevronLeft />
           </Button>
         ) : null}
       </div>

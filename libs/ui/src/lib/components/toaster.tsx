@@ -14,10 +14,10 @@ export function Toaster(props: ToasterProps) {
       toastOptions={{
         classNames: {
           toast:
-            'group rounded-md border border-line bg-surface-raised text-ink shadow-raised font-sans text-body',
-          description: 'text-ink-muted',
-          actionButton: 'bg-primary text-primary-foreground',
-          cancelButton: 'bg-surface-sunken text-ink',
+            'group rounded-xl! border-0! bg-night! text-on-night! shadow-float! font-sans text-body',
+          description: 'text-on-night-muted!',
+          actionButton: 'bg-on-night! text-on-bright!',
+          cancelButton: 'bg-night-hi! text-on-night!',
         },
       }}
       {...props}

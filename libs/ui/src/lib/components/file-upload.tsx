@@ -66,7 +66,7 @@ export function FileUpload({
         onDrop={onDrop}
         className={cn(
           'flex cursor-pointer flex-col items-center gap-2 rounded-lg border-2 border-dashed border-line-strong/50 bg-surface px-6 py-8 text-center transition-colors',
-          'hover:border-ink has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-flame/20',
+          'hover:border-ink has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-flame/16',
           dragging && 'border-flame bg-flame-tint',
           disabled && 'pointer-events-none opacity-60'
         )}

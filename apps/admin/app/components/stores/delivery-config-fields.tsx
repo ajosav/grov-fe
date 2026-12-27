@@ -171,7 +171,7 @@ function SettingEditor({
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
                   'pointer-coarse:min-h-11',
                   on
-                    ? 'border-night bg-night text-on-night'
+                    ? 'border-action bg-action text-on-action'
                     : 'border-line-strong/40 text-ink-muted hover:text-ink'
                 )}
               >

@@ -23,8 +23,6 @@ export interface NavItem {
   /** Hidden unless the signed-in admin holds these permissions. */
   requires?: PermissionRequirement;
   end?: boolean;
-  /** Bottom nav only: the raised centre action (Plan). */
-  center?: boolean;
 }
 
 export interface AppShellProps {
@@ -65,8 +63,7 @@ export function AppShell({nav, headerEnd, badge, mobileNav = 'menu', children}: 
           className={({isActive}) =>
             cn(
               'flex min-h-11 items-center gap-3 rounded-md px-3 text-body font-semibold text-ink-muted transition-colors hover:bg-surface-sunken hover:text-ink',
-              isActive &&
-                'bg-flame-tint text-flame-strong hover:bg-flame-tint hover:text-flame-strong'
+              isActive && 'bg-surface-sunken text-ink'
             )
           }
         >
@@ -123,11 +120,10 @@ export function AppShell({nav, headerEnd, badge, mobileNav = 'menu', children}: 
           className="lg:hidden"
           active={active}
           link={RouterLink}
-          items={items.map(({to, label, icon: Icon, center}) => ({
+          items={items.map(({to, label, icon: Icon}) => ({
             key: to,
             href: to,
             label,
-            center,
             icon: <Icon aria-hidden />,
           }))}
         />

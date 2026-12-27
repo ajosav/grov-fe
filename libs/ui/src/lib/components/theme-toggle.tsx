@@ -24,7 +24,7 @@ export function ThemeToggle({className, compact}: ThemeToggleProps) {
     <div
       role="radiogroup"
       aria-label="Theme"
-      className={cn('inline-flex items-center gap-1 rounded-pill bg-surface-sunken p-1', className)}
+      className={cn('inline-flex items-center gap-1 rounded-pill bg-line p-1', className)}
     >
       {OPTIONS.map(({value, label, Icon}) => {
         const checked = preference === value;

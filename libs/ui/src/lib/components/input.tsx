@@ -3,11 +3,11 @@ import {forwardRef, type InputHTMLAttributes} from 'react';
 import {cn} from '../utils/cn';
 
 export const inputClasses = cn(
-  'flex h-12 w-full min-w-0 rounded-md border border-line-strong/40 bg-surface px-4 text-body text-ink',
-  'placeholder:text-ink-muted transition-[border-color,box-shadow] outline-none',
-  'focus-visible:border-ink focus-visible:ring-4 focus-visible:ring-flame/20',
-  'aria-invalid:border-danger aria-invalid:ring-danger/15',
-  'disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-ink-muted',
+  'flex h-(--field-h) w-full min-w-0 rounded-md border-2 border-transparent bg-surface-sunken px-4 text-body font-medium text-ink shadow-input',
+  'placeholder:text-ink-muted transition-[border-color,background-color] outline-none',
+  'focus-visible:border-ink focus-visible:bg-surface',
+  'aria-invalid:border-danger-base aria-invalid:bg-surface',
+  'disabled:cursor-not-allowed disabled:text-ink-muted disabled:opacity-60',
   'file:border-0 file:bg-transparent file:text-body-sm file:font-semibold'
 );
 

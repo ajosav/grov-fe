@@ -23,9 +23,7 @@ export function Logo({className, markOnly}: LogoProps) {
       {markOnly ? (
         <span className="sr-only">{appConfig.brandName}</span>
       ) : (
-        <span className="font-display text-title-md lowercase tracking-tight">
-          {appConfig.brandName}
-        </span>
+        <span className="text-title-md lowercase tracking-tight">{appConfig.brandName}</span>
       )}
     </span>
   );

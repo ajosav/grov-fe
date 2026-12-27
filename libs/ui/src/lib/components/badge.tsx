@@ -4,19 +4,19 @@ import {cva, type VariantProps} from 'class-variance-authority';
 
 import {cn} from '../utils/cn';
 
-/** Chips: 12px bold floor (DS8). Green is status only; crimson is for real errors only. */
+/** Chips: 12px medium floor (DS8). Green is status only; crimson is for real errors only. */
 export const badgeVariants = cva(
-  'inline-flex items-center gap-1 rounded-pill px-2.5 py-1 text-chip whitespace-nowrap [&_svg]:size-3.5',
+  'inline-flex items-center gap-1 rounded-pill px-2 py-1 text-chip whitespace-nowrap shadow-badge [&_svg]:size-3.5',
   {
     variants: {
       tone: {
-        neutral: 'bg-surface-sunken text-ink',
-        flame: 'bg-flame-tint text-flame-strong',
+        neutral: 'bg-surface-sunken text-ink-muted',
+        flame: 'bg-flame-tint text-ink',
         leaf: 'bg-leaf-tint text-leaf-strong',
         palm: 'bg-palm-tint text-palm-strong',
         sky: 'bg-sky-tint text-sky-strong',
         danger: 'bg-danger-tint text-danger',
-        night: 'bg-night text-on-night',
+        night: 'bg-action text-on-action',
       },
     },
     defaultVariants: {tone: 'neutral'},

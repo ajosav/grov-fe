@@ -9,8 +9,8 @@ export function Checkbox({className, ...props}: ComponentProps<typeof CheckboxPr
   return (
     <CheckboxPrimitive.Root
       className={cn(
-        'peer size-5 shrink-0 rounded-sm border border-line-strong bg-surface outline-none',
-        'focus-visible:ring-4 focus-visible:ring-flame/20 disabled:cursor-not-allowed disabled:opacity-60',
+        'peer size-5 shrink-0 rounded-[6px] border border-line-strong bg-surface outline-none',
+        'focus-visible:ring-4 focus-visible:ring-flame/16 disabled:cursor-not-allowed disabled:opacity-60',
         'data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-canvas',
         'aria-invalid:border-danger',
         className
