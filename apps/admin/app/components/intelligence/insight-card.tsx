@@ -37,7 +37,7 @@ export function InsightCard({
           {tag ? <Badge>{tag}</Badge> : null}
         </h2>
         {onViewAll ? (
-          <Button variant="accent" size="sm" onClick={onViewAll}>
+          <Button variant="quiet" size="sm" onClick={onViewAll}>
             {viewAllLabel} <ArrowRight aria-hidden />
           </Button>
         ) : null}

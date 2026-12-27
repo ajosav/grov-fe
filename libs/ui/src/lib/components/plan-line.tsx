@@ -61,7 +61,7 @@ export function PlanLine({
         <span
           aria-hidden
           className={cn(
-            'flex size-11 shrink-0 items-center justify-center rounded-md font-display text-title-sm',
+            'flex size-11 shrink-0 items-center justify-center rounded-md text-title-sm',
             THUMB[tone]
           )}
         >

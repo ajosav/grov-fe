@@ -199,14 +199,14 @@ export function RailCard({title, action, rows, loading, empty, className}: RailC
 export function RailEmpty({icon, title, description, action, className}: RailEmptyProps) {
   const ghost = 'size-10 rounded-sm border border-dashed border-line-strong bg-surface/60';
   return (
-    <div className={cn('rounded-md border border-line bg-surface p-2', className)}>
+    <div className={cn('rounded-md bg-surface p-2 shadow-glass', className)}>
       <div
         aria-hidden
         className="flex h-36 items-center justify-center rounded-sm border border-line bg-surface-sunken"
       >
         <span className={ghost} />
         <span className="h-px w-4 bg-line-strong" />
-        <span className="flex size-16 items-center justify-center rounded-md border border-line bg-surface text-flame shadow-[0_1px_2px_rgb(0_0_0/0.04)] [&_svg]:size-6">
+        <span className="flex size-16 items-center justify-center rounded-md border border-line bg-surface text-flame shadow-badge [&_svg]:size-6">
           {icon}
         </span>
         <span className="h-px w-4 bg-line-strong" />
@@ -262,7 +262,7 @@ export function StatRail({sections, loading, className}: StatRailProps) {
               </dl>
             ) : null}
             {section.visual ? (
-              <div className="rounded-md border border-line bg-surface p-4">{section.visual}</div>
+              <div className="rounded-md bg-surface p-4 shadow-glass">{section.visual}</div>
             ) : null}
             {rows.length > 0 ? <RailRows rows={rows} loading={loading} /> : null}
             {section.links?.length ? (
@@ -306,7 +306,7 @@ export function SegmentBar({segments, className}: {segments: Segment[]; classNam
       <div
         role="img"
         aria-label={segments.map(s => `${s.label} ${s.value}`).join(', ')}
-        className="flex h-2.5 overflow-hidden rounded-pill bg-surface-sunken"
+        className="flex h-2.5 overflow-hidden rounded-pill bg-line"
       >
         {total > 0 ? (
           <span className="anim-reveal-x flex h-full w-full">

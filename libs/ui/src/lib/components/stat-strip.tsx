@@ -80,7 +80,7 @@ export function StatStrip({stats, loading, className}: StatStripProps) {
     <div className={cn('@container', className)}>
       <div
         className={cn(
-          'grid grid-cols-2 overflow-hidden rounded-lg border border-line bg-surface @xl:grid-cols-3',
+          'grid grid-cols-2 overflow-hidden rounded-lg bg-surface shadow-glass @xl:grid-cols-3',
           stats.length > 4 ? '@4xl:grid-cols-6' : '@3xl:grid-cols-4'
         )}
       >

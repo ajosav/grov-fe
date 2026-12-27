@@ -3,7 +3,8 @@ import {type CSSProperties, type ReactNode} from 'react';
 import {cn} from '../utils/cn';
 
 const TONE = {
-  flame: {bar: 'bg-flame', ring: 'stroke-flame'},
+  ink: {bar: 'bg-ink', ring: 'stroke-ink'},
+  flame: {bar: 'bg-flame hatched', ring: 'stroke-flame'},
   palm: {bar: 'bg-palm', ring: 'stroke-palm'},
   leaf: {bar: 'bg-leaf', ring: 'stroke-leaf'},
 } as const;
@@ -27,7 +28,7 @@ export function Progress({
   max,
   label,
   valueLabel,
-  tone = 'flame',
+  tone = 'ink',
   variant = 'bar',
   size = 96,
   thickness = 10,
@@ -56,7 +57,7 @@ export function Progress({
             r={r}
             fill="none"
             strokeWidth={thickness}
-            className="stroke-surface-sunken"
+            className="stroke-line"
           />
           <circle
             cx={size / 2}
@@ -91,7 +92,7 @@ export function Progress({
           <span className="tabular text-ink-muted">{valueLabel}</span>
         </div>
       ) : null}
-      <div className="h-2.5 overflow-hidden rounded-pill bg-surface-sunken" {...a11y}>
+      <div className="h-2.5 overflow-hidden rounded-pill bg-line" {...a11y}>
         <div
           className={cn(
             'anim-reveal-x h-full rounded-pill transition-[width] duration-700 ease-emphasized',

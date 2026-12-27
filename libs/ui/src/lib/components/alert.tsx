@@ -6,14 +6,14 @@ import {CircleAlert, CircleCheck, Info, TriangleAlert} from 'lucide-react';
 import {cn} from '../utils/cn';
 
 const alertVariants = cva(
-  'flex gap-3 rounded-md border p-4 text-body [&>svg]:mt-0.5 [&>svg]:size-5 [&>svg]:shrink-0',
+  'flex gap-3 rounded-md p-4 text-body [&>svg]:mt-0.5 [&>svg]:size-5 [&>svg]:shrink-0',
   {
     variants: {
       tone: {
-        info: 'border-sky-strong/25 bg-sky-tint text-ink [&>svg]:text-sky-strong',
-        success: 'border-leaf/30 bg-leaf-tint text-ink [&>svg]:text-leaf-strong',
-        warning: 'border-palm/40 bg-palm-tint text-ink [&>svg]:text-palm-strong',
-        danger: 'border-danger/30 bg-danger-tint text-ink [&>svg]:text-danger',
+        info: 'bg-sky-tint text-ink [&>svg]:text-sky-strong',
+        success: 'bg-leaf-tint text-ink [&>svg]:text-leaf-strong',
+        warning: 'bg-palm-tint text-ink [&>svg]:text-palm-strong',
+        danger: 'bg-danger-tint text-ink [&>svg]:text-danger',
       },
     },
     defaultVariants: {tone: 'info'},

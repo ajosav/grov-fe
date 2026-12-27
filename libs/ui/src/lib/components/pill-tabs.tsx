@@ -18,7 +18,7 @@ export interface PillTabsProps<T extends string> {
   className?: string;
 }
 
-/** A scrollable row of stages or views, each with its count (the selected one is outlined). */
+/** A scrollable row of stages or views, each with its count (the selected one is filled). */
 export function PillTabs<T extends string>({
   label,
   tabs,
@@ -41,8 +41,10 @@ export function PillTabs<T extends string>({
             aria-pressed={active}
             onClick={() => onChange(tab.value)}
             className={cn(
-              'flex min-w-40 shrink-0 items-center gap-2.5 rounded-md border bg-surface px-3 py-2 text-left transition-colors',
-              active ? 'border-flame ring-2 ring-flame/15' : 'border-line hover:border-line-strong'
+              'flex min-w-40 shrink-0 items-center gap-2.5 rounded-md px-3 py-2 text-left transition-colors',
+              active
+                ? 'bg-action text-on-action'
+                : 'bg-surface text-ink shadow-input hover:bg-surface-sunken'
             )}
           >
             {tab.icon ? (
@@ -56,7 +58,14 @@ export function PillTabs<T extends string>({
             <span className="grid min-w-0">
               <span className="truncate text-body-sm font-semibold">{tab.label}</span>
               {tab.count !== undefined ? (
-                <span className="truncate text-chip font-normal text-ink-muted">{tab.count}</span>
+                <span
+                  className={cn(
+                    'truncate text-chip font-normal',
+                    active ? 'opacity-75' : 'text-ink-muted'
+                  )}
+                >
+                  {tab.count}
+                </span>
               ) : null}
             </span>
           </button>

@@ -14,19 +14,19 @@ const TabsConfig = createContext<{size: TabsSize; variant: TabsVariant}>({
 });
 
 const LIST: Record<TabsVariant, string> = {
-  pill: 'inline-flex items-center gap-1 rounded-pill bg-surface-sunken p-1',
+  pill: 'inline-flex items-center gap-1 rounded-pill bg-line p-1',
   underline:
     'inline-flex h-auto w-full items-center justify-start gap-0 overflow-x-auto rounded-none border-b border-line bg-transparent p-0',
 };
 
 const TRIGGER: Record<TabsVariant, string> = {
-  pill: 'inline-flex items-center justify-center rounded-pill px-4 text-body-sm font-semibold text-ink-muted transition-colors hover:text-ink data-[state=active]:bg-surface data-[state=active]:text-ink data-[state=active]:shadow-glass',
+  pill: 'inline-flex items-center justify-center rounded-pill px-4 text-body-sm font-medium text-ink-muted transition-colors hover:text-ink data-[state=active]:bg-action data-[state=active]:text-on-action',
   underline:
     'shrink-0 rounded-none border-b-2 border-transparent bg-transparent px-4 whitespace-nowrap data-[state=active]:border-flame data-[state=active]:bg-transparent data-[state=active]:shadow-none',
 };
 
 const TRIGGER_HEIGHT: Record<TabsVariant, Record<TabsSize, string>> = {
-  pill: {sm: 'h-8', md: 'h-10'},
+  pill: {sm: 'h-8', md: 'h-9'},
   underline: {sm: 'h-9', md: 'h-11'},
 };
 

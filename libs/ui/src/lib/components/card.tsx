@@ -4,15 +4,12 @@ import {cn} from '../utils/cn';
 
 export function Card({className, ...props}: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn('rounded-sm border border-line bg-surface text-ink shadow-glass', className)}
-      {...props}
-    />
+    <div className={cn('rounded-lg bg-surface text-ink shadow-glass', className)} {...props} />
   );
 }
 
 export function CardHeader({className, ...props}: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('grid gap-1.5 p-6 pb-0', className)} {...props} />;
+  return <div className={cn('grid gap-1.5 p-5 pb-0', className)} {...props} />;
 }
 
 export function CardTitle({className, children, ...props}: HTMLAttributes<HTMLHeadingElement>) {
@@ -28,9 +25,9 @@ export function CardDescription({className, ...props}: HTMLAttributes<HTMLParagr
 }
 
 export function CardContent({className, ...props}: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-6', className)} {...props} />;
+  return <div className={cn('p-5', className)} {...props} />;
 }
 
 export function CardFooter({className, ...props}: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex items-center gap-3 p-6 pt-0', className)} {...props} />;
+  return <div className={cn('flex items-center gap-3 p-5 pt-0', className)} {...props} />;
 }

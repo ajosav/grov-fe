@@ -86,12 +86,12 @@ export function ProductsSelectionBar({
               <Button size="sm" variant="outline" disabled={busy} onClick={onPublish}>
                 <Eye aria-hidden /> Publish
               </Button>
-              <Button size="sm" variant="accent" disabled={busy} onClick={onUnpublish}>
+              <Button size="sm" variant="quiet" disabled={busy} onClick={onUnpublish}>
                 <EyeOff aria-hidden /> Unpublish
               </Button>
             </>
           ) : null}
-          <Button size="sm" variant="accent" disabled={busy} onClick={onExport}>
+          <Button size="sm" variant="quiet" disabled={busy} onClick={onExport}>
             <Download aria-hidden /> Export
           </Button>
           <Button size="sm" variant="ghost" onClick={onClear}>

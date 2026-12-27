@@ -29,10 +29,10 @@ export function BudgetMeter({
     <div className={cn('grid gap-3', className)}>
       <div className="flex items-baseline justify-between gap-3">
         <span className="text-body-sm font-semibold text-ink-muted">{label}</span>
-        <span className="tabular font-display text-title-lg">{formatNaira(totalKobo)}</span>
+        <span className="tabular text-title-lg">{formatNaira(totalKobo)}</span>
       </div>
       <div
-        className="flex h-3 overflow-hidden rounded-pill bg-surface-sunken"
+        className="flex h-3 overflow-hidden rounded-pill bg-line"
         role="img"
         aria-label={
           hasBudget
@@ -49,7 +49,7 @@ export function BudgetMeter({
             style={{
               width: `${overRatio * 100}%`,
               backgroundImage:
-                'repeating-linear-gradient(45deg, transparent 0 4px, var(--surface-sunken) 4px 7px)',
+                'repeating-linear-gradient(45deg, transparent 0 4px, var(--line) 4px 7px)',
             }}
           />
         ) : null}

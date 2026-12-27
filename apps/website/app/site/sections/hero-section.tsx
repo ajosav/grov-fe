@@ -383,7 +383,7 @@ export function HeroSection() {
                           x="60"
                           y="66"
                           textAnchor="middle"
-                          fontFamily="Plus Jakarta Sans,sans-serif"
+                          fontFamily="Inter,sans-serif"
                           fontWeight="800"
                           fontSize="10"
                           style={{fill: 'var(--on-bright)'}}
@@ -597,7 +597,7 @@ export function HeroSection() {
                           x="60"
                           y="66"
                           textAnchor="middle"
-                          fontFamily="Plus Jakarta Sans,sans-serif"
+                          fontFamily="Inter,sans-serif"
                           fontWeight="800"
                           fontSize="10"
                           style={{fill: 'var(--sky-strong)'}}

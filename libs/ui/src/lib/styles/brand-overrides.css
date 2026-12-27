@@ -1,17 +1,399 @@
 /* Plain CSS (no Tailwind directives): also used by the public website. */
 /*
- * Primary action = flame fill with ink label, as in the Figma "Grov Mobile"
- * flow (decision F7; Joshua chose Figma over the v3 night pill on 2026-11-23).
- * Ink on flame passes AA (6.0:1); white on flame does not (DS2).
- * TODO(design): update tokens.json (`--action`) and the grov-design skill so
- * this override can be removed.
+ * Grov design system v2, from the Figma file "Grov DS v2" (collections Theme,
+ * Tokens and Dimension; modes Light and Dark). It sits on top of the synced v1
+ * tokens and keeps their names, so every component picks it up.
+ * The main action is ink (Figma Button "Primary"); flame is `variant="accent"`.
+ * This replaces decision F7.
+ * TODO(design): move these values into tokens.json, re-sync, and empty this file.
  */
 :root,
-[data-theme='light'],
+[data-theme='light'] {
+  /* Brand */
+  --flame: #ff550c;
+  --flame-strong: #bf3608;
+  --flame-tint: #fff0e8;
+  --flame-tint-strong: #ffe0cf;
+  --on-bright: #0b0b0c;
+
+  /* Dark panels: bg/float, bg/surface-800 */
+  --night: #0b0b0c;
+  --night-hi: #2c2c2e;
+  --on-night: #ffffff;
+  --on-night-muted: rgba(255, 255, 255, 0.72);
+
+  /* Main action: bg/strong with text/inverse */
+  --action: #0b0b0c;
+  --on-action: #ffffff;
+  --action-hover: #2c2c2e;
+  --action-pressed: #3a3a3c;
+  --action-disabled: #e9e9ec;
+  --on-action-disabled: #6e6e73;
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: var(--on-action);
+
+  /* Surfaces, text and lines */
+  --canvas: #f2f2f4;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f2f2f4;
+  --ink: #0b0b0c;
+  --ink-muted: #6e6e73;
+  --ink-tertiary: #8a8a8e;
+  --line: #e9e9ec;
+  --line-strong: #8a8a8e;
+  --focus: #0b0b0c;
+  --scrim: rgba(0, 0, 0, 0.25);
+  --wash-start: var(--canvas);
+  --wash-end: var(--canvas);
+  --glass: rgba(255, 255, 255, 0.92);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --glass-stroke: transparent;
+  --glass-edge: transparent;
+
+  /* States: leaf = success, palm = gold and warning, sky = information, danger = error */
+  --leaf: #079455;
+  --leaf-strong: #067647;
+  --leaf-tint: #ecfdf3;
+  --palm: #f5b700;
+  --palm-strong: #b54708;
+  --palm-tint: #fffaeb;
+  --sky-strong: #175cd3;
+  --sky-tint: #eff8ff;
+  --danger: #b42318;
+  --danger-base: #d92d20;
+  --danger-tint: #fef3f2;
+
+  /* Food tints and map */
+  --tint-produce: var(--tile-peach);
+  --tint-grain: var(--tile-butter);
+  --tint-oil: var(--tile-butter);
+  --tint-package: var(--tile-mint);
+  --tint-protein: var(--tile-pink);
+  --food-yam: #b54708;
+  --map-ground: #f2f2f4;
+  --map-road: #ffffff;
+  --map-block: #e9e9ec;
+  --map-pin: #0b0b0c;
+  --map-pin-ring: #ffffff;
+  --map-pin-dot: #ff550c;
+  --map-shadow: #0b0b0c;
+
+  /* Pastel tiles, behind illustrations and icons */
+  --tile-peach: #ffe3d3;
+  --tile-butter: #fff1c2;
+  --tile-sky: #d9ecff;
+  --tile-lilac: #e9e3ff;
+  --tile-mint: #d8f5e4;
+  --tile-pink: #ffe0ec;
+
+  /* Stage grounds */
+  --stage-peach: #ffc2a1;
+  --stage-butter: #ffe58b;
+  --stage-sky: #a9d6ff;
+  --stage-lilac: #d4bffc;
+  --stage-mint: #96ebc6;
+  --stage-lime: #d7fc81;
+
+  /* Service colours and the text on them */
+  --service-shop: #ff550c;
+  --service-shop-on: #0b0b0c;
+  --service-packages: #0b0b0c;
+  --service-packages-on: #ffffff;
+  --service-cooked: #d6336c;
+  --service-cooked-on: #ffffff;
+  --service-bulk: #5b3df5;
+  --service-bulk-on: #ffffff;
+  --service-savings: #0e8a4f;
+  --service-savings-on: #ffffff;
+  --service-invest: #f5b700;
+  --service-invest-on: #0b0b0c;
+  --service-market-day: #ffe58b;
+  --service-market-day-on: #0b0b0c;
+  --service-market-day-tile: #ffe3d3;
+  --service-market-day-gold: #f6b838;
+  --service-meat: #b0132f;
+  --service-meat-deep: #4a0a1c;
+  --service-meat-glow: #ff6b5b;
+  --service-meat-pick: #ffc93c;
+  --service-meat-on: #ffffff;
+
+  /* Accents */
+  --accent-lime: #d7fc81;
+  --accent-lime-strong: #c4f564;
+  --accent-forest: #006b42;
+
+  /* Shop */
+  --shop-surface: #fcfcfa;
+  --shop-deal-ink: #105337;
+  --shop-deal-surface: #e0f6d5;
+  --shop-previous-price: #626265;
+  --shop-deal-label: #c1f989;
+  --shop-label-ink: #12351f;
+
+  /* Nouri */
+  --nouri-player-control: #303032;
+  --nouri-end-control: #482723;
+  --nouri-player-state: #ffab70;
+  --nouri-end-icon: #ffad94;
+  --nouri-message: #fff1e6;
+  --nouri-listening: #a43c08;
+  --nouri-apricot: #ffce97;
+
+  /* People in a shared order */
+  --person-sky: #8fd0ff;
+  --person-pink: #ffa6d1;
+  --person-mint: #8ee6b0;
+  --person-lilac: #c3b1ff;
+  --person-orange: #ffb27a;
+  --person-teal: #7fdfe0;
+
+  /* Avatars */
+  --avatar-rose: #ffe8ea;
+  --avatar-rose-on: #6f303c;
+  --avatar-coral: #ffd7ce;
+  --avatar-coral-on: #602b21;
+  --avatar-orange: #ffeadb;
+  --avatar-orange-on: #6b3909;
+  --avatar-yellow: #f6eed8;
+  --avatar-yellow-on: #584600;
+  --avatar-lime: #d9e8c4;
+  --avatar-lime-on: #34440d;
+  --avatar-green: #e1f5e4;
+  --avatar-green-on: #1b552c;
+  --avatar-mint: #c1eddd;
+  --avatar-mint-on: #004939;
+  --avatar-teal: #d8f5f5;
+  --avatar-teal-on: #005353;
+  --avatar-sky: #bfe9fb;
+  --avatar-sky-on: #004458;
+  --avatar-blue: #e4f0ff;
+  --avatar-blue-on: #234877;
+  --avatar-pink: #f9d5ec;
+  --avatar-pink-on: #582b4a;
+
+  /* Elevation: outline, input, badge, card (glass), dropdown (raised), modal, float, button (flame) */
+  --shadow-outline: 0 0 0 1px rgba(109, 109, 109, 0.16);
+  --shadow-input: 0 0 0 1px rgba(109, 109, 109, 0.16), 0 1px 2px rgba(20, 20, 20, 0.06);
+  --shadow-badge:
+    0 0 0 1px rgba(109, 109, 109, 0.16), 0 1px 1px rgba(20, 20, 20, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --shadow-glass:
+    0 0 0 1px rgba(109, 109, 109, 0.16), 0 1px 2px rgba(20, 20, 20, 0.04),
+    0 4px 12px -2px rgba(20, 20, 20, 0.02);
+  --shadow-raised:
+    0 0 0 1px rgba(109, 109, 109, 0.16), 0 2px 4px rgba(20, 20, 20, 0.06),
+    0 12px 24px -6px rgba(20, 20, 20, 0.08);
+  --shadow-modal:
+    0 0 0 1px rgba(109, 109, 109, 0.16), 0 8px 16px -4px rgba(20, 20, 20, 0.06),
+    0 24px 48px -12px rgba(20, 20, 20, 0.08);
+  --shadow-float: 0 10px 30px rgba(20, 20, 20, 0.08), 0 2px 6px rgba(20, 20, 20, 0.04);
+  --shadow-flame:
+    0 1px 2px rgba(20, 20, 20, 0.08), 0 4px 8px -2px rgba(20, 20, 20, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
+}
+
 [data-theme='dark'],
 .dark {
-  --primary: var(--flame);
-  --primary-foreground: var(--on-bright);
-  --sidebar-primary: var(--flame);
-  --sidebar-primary-foreground: var(--on-bright);
+  /* Brand */
+  --flame: #ff550c;
+  --flame-strong: #ff8a55;
+  --flame-tint: rgba(255, 85, 12, 0.16);
+  --flame-tint-strong: rgba(255, 85, 12, 0.24);
+  --on-bright: #0b0b0c;
+
+  /* Dark panels: bg/float, bg/surface-800 */
+  --night: #2c2c2e;
+  --night-hi: #3a3a3c;
+  --on-night: #ffffff;
+  --on-night-muted: rgba(255, 255, 255, 0.72);
+
+  /* Main action: bg/strong with text/inverse */
+  --action: #ffffff;
+  --on-action: #0b0b0c;
+  --action-hover: #e9e9ec;
+  --action-pressed: #d9d9de;
+  --action-disabled: #3a3a3c;
+  --on-action-disabled: #aeaeb2;
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --sidebar-primary: var(--action);
+  --sidebar-primary-foreground: var(--on-action);
+
+  /* Surfaces, text and lines */
+  --canvas: #0b0b0c;
+  --surface: #1c1c1e;
+  --surface-raised: #1c1c1e;
+  --surface-sunken: #2c2c2e;
+  --ink: #ffffff;
+  --ink-muted: #aeaeb2;
+  --ink-tertiary: #8a8a8e;
+  --line: #3a3a3c;
+  --line-strong: #8a8a8e;
+  --focus: #ffffff;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --wash-start: var(--canvas);
+  --wash-end: var(--canvas);
+  --glass: rgba(28, 28, 30, 0.92);
+  --glass-strong: rgba(28, 28, 30, 0.96);
+  --glass-stroke: transparent;
+  --glass-edge: transparent;
+
+  /* States: leaf = success, palm = gold and warning, sky = information, danger = error */
+  --leaf: #17b26a;
+  --leaf-strong: #47cd89;
+  --leaf-tint: #053321;
+  --palm: #f5b700;
+  --palm-strong: #fdb022;
+  --palm-tint: #4e1d09;
+  --sky-strong: #53b1fd;
+  --sky-tint: #102a56;
+  --danger: #f97066;
+  --danger-base: #f04438;
+  --danger-tint: #55160c;
+
+  /* Food tints and map */
+  --tint-produce: var(--tile-peach);
+  --tint-grain: var(--tile-butter);
+  --tint-oil: var(--tile-butter);
+  --tint-package: var(--tile-mint);
+  --tint-protein: var(--tile-pink);
+  --food-yam: #fdb022;
+  --map-ground: #0b0b0c;
+  --map-road: #2c2c2e;
+  --map-block: #1c1c1e;
+  --map-pin: #ff550c;
+  --map-pin-ring: #0b0b0c;
+  --map-pin-dot: #0b0b0c;
+  --map-shadow: #000000;
+
+  /* Pastel tiles, behind illustrations and icons */
+  --tile-peach: #3b2519;
+  --tile-butter: #3a3219;
+  --tile-sky: #172b3f;
+  --tile-lilac: #272042;
+  --tile-mint: #133426;
+  --tile-pink: #3d1b2b;
+
+  /* Stage grounds */
+  --stage-peach: #4a2414;
+  --stage-butter: #463a0e;
+  --stage-sky: #12304f;
+  --stage-lilac: #2f2354;
+  --stage-mint: #0d3f2c;
+  --stage-lime: #2d3a0b;
+
+  /* Service colours and the text on them */
+  --service-shop: #ff550c;
+  --service-shop-on: #0b0b0c;
+  --service-packages: #ffffff;
+  --service-packages-on: #0b0b0c;
+  --service-cooked: #d6336c;
+  --service-cooked-on: #ffffff;
+  --service-bulk: #5b3df5;
+  --service-bulk-on: #ffffff;
+  --service-savings: #0e8a4f;
+  --service-savings-on: #ffffff;
+  --service-invest: #f5b700;
+  --service-invest-on: #0b0b0c;
+  --service-market-day: #f6b838;
+  --service-market-day-on: #271705;
+  --service-market-day-tile: #ffd786;
+  --service-market-day-gold: #f6b838;
+  --service-meat: #b0132f;
+  --service-meat-deep: #4a0a1c;
+  --service-meat-glow: #ff6b5b;
+  --service-meat-pick: #ffc93c;
+  --service-meat-on: #ffffff;
+
+  /* Accents */
+  --accent-lime: #d7fc81;
+  --accent-lime-strong: #c4f564;
+  --accent-forest: #006b42;
+
+  /* Shop */
+  --shop-surface: #272729;
+  --shop-deal-ink: #c3fa90;
+  --shop-deal-surface: #163d2f;
+  --shop-previous-price: #b8b8bd;
+  --shop-deal-label: #c1f989;
+  --shop-label-ink: #12351f;
+
+  /* Nouri */
+  --nouri-player-control: #47474b;
+  --nouri-end-control: #582b24;
+  --nouri-player-state: #ffbc89;
+  --nouri-end-icon: #ffb59f;
+  --nouri-message: #482713;
+  --nouri-listening: #ffad77;
+  --nouri-apricot: #542b15;
+
+  /* People in a shared order */
+  --person-sky: #8fd0ff;
+  --person-pink: #ffa6d1;
+  --person-mint: #8ee6b0;
+  --person-lilac: #c3b1ff;
+  --person-orange: #ffb27a;
+  --person-teal: #7fdfe0;
+
+  /* Avatars */
+  --avatar-rose: #4a2229;
+  --avatar-rose-on: #ffc6ce;
+  --avatar-coral: #4a241c;
+  --avatar-coral-on: #ffc9bd;
+  --avatar-orange: #47280e;
+  --avatar-orange-on: #fccdaa;
+  --avatar-yellow: #3b2f04;
+  --avatar-yellow-on: #e8d7a3;
+  --avatar-lime: #293510;
+  --avatar-lime-on: #cde0ae;
+  --avatar-green: #17391f;
+  --avatar-green-on: #b7e5bf;
+  --avatar-mint: #003a2d;
+  --avatar-mint-on: #a8e7d2;
+  --avatar-teal: #003839;
+  --avatar-teal-on: #a0e7e6;
+  --avatar-sky: #003647;
+  --avatar-sky-on: #a6e2fb;
+  --avatar-blue: #1a314e;
+  --avatar-blue-on: #bedaff;
+  --avatar-pink: #44233a;
+  --avatar-pink-on: #f8c6e6;
+
+  /* Elevation: outline, input, badge, card (glass), dropdown (raised), modal, float, button (flame) */
+  --shadow-outline: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-input: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-badge:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 1px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --shadow-glass:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.24),
+    0 4px 12px -2px rgba(0, 0, 0, 0.16);
+  --shadow-raised:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.32),
+    0 12px 24px -6px rgba(0, 0, 0, 0.48);
+  --shadow-modal:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 8px 16px -4px rgba(0, 0, 0, 0.32),
+    0 24px 48px -12px rgba(0, 0, 0, 0.48);
+  --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --shadow-flame:
+    0 1px 2px rgba(0, 0, 0, 0.48), 0 4px 8px -2px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: var(--font-sans);
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --control-h-sm: 32px;
+  --control-h: 44px;
+  --control-h-lg: 56px;
+  /* Form fields; dense tools may lower it. */
+  --field-h: 60px;
 }

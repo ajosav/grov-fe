@@ -31,7 +31,7 @@ export function SupportPanel({canDock, className}: {canDock: boolean; className?
             <ArrowLeft aria-hidden />
           </Button>
         ) : null}
-        <h2 className="min-w-0 flex-1 truncate px-1 text-body font-bold">
+        <h2 className="min-w-0 flex-1 truncate px-1 text-body font-semibold">
           {selected ? selected.customer.name : 'Inbox'}
           {!selected && waitingCount ? (
             <span className="ml-2 font-normal text-ink-muted">{waitingCount} waiting</span>

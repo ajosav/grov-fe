@@ -28,10 +28,10 @@ export function Calendar({className, classNames, showOutsideDays = true, ...prop
         week: 'mt-1 flex',
         day: 'size-10 p-0 text-center',
         day_button:
-          'size-10 rounded-pill tabular outline-none hover:bg-surface-sunken focus-visible:ring-4 focus-visible:ring-flame/20',
+          'size-10 rounded-pill tabular outline-none hover:bg-surface-sunken focus-visible:ring-4 focus-visible:ring-flame/16',
         selected:
           '[&>button]:bg-primary [&>button]:text-primary-foreground [&>button]:hover:bg-primary-hover',
-        today: '[&>button]:font-extrabold [&>button]:underline',
+        today: '[&>button]:font-semibold [&>button]:underline',
         outside: 'text-ink-muted opacity-50',
         disabled: 'text-ink-muted opacity-40 [&>button]:hover:bg-transparent',
         range_middle: '[&>button]:rounded-none [&>button]:bg-flame-tint [&>button]:text-ink',
