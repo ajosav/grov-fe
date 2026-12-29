@@ -8,7 +8,6 @@ import {GetSection} from '../site/sections/get-section';
 import {HeroSection} from '../site/sections/hero-section';
 import {HowSection} from '../site/sections/how-section';
 import {JourneyRail} from '../site/sections/journey-rail';
-import {NameSection} from '../site/sections/name-section';
 import {SaveSection} from '../site/sections/save-section';
 import {SiteFooter} from '../site/sections/site-footer';
 import {SiteNav} from '../site/sections/site-nav';
@@ -51,7 +50,6 @@ export default function Home() {
           <WhoSection />
           <DropsSection />
           <BudgetSection />
-          <NameSection />
           <SaveSection />
           <CitiesSection />
           <GetSection />

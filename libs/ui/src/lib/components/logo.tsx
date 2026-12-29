@@ -17,7 +17,6 @@ export function Logo({className, markOnly}: LogoProps) {
     <span className={cn('inline-flex items-center gap-2 text-ink', className)}>
       <svg aria-hidden viewBox="0 0 32 32" className="size-8 shrink-0">
         <rect width="32" height="32" rx="9" className="fill-night" />
-        {/* A pika with a leaf: the animal that stocks up while food is plentiful. */}
         <circle cx="8" cy="13" r="4" className="fill-flame" />
         <circle cx="24" cy="13" r="4" className="fill-flame" />
         <ellipse cx="16" cy="17" rx="9.5" ry="9" className="fill-flame" />
