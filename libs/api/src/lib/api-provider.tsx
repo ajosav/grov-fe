@@ -25,6 +25,11 @@ export function createApi(options: ApiClientOptions) {
     adminStock: endpoints.adminStockApi(client),
     adminInventory: endpoints.adminInventoryApi(client),
     adminAssistant: endpoints.adminAssistantApi(client),
+    adminMarketSupply: endpoints.adminMarketSupplyApi(client),
+    adminMarketCropCalendar: endpoints.adminMarketCropCalendarApi(client),
+    adminMarketCommodities: endpoints.adminMarketCommoditiesApi(client),
+    adminMarketMappings: endpoints.adminMarketMappingsApi(client),
+    adminMarketForecasts: endpoints.adminMarketForecastsApi(client),
     // gen:resource:api (yarn gen:resource adds endpoint groups above this line)
   };
 }

@@ -148,5 +148,29 @@ export const queryKeys = {
     conversations: ['admin', 'assistant', 'conversations'] as const,
     conversation: (id: string) => ['admin', 'assistant', 'conversations', id] as const,
   },
+  adminMarketSupply: {
+    all: ['admin', 'market', 'supply'] as const,
+    list: (filters: object) => ['admin', 'market', 'supply', 'list', filters] as const,
+  },
+  adminMarketCropCalendar: {
+    all: ['admin', 'market', 'crop-calendar'] as const,
+    list: (filters: object) => ['admin', 'market', 'crop-calendar', 'list', filters] as const,
+    groups: (filters: object) => ['admin', 'market', 'crop-calendar', 'groups', filters] as const,
+  },
+  adminMarketCommodities: {
+    all: ['admin', 'market', 'commodities'] as const,
+    list: (filters: object) => ['admin', 'market', 'commodities', 'list', filters] as const,
+  },
+  adminMarketMappings: {
+    all: ['admin', 'market', 'mappings'] as const,
+    list: (filters: object) => ['admin', 'market', 'mappings', 'list', filters] as const,
+  },
+  adminMarketForecasts: {
+    all: ['admin', 'market', 'forecasts'] as const,
+    list: (filters: object) => ['admin', 'market', 'forecasts', 'list', filters] as const,
+  },
+  adminMarketFreshness: {
+    all: ['admin', 'market', 'freshness'] as const,
+  },
   // gen:resource:keys
 } as const;

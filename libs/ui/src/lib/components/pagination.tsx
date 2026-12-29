@@ -1,17 +1,22 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useId, useRef} from 'react';
 
 import {ChevronLeft, ChevronRight} from 'lucide-react';
 
 import {cn} from '../utils/cn';
 import {Button} from './button';
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from './select';
 import {Spinner} from './spinner';
+
+export const RECORDS_PER_PAGE = [10, 25, 50] as const;
 
 export interface PaginationProps {
   page: number;
   pageCount: number;
   onPageChange: (page: number) => void;
+  loadingLabel?: string;
   total?: number;
   pageSize?: number;
+  onPageSizeChange?: (size: number) => void;
   className?: string;
 }
 
@@ -29,9 +34,12 @@ export function Pagination({
   pageCount,
   onPageChange,
   total,
+  loadingLabel,
   pageSize,
+  onPageSizeChange,
   className,
 }: PaginationProps) {
+  const sizeId = useId();
   if (pageCount <= 1 && total === undefined) return null;
   const from = total !== undefined && pageSize ? (page - 1) * pageSize + 1 : null;
   const to =
@@ -41,12 +49,38 @@ export function Pagination({
       aria-label="Pagination"
       className={cn('flex flex-wrap items-center justify-between gap-3', className)}
     >
-      {from !== null && total ? (
-        <p className="text-body-sm text-ink-muted tabular">
-          {from}–{to} of {total.toLocaleString('en-NG')}
-        </p>
-      ) : (
-        <span />
+      <p
+        role="status"
+        aria-atomic="true"
+        className="flex items-center gap-2 text-body-sm text-ink-muted tabular"
+      >
+        {loadingLabel ? (
+          <>
+            <Spinner label="" className="size-4" />
+            {loadingLabel}
+          </>
+        ) : from !== null && total ? (
+          `${from}–${to} of ${total.toLocaleString('en-NG')}`
+        ) : null}
+      </p>
+      {onPageSizeChange && pageSize && (
+        <div className="flex items-center gap-2">
+          <label htmlFor={sizeId} className="text-body-sm text-ink-muted">
+            Records per page
+          </label>
+          <Select value={String(pageSize)} onValueChange={value => onPageSizeChange(Number(value))}>
+            <SelectTrigger id={sizeId} className="h-9 w-20">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {RECORDS_PER_PAGE.map(size => (
+                <SelectItem key={size} value={String(size)}>
+                  {size}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       )}
       <div className="flex flex-wrap items-center gap-1">
         <Button

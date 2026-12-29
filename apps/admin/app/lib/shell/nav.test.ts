@@ -33,8 +33,9 @@ describe('admin nav', () => {
     const {groups} = visibleNav(() => true);
     const labelsOf = (group: string) =>
       groups.find(g => g.label === group)?.entries.map(e => e.label);
+    expect(labelsOf('Market')).toEqual(['Supply and availability', 'Market intelligence']);
     expect(labelsOf('Sales')).toEqual(['Orders', 'Customers']);
-    expect(labelsOf('Commerce')).toEqual(['Foods', 'Catalogue', 'Stock', 'Market intelligence']);
+    expect(labelsOf('Commerce')).toEqual(['Foods', 'Catalogue', 'Stock']);
     expect(labelsOf('Food and planning')).toEqual(['Meals', 'Planning']);
   });
 
@@ -54,10 +55,20 @@ describe('admin nav', () => {
     expect(activeTrail(trails, '/orders/123')?.page.label).toBe('Orders');
     expect(activeTrail(trails, paths.analytics)?.page.label).toBe('Analytics and reports');
     expect(activeTrail(trails, paths.customers)?.page.label).toBe('Customers');
-    expect(activeTrail(trails, paths.marketIntelligence)?.page.label).toBe('Market intelligence');
+    for (const [path, label] of [
+      [paths.marketIntelligence, 'Intelligence'],
+      [paths.marketPrices, 'Prices and forecasts'],
+      [paths.marketMappings, 'Source mappings'],
+      [paths.cropCalendar, 'Crop calendar'],
+    ] as const) {
+      expect(activeTrail(trails, path)).toMatchObject({
+        page: {label},
+        sections: [{id: 'market-intelligence'}],
+      });
+    }
     expect(activeTrail(trails, paths.productIntelligence)?.page.label).toBe('Products');
-    expect(activeTrail(trails, '/foods/abc')?.page.label).toBe('Food portfolio');
-    expect(activeTrail(trails, paths.foodSetup)?.page.label).toBe('Food setup');
+    expect(activeTrail(trails, '/foods/abc')?.page.label).toBe('All foods');
+    expect(activeTrail(trails, paths.foodSetup)?.page.label).toBe('Setup gaps');
     expect(activeTrail(trails, paths.foodSetup)?.sections.map(s => s.id)).toEqual(['foods']);
     expect(activeTrail(trails, paths.productAnalytics)?.sections.map(s => s.id)).toEqual([
       'catalogue',

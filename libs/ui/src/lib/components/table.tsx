@@ -1,4 +1,11 @@
-import {type HTMLAttributes, type TdHTMLAttributes, type ThHTMLAttributes} from 'react';
+import {
+  type HTMLAttributes,
+  type MouseEventHandler,
+  type TdHTMLAttributes,
+  type ThHTMLAttributes,
+} from 'react';
+
+import {ArrowDown, ArrowUp, ArrowUpDown} from 'lucide-react';
 
 import {cn} from '../utils/cn';
 
@@ -30,19 +37,51 @@ export function TableBody({className, ...props}: HTMLAttributes<HTMLTableSection
 
 export function TableRow({className, ...props}: HTMLAttributes<HTMLTableRowElement>) {
   return (
-    <tr className={cn('border-b border-line hover:bg-surface-sunken/60', className)} {...props} />
+    <tr
+      className={cn(
+        'border-b border-line hover:bg-surface-sunken/60 data-[state=selected]:bg-flame-tint',
+        className
+      )}
+      {...props}
+    />
   );
 }
 
-export function TableHead({className, ...props}: ThHTMLAttributes<HTMLTableCellElement>) {
+interface TableHeadProps extends ThHTMLAttributes<HTMLTableCellElement> {
+  sorting?: {direction: 'asc' | 'desc' | false; onToggle?: MouseEventHandler<HTMLButtonElement>};
+}
+
+export function TableHead({className, sorting, children, ...props}: TableHeadProps) {
+  const direction = sorting?.direction;
+  const Icon = direction === 'asc' ? ArrowUp : direction === 'desc' ? ArrowDown : ArrowUpDown;
   return (
     <th
       className={cn(
         'h-11 px-4 text-left align-middle text-chip uppercase tracking-wide text-ink-muted',
         className
       )}
+      aria-sort={
+        sorting &&
+        (direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none')
+      }
       {...props}
-    />
+    >
+      {sorting ? (
+        <button
+          type="button"
+          onClick={sorting.onToggle}
+          className={cn(
+            'inline-flex items-center gap-1 rounded-sm uppercase tracking-wide hover:text-ink',
+            direction && 'text-ink'
+          )}
+        >
+          {children}
+          <Icon aria-hidden className={cn('size-3.5', !direction && 'opacity-50')} />
+        </button>
+      ) : (
+        children
+      )}
+    </th>
   );
 }
 
