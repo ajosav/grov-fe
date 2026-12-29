@@ -1,6 +1,6 @@
 import {useMutation, useQuery} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
+import {queryKeys, useApi} from '@pikazz/api';
 
 /** grov-be allows 50 paths per call. */
 const URL_BATCH = 50;

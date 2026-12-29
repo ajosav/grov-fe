@@ -186,7 +186,7 @@ export function PlanBuilder() {
       <div className="slip-wrap rv">
         <div className="slip" id="slip" ref={slip}>
           <div className="slip-head">
-            <img src="/brand/grov-wordmark.svg" alt="Grov" width={45} height={22} />
+            <img src="/brand/pikazz-wordmark.svg" alt="Pikazz" width={56} height={22} />
             <small>
               <b id="s-people">{plan.people}</b> · Ikeja, Lagos
               <br />

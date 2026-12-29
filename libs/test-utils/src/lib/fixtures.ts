@@ -1,4 +1,4 @@
-import type {Access, Me} from '@grov/models';
+import type {Access, Me} from '@pikazz/models';
 
 /** A signed-in customer with no pending gates. Fixture brand-neutral data only. */
 export function meFixture(overrides: Partial<Me> = {}): Me {

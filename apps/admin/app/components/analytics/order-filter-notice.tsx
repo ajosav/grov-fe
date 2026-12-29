@@ -1,6 +1,6 @@
 import {CalendarClock} from 'lucide-react';
 
-import {EmptyState} from '@grov/ui';
+import {EmptyState} from '@pikazz/ui';
 
 /** Shown when "Meal plans" is chosen: no order records a meal plan yet, so there is nothing to count. */
 export function MealPlanNotice({what}: {what: 'orders' | 'revenue'}) {

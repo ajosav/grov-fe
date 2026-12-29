@@ -1,6 +1,6 @@
 import {ArrowDown, ArrowUp, Plus, Trash2} from 'lucide-react';
 
-import type {PrepPriceMode} from '@grov/models';
+import type {PrepPriceMode} from '@pikazz/models';
 import {
   AmountInput,
   Button,
@@ -13,7 +13,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   emptyPrep,

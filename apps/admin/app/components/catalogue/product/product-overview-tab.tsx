@@ -10,9 +10,9 @@ import {
   TrendingUp,
 } from 'lucide-react';
 
-import {useProductPerformance} from '@grov/hooks';
-import type {ProductPerformance} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useProductPerformance} from '@pikazz/hooks';
+import type {ProductPerformance} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -24,7 +24,7 @@ import {
   StatStrip,
   TrendChart,
   type TrendPoint,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   formatBps,

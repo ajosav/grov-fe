@@ -3,10 +3,10 @@ import {useState} from 'react';
 import {Boxes, ChevronLeft, ChevronRight, PackageCheck, Tag} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useProductActivity} from '@grov/hooks';
-import type {ActivityItem} from '@grov/models';
-import {errorMessage} from '@grov/shared';
-import {Button, cn, Panel, Skeleton} from '@grov/ui';
+import {useProductActivity} from '@pikazz/hooks';
+import type {ActivityItem} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
+import {Button, cn, Panel, Skeleton} from '@pikazz/ui';
 
 import {activityTitle, changeLabel, changeValue} from '../../../lib/catalogue/activity-copy';
 import {formatMoment} from '../../../lib/format/dates';

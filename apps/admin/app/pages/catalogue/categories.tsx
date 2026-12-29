@@ -3,9 +3,9 @@ import {useState} from 'react';
 import {FolderTree, Pencil, Plus, Trash2} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useCategories, useDeleteCategory} from '@grov/hooks';
-import {appConfig, type Category, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, PageHeader} from '@grov/shared';
+import {useCategories, useDeleteCategory} from '@pikazz/hooks';
+import {appConfig, type Category, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ActiveBadge, CategoryTintBadge} from '../../components/catalogue/category-badges';
 import {CategoryDialog} from '../../components/catalogue/category-dialog';

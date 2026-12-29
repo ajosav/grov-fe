@@ -56,7 +56,7 @@ export function ContactForm() {
 
 - Every labelled control sits in `<Field>`: it wires `id`, `aria-describedby`, `aria-invalid` and the error text.
 - `noValidate` on the form; zod gives fast feedback, the server decides. Server `fieldErrors` (422 `VALIDATION_FAILED`) win and are mapped back onto fields; anything else shows `errorMessage()` once, above the submit.
-- Schemas mirror grov-be's limits (max lengths, formats). Put them next to the form, or in `@grov/shared` when two forms share them (e.g. `passwordSchema`).
+- Schemas mirror grov-be's limits (max lengths, formats). Put them next to the form, or in `@pikazz/shared` when two forms share them (e.g. `passwordSchema`).
 - Messages say what to do ("Enter your first name"), not what's wrong ("Invalid").
 - Correct `type`, `autoComplete`, `inputMode` on every input (email, `one-time-code`, `tel-national`, `new-password`, `current-password`).
 - The submit button shows `loading` (disables and sets `aria-busy`) while pending; never double-submit a creating request (idempotency: `data.md`).

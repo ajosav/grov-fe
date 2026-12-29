@@ -1,5 +1,5 @@
 {
-  "name": "@grov/store",
+  "name": "@pikazz/store",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,6 +8,6 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@grov/models": "workspace:*"
+    "@pikazz/models": "workspace:*"
   }
 }

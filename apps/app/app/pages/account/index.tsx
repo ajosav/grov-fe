@@ -1,6 +1,6 @@
-import {useMe} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {PageHeader, useSignOutAndLeave} from '@grov/shared';
+import {useMe} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {PageHeader, useSignOutAndLeave} from '@pikazz/shared';
 import {
   Button,
   Card,
@@ -10,7 +10,7 @@ import {
   CardTitle,
   formatNigerianPhone,
   ThemeToggle,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/index';

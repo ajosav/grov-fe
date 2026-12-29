@@ -2,8 +2,8 @@ import {useId, useState} from 'react';
 
 import {ArrowDownRight, ArrowUpRight, ChevronDown} from 'lucide-react';
 
-import type {AuditBreakdownRow, AuditMetric} from '@grov/models';
-import {Badge, BarList, cn, Skeleton, Sparkline} from '@grov/ui';
+import type {AuditBreakdownRow, AuditMetric} from '@pikazz/models';
+import {Badge, BarList, cn, Skeleton, Sparkline} from '@pikazz/ui';
 
 import {formatChange, formatCount} from '../../lib/audit/format';
 

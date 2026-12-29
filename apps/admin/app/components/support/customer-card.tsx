@@ -3,7 +3,7 @@ import {type ReactNode} from 'react';
 import {MapPin, Phone, ReceiptText, Wallet} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {Avatar, cn, formatNaira, formatNigerianPhone} from '@grov/ui';
+import {Avatar, cn, formatNaira, formatNigerianPhone} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import {CustomerHistory, CustomerNote} from './customer-history';

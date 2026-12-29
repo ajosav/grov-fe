@@ -4,10 +4,10 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {Controller, useForm} from 'react-hook-form';
 import {z} from 'zod';
 
-import {isApiError} from '@grov/api';
-import {useCreateCategory, useUpdateCategory} from '@grov/hooks';
-import {type Category, ErrorCode} from '@grov/models';
-import {applyFieldErrors, errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useCreateCategory, useUpdateCategory} from '@pikazz/hooks';
+import {type Category, ErrorCode} from '@pikazz/models';
+import {applyFieldErrors, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -28,7 +28,7 @@ import {
   SelectValue,
   Switch,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {CATEGORY_TINT_KEYS, CATEGORY_TINTS} from '../../lib/catalogue/categories';
 

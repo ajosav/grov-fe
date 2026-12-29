@@ -11,8 +11,8 @@ export function SaveSection() {
             Save towards your next <span className="hl">basket.</span>
           </h2>{' '}
           <p className="lead" style={{marginTop: '18px'}}>
-            Put a little aside for December's food, a pool share or next month's plan. Grov savings
-            are for food on Grov, nothing else.
+            Put a little aside for December's food, a pool share or next month's plan. Pikazz
+            savings are for food on Pikazz, nothing else.
           </p>{' '}
           <ul className="save-points stg">
             {' '}

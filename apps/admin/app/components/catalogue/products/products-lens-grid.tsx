@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 
-import {Checkbox, cn, formatNaira} from '@grov/ui';
+import {Checkbox, cn, formatNaira} from '@pikazz/ui';
 
 import {formatBps, formatQty} from '../../../lib/catalogue/insight-format';
 import {productPath} from '../../../paths';

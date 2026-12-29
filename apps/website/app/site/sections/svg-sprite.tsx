@@ -167,7 +167,7 @@ export function SvgSprite() {
           fontSize="8"
           fill="#0B0B0C"
         >
-          grov
+          pikazz
         </text>
         <circle cx="13" cy="23" r="4.4" fill="#0B0B0C" />
         <circle cx="13" cy="23" r="1.6" fill="#FFFFFF" />

@@ -1,6 +1,6 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi, webDevice} from '@grov/api';
+import {queryKeys, useApi, webDevice} from '@pikazz/api';
 import {
   type Audience,
   type AuthResponse,
@@ -8,7 +8,7 @@ import {
   type ConsentBody,
   type ForgotPasswordBody,
   type PasswordInviteAcceptBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 function useRefreshMe() {
   const queryClient = useQueryClient();

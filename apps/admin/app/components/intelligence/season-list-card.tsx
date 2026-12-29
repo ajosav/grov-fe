@@ -1,6 +1,6 @@
 import {CircleCheck} from 'lucide-react';
 
-import {Skeleton} from '@grov/ui';
+import {Skeleton} from '@pikazz/ui';
 
 import {type FoodSeason, MONTH_LABELS} from '../../lib/dashboard/season';
 import {InsightCard} from './insight-card';

@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 
-import {useCatalogue} from '@grov/hooks';
+import {useCatalogue} from '@pikazz/hooks';
 
 import {stockCover} from '../../lib/dashboard/stock-timeline';
 import type {ReportScope} from '../common/use-report-scope';

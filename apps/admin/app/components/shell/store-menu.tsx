@@ -1,9 +1,9 @@
 import {Check, ChevronsUpDown, Plus, RotateCw, Settings2, Store} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useMyStores, useSwitchStore} from '@grov/hooks';
-import {type AdminStoreOption, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage} from '@grov/shared';
+import {useMyStores, useSwitchStore} from '@pikazz/hooks';
+import {type AdminStoreOption, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage} from '@pikazz/shared';
 import {
   cn,
   DropdownMenu,
@@ -15,7 +15,7 @@ import {
   Skeleton,
   Tag,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 

@@ -1,5 +1,5 @@
-import {isApiError} from '@grov/api';
-import {toast} from '@grov/ui';
+import {isApiError} from '@pikazz/api';
+import {toast} from '@pikazz/ui';
 
 import {backendMessage} from './backend-message';
 import {errorMessage} from './error-message';

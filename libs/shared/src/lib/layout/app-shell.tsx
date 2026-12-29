@@ -12,7 +12,7 @@ import {
   DialogContent,
   DialogTitle,
   Logo,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {type PermissionRequirement, usePermissions} from '../auth/access';
 

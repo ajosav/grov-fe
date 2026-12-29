@@ -1,5 +1,5 @@
-import type {PriceMarkup, PriceMarkupValue} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+import type {PriceMarkup, PriceMarkupValue} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 export type MarkupKind = PriceMarkupValue['kind'];
 

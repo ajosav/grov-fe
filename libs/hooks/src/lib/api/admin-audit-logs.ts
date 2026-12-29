@@ -1,7 +1,7 @@
 import {keepPreviousData, useInfiniteQuery, useMutation, useQuery} from '@tanstack/react-query';
 
-import {type AuditLogListParams, type AuditLogParams, queryKeys, useApi} from '@grov/api';
-import type {AuditLogItem} from '@grov/models';
+import {type AuditLogListParams, type AuditLogParams, queryKeys, useApi} from '@pikazz/api';
+import type {AuditLogItem} from '@pikazz/models';
 
 const keys = queryKeys.adminAuditLogs;
 

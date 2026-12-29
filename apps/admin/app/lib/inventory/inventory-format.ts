@@ -6,8 +6,8 @@ import type {
   StockBalanceStatus,
   TemperatureClass,
   TransferStatus,
-} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 import {formatQty} from '../catalogue/insight-format';
 

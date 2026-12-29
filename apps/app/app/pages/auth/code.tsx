@@ -1,8 +1,8 @@
 import {useNavigate} from 'react-router';
 
-import {appConfig} from '@grov/models';
-import {AuthLayout, CodeStep, safeRedirect} from '@grov/shared';
-import {useSignInStore} from '@grov/store';
+import {appConfig} from '@pikazz/models';
+import {AuthLayout, CodeStep, safeRedirect} from '@pikazz/shared';
+import {useSignInStore} from '@pikazz/store';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/code';

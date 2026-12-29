@@ -18,7 +18,7 @@ export function FaqSection() {
           {' '}
           <details open>
             <summary>
-              When does Grov open?
+              When does Pikazz open?
               <span className="pm">
                 <svg className="icon">
                   <use href="#i-plus" />
@@ -27,7 +27,7 @@ export function FaqSection() {
             </summary>
             <p>
               We're getting ready now, city by city and area by area. We don't have a date to share
-              yet. Join the waitlist and we'll text you when Grov opens where you live.
+              yet. Join the waitlist and we'll text you when Pikazz opens where you live.
             </p>
           </details>{' '}
           <details>
@@ -40,8 +40,8 @@ export function FaqSection() {
               </span>
             </summary>
             <p>
-              No. A budget is optional. If you set one, Grov shows how your plan compares and never
-              stops you checking out.
+              No. A budget is optional. If you set one, Pikazz shows how your plan compares and
+              never stops you checking out.
             </p>
           </details>{' '}
           <details>
@@ -84,13 +84,13 @@ export function FaqSection() {
               </span>
             </summary>
             <p>
-              No. Your Food balance and savings goals are for buying food on Grov. Refunds land in
+              No. Your Food balance and savings goals are for buying food on Pikazz. Refunds land in
               your Food balance straight away, or back on your card if you prefer.
             </p>
           </details>{' '}
           <details>
             <summary>
-              Will Grov tell me what to eat?
+              Will Pikazz tell me what to eat?
               <span className="pm">
                 <svg className="icon">
                   <use href="#i-plus" />

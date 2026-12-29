@@ -1,5 +1,5 @@
 /**
- * Copies the Grov design tokens into @grov/ui.
+ * Copies the Pikazz design tokens into @pikazz/ui.
  *
  * Source of truth: ../requirements/design/system/tokens.json, compiled by
  * design/tools/gen_tailwind_css.py into tokens.css (CSS variables, light + dark)
@@ -11,7 +11,7 @@ import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const source = resolve(root, process.env.GROV_DESIGN_DIR ?? '../requirements/design/system');
+const source = resolve(root, process.env.PIKAZZ_DESIGN_DIR ?? '../requirements/design/system');
 const target = resolve(root, 'libs/ui/src/lib/styles');
 
 const banner = from =>
@@ -20,7 +20,7 @@ const banner = from =>
 const tokens = readFileSync(resolve(source, 'tokens.css'), 'utf8');
 writeFileSync(resolve(target, 'tokens.css'), banner('design/system/tokens.css') + tokens);
 
-// tailwind.css starts with `@import "tailwindcss";`; @grov/ui/styles.css imports Tailwind once itself.
+// tailwind.css starts with `@import "tailwindcss";`; @pikazz/ui/styles.css imports Tailwind once itself.
 const theme = readFileSync(resolve(source, 'tailwind.css'), 'utf8').replace(
   /^@import\s+["']tailwindcss["'];\s*$/m,
   ''

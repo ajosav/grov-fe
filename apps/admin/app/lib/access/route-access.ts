@@ -1,6 +1,6 @@
 import {useMatches} from 'react-router';
 
-import type {PermissionRequirement} from '@grov/shared';
+import type {PermissionRequirement} from '@pikazz/shared';
 
 /**
  * What a route module exports as `handle` to declare the permissions it needs:

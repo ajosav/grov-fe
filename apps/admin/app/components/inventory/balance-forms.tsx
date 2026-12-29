@@ -1,8 +1,8 @@
 import {useMemo, useState} from 'react';
 
-import {useProductBalances, useStatusMove, useWriteOff} from '@grov/hooks';
-import type {BatchBalance, StockBalanceStatus} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useProductBalances, useStatusMove, useWriteOff} from '@pikazz/hooks';
+import type {BatchBalance, StockBalanceStatus} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -19,7 +19,7 @@ import {
   SelectValue,
   Skeleton,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {pickEntryUnit} from '../../lib/catalogue/units';
 import {

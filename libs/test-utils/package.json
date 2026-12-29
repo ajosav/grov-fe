@@ -1,5 +1,5 @@
 {
-  "name": "@grov/test-utils",
+  "name": "@pikazz/test-utils",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,8 +8,8 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@grov/api": "workspace:*",
-    "@grov/models": "workspace:*",
-    "@grov/ui": "workspace:*"
+    "@pikazz/api": "workspace:*",
+    "@pikazz/models": "workspace:*",
+    "@pikazz/ui": "workspace:*"
   }
 }

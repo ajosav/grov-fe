@@ -1,6 +1,6 @@
 import {format} from 'date-fns';
 
-import type {AuditStats} from '@grov/models';
+import type {AuditStats} from '@pikazz/models';
 
 const number = (value: number) => value.toLocaleString('en-NG');
 

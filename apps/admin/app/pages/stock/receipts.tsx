@@ -13,9 +13,9 @@ import {
   useProducts,
   useStockOverview,
   useSuppliers,
-} from '@grov/hooks';
-import {appConfig, type CreateGrnBody, type LandedCostKind, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, type CreateGrnBody, type LandedCostKind, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   AmountInput,
@@ -34,7 +34,7 @@ import {
   Skeleton,
   StatRail,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {PageFrame, PageRail} from '../../components/common/page-frame';
 import {QuantityInput} from '../../components/common/quantity-input';

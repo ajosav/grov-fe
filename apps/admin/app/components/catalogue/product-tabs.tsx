@@ -3,11 +3,11 @@ import {useState} from 'react';
 import {zodResolver} from '@hookform/resolvers/zod';
 import {useForm} from 'react-hook-form';
 
-import {isApiError} from '@grov/api';
-import {useReplacePrepOptions, useReplaceSizes, useUpdateProduct} from '@grov/hooks';
-import {ErrorCode, PERMISSIONS, type Product} from '@grov/models';
-import {applyFieldErrors, errorMessage, usePermissions} from '@grov/shared';
-import {Badge, Card, toast} from '@grov/ui';
+import {isApiError} from '@pikazz/api';
+import {useReplacePrepOptions, useReplaceSizes, useUpdateProduct} from '@pikazz/hooks';
+import {ErrorCode, PERMISSIONS, type Product} from '@pikazz/models';
+import {applyFieldErrors, errorMessage, usePermissions} from '@pikazz/shared';
+import {Badge, Card, toast} from '@pikazz/ui';
 
 import {
   type AvailabilityChoice,

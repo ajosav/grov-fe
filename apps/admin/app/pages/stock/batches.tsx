@@ -8,9 +8,9 @@ import {
   useDebounce,
   useInventoryBatch,
   useInventoryBatches,
-} from '@grov/hooks';
-import {appConfig, type InventoryBatch, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, PageHeader} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, type InventoryBatch, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -30,7 +30,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   type BalanceProduct,

@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 
-import type {FoodPerformance} from '@grov/models';
+import type {FoodPerformance} from '@pikazz/models';
 import {
   BarList,
   Button,
@@ -21,7 +21,7 @@ import {
   StatStrip,
   TrendChart,
   type TrendPoint,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   formatBps,

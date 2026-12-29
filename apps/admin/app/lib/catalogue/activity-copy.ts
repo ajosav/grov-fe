@@ -1,5 +1,5 @@
-import type {ActivityItem} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+import type {ActivityItem} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 import {formatDay} from '../format/dates';
 import {formatQty} from './insight-format';

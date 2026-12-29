@@ -1,6 +1,6 @@
 import {Mail, MessageCircle, Smartphone} from 'lucide-react';
 
-import {Avatar, cn, EmptyState, Segmented, Tag} from '@grov/ui';
+import {Avatar, cn, EmptyState, Segmented, Tag} from '@pikazz/ui';
 
 import {filterInbox, type InboxView, otherOpen, useSupport} from './support-context';
 import {ago, dueLabel} from './support-format';

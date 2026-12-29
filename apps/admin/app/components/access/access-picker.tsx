@@ -2,9 +2,9 @@ import {useId, useState} from 'react';
 
 import {Search} from 'lucide-react';
 
-import {useMyStores, useRoles} from '@grov/hooks';
-import {errorMessage, usePermissions} from '@grov/shared';
-import {Alert, Badge, Checkbox, cn, Input, Skeleton, Switch} from '@grov/ui';
+import {useMyStores, useRoles} from '@pikazz/hooks';
+import {errorMessage, usePermissions} from '@pikazz/shared';
+import {Alert, Badge, Checkbox, cn, Input, Skeleton, Switch} from '@pikazz/ui';
 
 import {canGrantAllStores, canGrantRole} from '../../lib/access/grants';
 

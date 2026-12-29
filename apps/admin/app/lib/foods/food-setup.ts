@@ -1,4 +1,4 @@
-import type {FoodSeasonStatus, FoodSetupGap, FoodStatus} from '@grov/models';
+import type {FoodSeasonStatus, FoodSetupGap, FoodStatus} from '@pikazz/models';
 
 export interface FoodSetupFacts {
   status: FoodStatus;

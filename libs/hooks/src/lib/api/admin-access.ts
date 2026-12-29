@@ -1,6 +1,6 @@
 import {useInfiniteQuery, useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
+import {queryKeys, useApi} from '@pikazz/api';
 import type {
   AdminInviteStatus,
   CreateInviteBody,
@@ -9,7 +9,7 @@ import type {
   StaffStatus,
   UpdateRoleBody,
   UpdateStaffAccessBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 export function usePermissionCatalogue(enabled = true) {
   const api = useApi();

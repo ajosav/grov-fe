@@ -5,7 +5,7 @@ import {FileUp, X} from 'lucide-react';
 import {cn} from '../utils/cn';
 
 export interface FileUploadProps {
-  /** Called with the accepted files; the caller uploads them (POST /v1/files via @grov/hooks). */
+  /** Called with the accepted files; the caller uploads them (POST /v1/files via @pikazz/hooks). */
   onFiles: (files: File[]) => void;
   /** e.g. "image/png,image/jpeg,image/webp" or ".csv". */
   accept?: string;
@@ -22,7 +22,7 @@ export interface FileUploadProps {
 
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(bytes < 1024 * 1024 ? 2 : 1)} MB`;
 
-/** Drop zone + file picker. Presentation only: no upload logic in @grov/ui. */
+/** Drop zone + file picker. Presentation only: no upload logic in @pikazz/ui. */
 export function FileUpload({
   onFiles,
   accept,

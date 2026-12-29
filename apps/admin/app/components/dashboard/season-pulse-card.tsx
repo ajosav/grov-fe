@@ -1,7 +1,7 @@
 import {ArrowRight, CalendarMinus, CalendarPlus, Leaf, LineChart, Sprout} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {Badge, Button, cn, Panel, Skeleton} from '@grov/ui';
+import {Badge, Button, cn, Panel, Skeleton} from '@pikazz/ui';
 
 import {MONTH_LABELS, MONTH_NAMES, type SeasonSummary} from '../../lib/dashboard/season';
 import {paths} from '../../paths';

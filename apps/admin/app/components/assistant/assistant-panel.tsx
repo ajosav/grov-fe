@@ -16,10 +16,10 @@ import {
   X,
 } from 'lucide-react';
 
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {useAssistantHintStore} from '@grov/store';
-import {Button, cn, Input} from '@grov/ui';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {useAssistantHintStore} from '@pikazz/store';
+import {Button, cn, Input} from '@pikazz/ui';
 
 import {greetingFor} from '../../lib/dashboard/greeting';
 import {useSupport} from '../support';

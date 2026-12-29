@@ -15,7 +15,7 @@ export function GetSection() {
         {' '}
         <div className="bb">
           <div className="bb-face">
-            <small>On Grov</small>
+            <small>On Pikazz</small>
             <b>Market sorted.</b>
             <span>Plan the month in minutes</span>
           </div>
@@ -62,7 +62,7 @@ export function GetSection() {
         </div>{' '}
         <h2 id="apps-title">
           <SplitWords mode="apps">
-            Grov is coming to <span className="hl">Android and iPhone.</span>
+            Pikazz is coming to <span className="hl">Android and iPhone.</span>
           </SplitWords>
         </h2>{' '}
         <p className="lead">

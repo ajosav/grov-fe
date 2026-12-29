@@ -13,7 +13,7 @@ import {
   type FoodPortfolioParams,
   queryKeys,
   useApi,
-} from '@grov/api';
+} from '@pikazz/api';
 import type {
   CheckFoodAllergensBody,
   CreateFoodBody,
@@ -22,7 +22,7 @@ import type {
   ReplaceFoodUnitsBody,
   SetFoodAvailabilityBody,
   UpdateFoodBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 /** Foods, newest first, searchable in any language (cursor-paginated). Retired foods are left to the caller. */
 export function useFoods(filters: FoodListParams = {}, options: {enabled?: boolean} = {}) {

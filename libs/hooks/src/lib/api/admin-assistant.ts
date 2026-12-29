@@ -6,8 +6,8 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
-import type {AssistantUsageDetailsQuery, AssistantUsageListQuery} from '@grov/models';
+import {queryKeys, useApi} from '@pikazz/api';
+import type {AssistantUsageDetailsQuery, AssistantUsageListQuery} from '@pikazz/models';
 
 export function useAdminAiUsage(params: AssistantUsageListQuery) {
   const {adminAssistant} = useApi();

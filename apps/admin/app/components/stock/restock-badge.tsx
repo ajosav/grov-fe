@@ -1,5 +1,5 @@
-import type {RestockStatus, StockOverviewRow} from '@grov/models';
-import {Badge, cn, Tooltip} from '@grov/ui';
+import type {RestockStatus, StockOverviewRow} from '@pikazz/models';
+import {Badge, cn, Tooltip} from '@pikazz/ui';
 
 import {formatCover, LOW_STOCK_HINT, RESTOCK_STATUS} from '../../lib/stock/stock-format';
 

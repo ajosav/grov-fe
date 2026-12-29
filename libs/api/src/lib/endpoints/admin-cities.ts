@@ -1,4 +1,4 @@
-import type {AdminCity, CreateCityBody, UpdateCityBody} from '@grov/models';
+import type {AdminCity, CreateCityBody, UpdateCityBody} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

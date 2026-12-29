@@ -4,10 +4,10 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {useForm} from 'react-hook-form';
 import {Link, useNavigate} from 'react-router';
 
-import {isApiError} from '@grov/api';
-import {useAcceptInvite, useClientConfig} from '@grov/hooks';
-import {appConfig, type InviteCheck} from '@grov/models';
-import {applyFieldErrors, errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useAcceptInvite, useClientConfig} from '@pikazz/hooks';
+import {appConfig, type InviteCheck} from '@pikazz/models';
+import {applyFieldErrors, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -17,7 +17,7 @@ import {
   PasswordInput,
   PhoneInput,
   toE164Nigeria,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import {inviteSchemaFor, type InviteValues, type Mode} from './accept-invite.schema';

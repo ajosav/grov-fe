@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
-import {useUpdateStaffAccess} from '@grov/hooks';
-import type {StaffMember} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useUpdateStaffAccess} from '@pikazz/hooks';
+import type {StaffMember} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {AccessPicker, type AccessValue} from './access-picker';
 

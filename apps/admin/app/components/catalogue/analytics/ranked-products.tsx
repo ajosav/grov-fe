@@ -1,7 +1,7 @@
 import {Link} from 'react-router';
 
-import type {CatalogueAnalytics} from '@grov/models';
-import {BarList, formatNaira} from '@grov/ui';
+import type {CatalogueAnalytics} from '@pikazz/models';
+import {BarList, formatNaira} from '@pikazz/ui';
 
 import {formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {productPath} from '../../../paths';

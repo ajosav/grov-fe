@@ -1,9 +1,9 @@
 import {Package, Plus} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useFileUrls} from '@grov/hooks';
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
+import {useFileUrls} from '@pikazz/hooks';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
 import {
   Badge,
   Button,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatBps, formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {paths, productPath} from '../../../paths';

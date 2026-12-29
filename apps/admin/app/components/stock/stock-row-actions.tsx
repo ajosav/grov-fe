@@ -10,8 +10,8 @@ import {
 } from 'lucide-react';
 import {useNavigate} from 'react-router';
 
-import {PERMISSIONS, type StockOverviewRow} from '@grov/models';
-import {usePermissions} from '@grov/shared';
+import {PERMISSIONS, type StockOverviewRow} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
 import {
   Button,
   DropdownMenu,
@@ -19,7 +19,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {paths, productPath} from '../../paths';
 

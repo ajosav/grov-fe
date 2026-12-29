@@ -1,8 +1,8 @@
 import type {UseFormReturn} from 'react-hook-form';
 import {Link} from 'react-router';
 
-import type {Food} from '@grov/models';
-import {Alert} from '@grov/ui';
+import type {Food} from '@pikazz/models';
+import {Alert} from '@pikazz/ui';
 
 import type {AvailabilityChoice, DetailsValues} from '../../../lib/catalogue/product-details';
 import {paths} from '../../../paths';

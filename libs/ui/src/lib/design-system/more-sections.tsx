@@ -175,7 +175,7 @@ const DemoLink: BottomNavLink = ({to, className, children, ...rest}) => {
   );
 };
 
-export function GrovSection() {
+export function PikazzSection() {
   const [qty, setQty] = useState(4.5);
   const [unit, setUnit] = useState('kg');
   const [period, setPeriod] = useState<'week' | 'month'>('month');

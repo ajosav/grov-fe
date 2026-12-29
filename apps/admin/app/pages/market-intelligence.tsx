@@ -1,5 +1,5 @@
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {PageHeader} from '@grov/shared';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
 
 import {ScopeControls} from '../components/common/scope-controls';
 import {useReportScope} from '../components/common/use-report-scope';

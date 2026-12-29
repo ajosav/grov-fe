@@ -2,9 +2,9 @@ import {type ReactNode, useState} from 'react';
 
 import {Search} from 'lucide-react';
 
-import {useDebounce, useProducts, usePutListing} from '@grov/hooks';
-import type {ProductSummary} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useDebounce, useProducts, usePutListing} from '@pikazz/hooks';
+import type {ProductSummary} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -17,7 +17,7 @@ import {
   Input,
   Skeleton,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 export interface AddListingsDialogProps {
   storeId: string;

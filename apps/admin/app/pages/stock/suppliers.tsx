@@ -9,9 +9,9 @@ import {
   useDebounce,
   useSuppliers,
   useUpdateSupplier,
-} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type Supplier} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type Supplier} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -37,7 +37,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ListSection} from '../../components/inventory/list-section';
 import type {AdminRouteHandle} from '../../lib/access/route-access';

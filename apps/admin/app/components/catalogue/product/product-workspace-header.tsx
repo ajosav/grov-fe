@@ -14,9 +14,9 @@ import {
 } from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useUpdateProduct} from '@grov/hooks';
-import type {Product, ProductPricing, ProductStock} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useUpdateProduct} from '@pikazz/hooks';
+import type {Product, ProductPricing, ProductStock} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Badge,
   Button,
@@ -27,7 +27,7 @@ import {
   DropdownMenuTrigger,
   formatNaira,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatQty} from '../../../lib/catalogue/insight-format';
 import {formatMoment} from '../../../lib/format/dates';

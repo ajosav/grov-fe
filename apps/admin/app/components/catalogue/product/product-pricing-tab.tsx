@@ -2,9 +2,9 @@ import {useState} from 'react';
 
 import {Pencil} from 'lucide-react';
 
-import {useProductPricing} from '@grov/hooks';
-import type {SizePricing} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useProductPricing} from '@pikazz/hooks';
+import type {SizePricing} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -25,7 +25,7 @@ import {
   TableHeader,
   TableRow,
   TrendChart,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatBps, formatChange, formatNairaCompact} from '../../../lib/catalogue/insight-format';
 import {formatDay, formatMoment} from '../../../lib/format/dates';

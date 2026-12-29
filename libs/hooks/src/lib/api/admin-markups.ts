@@ -1,7 +1,7 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {type MarkupScopeInput, queryKeys, useApi} from '@grov/api';
-import type {PriceMarkupValue} from '@grov/models';
+import {type MarkupScopeInput, queryKeys, useApi} from '@pikazz/api';
+import type {PriceMarkupValue} from '@pikazz/models';
 
 /** The active store's markups in force, one per scope. Switching store refreshes them. */
 export function useStoreMarkups() {

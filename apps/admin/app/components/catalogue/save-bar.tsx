@@ -1,4 +1,4 @@
-import {Alert, Button} from '@grov/ui';
+import {Alert, Button} from '@pikazz/ui';
 
 export interface SaveBarProps {
   dirty: boolean;

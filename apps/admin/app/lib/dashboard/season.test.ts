@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {FoodSeasonEntry} from '@grov/models';
+import type {FoodSeasonEntry} from '@pikazz/models';
 
 import {foodSeason, lagosMonth, seasonSentence, seasonWindow, summariseSeason} from './season';
 

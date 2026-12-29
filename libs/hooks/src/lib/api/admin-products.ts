@@ -1,6 +1,6 @@
 import {useInfiniteQuery, useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
+import {queryKeys, useApi} from '@pikazz/api';
 import type {
   CreateProductBody,
   Product,
@@ -8,7 +8,7 @@ import type {
   ReplacePrepOptionsBody,
   ReplaceSizesBody,
   UpdateProductBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 export interface ProductFilters {
   categoryId?: string;

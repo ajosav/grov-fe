@@ -1,7 +1,7 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
-import type {Category, CreateCategoryBody, UpdateCategoryBody} from '@grov/models';
+import {queryKeys, useApi} from '@pikazz/api';
+import type {Category, CreateCategoryBody, UpdateCategoryBody} from '@pikazz/models';
 
 /** All categories, inactive ones too. Small and rarely changing, so a longer stale time. */
 export function useCategories() {

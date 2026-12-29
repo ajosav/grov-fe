@@ -31,7 +31,7 @@ export function HeroSection() {
             </span>{' '}
           </h1>{' '}
           <p className="lead fade" style={{animationDelay: '.45s'}}>
-            Grov turns your food budget into a plan for everyone you feed, locks the prices, and
+            Pikazz turns your food budget into a plan for everyone you feed, locks the prices, and
             brings it to you in up to four drops. For busy families and for students sharing a flat.
           </p>{' '}
           <Waitlist variant="hero" />{' '}
@@ -820,7 +820,7 @@ export function HeroSection() {
             {' '}
             <span className="callout r c1 show" data-scene="home">
               <i className="n">1</i>
-              <b>Food balance</b>Put aside for food. It spends on Grov only.
+              <b>Food balance</b>Put aside for food. It spends on Pikazz only.
             </span>{' '}
             <span className="callout r c2 show" data-scene="home">
               <i className="n">2</i>

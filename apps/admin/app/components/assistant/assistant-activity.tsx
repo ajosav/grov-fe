@@ -2,7 +2,7 @@ import {useEffect, useId, useState} from 'react';
 
 import {BarChart3, BookOpen, ChevronRight, ExternalLink, Search} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 import {
   type AssistantActivity as Activity,

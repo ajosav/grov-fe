@@ -1,6 +1,6 @@
 import {Check} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 export interface ProductStepperProps {
   steps: readonly string[];

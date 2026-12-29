@@ -1,7 +1,7 @@
-import {useCatalogueAnalytics, useOrderStats, useStockSummary} from '@grov/hooks';
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {formatNaira, Sparkline} from '@grov/ui';
+import {useCatalogueAnalytics, useOrderStats, useStockSummary} from '@pikazz/hooks';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {formatNaira, Sparkline} from '@pikazz/ui';
 
 import {formatBps, formatCount} from '../../lib/catalogue/insight-format';
 import {MetricCard} from '../analytics/metric-card';

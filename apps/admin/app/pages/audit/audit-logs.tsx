@@ -10,10 +10,10 @@ import {
   useAuditStats,
   useDebounce,
   useExportAuditLogs,
-} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
-import {Alert, Button, ColumnChart, Panel, PeriodPicker, Skeleton, toast} from '@grov/ui';
+} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
+import {Alert, Button, ColumnChart, Panel, PeriodPicker, Skeleton, toast} from '@pikazz/ui';
 
 import {AuditDetailDialog} from '../../components/audit/audit-detail-dialog';
 import {AuditFilterBar} from '../../components/audit/audit-filter-bar';

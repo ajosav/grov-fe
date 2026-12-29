@@ -11,8 +11,8 @@ export function CitiesSection() {
             Your city, <span className="hl">your market.</span>
           </h2>{' '}
           <p className="lead">
-            Grov opens city by city. Each one gets its own suppliers, price lists, hubs and delivery
-            partners, so the prices you see come from markets near you.
+            Pikazz opens city by city. Each one gets its own suppliers, price lists, hubs and
+            delivery partners, so the prices you see come from markets near you.
           </p>{' '}
         </div>{' '}
         <div className="cities2 stg">
@@ -275,7 +275,9 @@ export function CitiesSection() {
             </div>
             <div className="cty-txt">
               <h3>Your city?</h3>
-              <p>Tell us where you are when you join. It helps us decide where Grov opens next.</p>
+              <p>
+                Tell us where you are when you join. It helps us decide where Pikazz opens next.
+              </p>
               <span className="chip c-chg">
                 <svg className="icon">
                   <use href="#i-plus" />
@@ -285,7 +287,7 @@ export function CitiesSection() {
             </div>
           </a>{' '}
         </div>{' '}
-        <ul className="every stg" aria-label="What every Grov city gets">
+        <ul className="every stg" aria-label="What every Pikazz city gets">
           {' '}
           <li>
             <span className="well t-flame">
@@ -294,7 +296,7 @@ export function CitiesSection() {
               </svg>
             </span>
             <span>
-              <b>Local suppliers</b>Checked before they sell on Grov
+              <b>Local suppliers</b>Checked before they sell on Pikazz
             </span>
           </li>{' '}
           <li>

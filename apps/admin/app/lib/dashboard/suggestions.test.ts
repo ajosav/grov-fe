@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {CatalogueAnalytics, CatalogueRow} from '@grov/models';
+import type {CatalogueAnalytics, CatalogueRow} from '@pikazz/models';
 
 import {buildSuggestions} from './suggestions';
 

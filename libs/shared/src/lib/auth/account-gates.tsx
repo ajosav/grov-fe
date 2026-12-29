@@ -12,9 +12,9 @@ import {
   useMe,
   useResendEmailCode,
   useVerifyEmail,
-} from '@grov/hooks';
-import {Gate, type OtpChallengeSummary} from '@grov/models';
-import {Alert, Button, Field, OtpInput, PhoneInput, toast, toE164Nigeria} from '@grov/ui';
+} from '@pikazz/hooks';
+import {Gate, type OtpChallengeSummary} from '@pikazz/models';
+import {Alert, Button, Field, OtpInput, PhoneInput, toast, toE164Nigeria} from '@pikazz/ui';
 
 import {errorMessage} from '../errors';
 

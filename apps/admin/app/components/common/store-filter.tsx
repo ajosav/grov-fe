@@ -1,7 +1,7 @@
 import {Store} from 'lucide-react';
 
-import type {AdminStoreOption} from '@grov/models';
-import {cn, Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@grov/ui';
+import type {AdminStoreOption} from '@pikazz/models';
+import {cn, Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from '@pikazz/ui';
 
 const ALL = 'all';
 

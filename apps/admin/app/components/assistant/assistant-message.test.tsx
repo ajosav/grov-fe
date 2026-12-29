@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import type {AssistantMessage} from './assistant-context';
 import {AssistantMessageItem} from './assistant-message';
 
-vi.mock('@grov/shared', () => ({usePermissions: () => ({access: null})}));
+vi.mock('@pikazz/shared', () => ({usePermissions: () => ({access: null})}));
 
 const action = {
   actionId: '00000000-0000-4000-8000-000000000001',

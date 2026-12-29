@@ -11,7 +11,7 @@ import {
 import {createPortal} from 'react-dom';
 import {NavLink} from 'react-router';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 /*
  * Layout (the Cloudflare R2 bucket page, measured at 1×):

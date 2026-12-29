@@ -1,7 +1,7 @@
 import {BarChart3, Eye, MoreHorizontal, Pencil, Tag} from 'lucide-react';
 import {useNavigate} from 'react-router';
 
-import type {CatalogueRow} from '@grov/models';
+import type {CatalogueRow} from '@pikazz/models';
 import {
   Button,
   DropdownMenu,
@@ -9,7 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {productPath} from '../../../paths';
 import type {CatalogueLayoutProps} from './products-cells';

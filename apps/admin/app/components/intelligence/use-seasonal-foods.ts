@@ -1,6 +1,6 @@
 import {useMemo} from 'react';
 
-import {useFoodSeasonSummary} from '@grov/hooks';
+import {useFoodSeasonSummary} from '@pikazz/hooks';
 
 import {lagosMonth, summariseSeason} from '../../lib/dashboard/season';
 

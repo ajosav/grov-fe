@@ -1,6 +1,6 @@
 import {type Control, Controller} from 'react-hook-form';
 
-import {Card, Switch} from '@grov/ui';
+import {Card, Switch} from '@pikazz/ui';
 
 import type {NewStoreValues} from '../../../lib/stores/new-store';
 

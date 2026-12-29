@@ -21,8 +21,8 @@ import {
 } from 'terra-draw';
 import {TerraDrawMapLibreGLAdapter} from 'terra-draw-maplibre-gl-adapter';
 
-import {appConfig, type GeoJsonMultiPolygon, type Pin} from '@grov/models';
-import {cn, useTheme} from '@grov/ui';
+import {appConfig, type GeoJsonMultiPolygon, type Pin} from '@pikazz/models';
+import {cn, useTheme} from '@pikazz/ui';
 
 import {boundsOf, type Position, roundPin} from '../../lib/stores/geo';
 

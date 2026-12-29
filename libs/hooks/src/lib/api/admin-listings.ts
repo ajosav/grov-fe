@@ -1,7 +1,7 @@
 import {useInfiniteQuery, useMutation, useQueryClient} from '@tanstack/react-query';
 
-import {type ListingStateFilter, queryKeys, useApi} from '@grov/api';
-import type {PutListingBody} from '@grov/models';
+import {type ListingStateFilter, queryKeys, useApi} from '@pikazz/api';
+import type {PutListingBody} from '@pikazz/models';
 
 export interface ListingFilters {
   state?: ListingStateFilter;

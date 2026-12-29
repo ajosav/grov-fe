@@ -1,7 +1,7 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
-import type {AdminCity, CreateCityBody, UpdateCityBody} from '@grov/models';
+import {queryKeys, useApi} from '@pikazz/api';
+import type {AdminCity, CreateCityBody, UpdateCityBody} from '@pikazz/models';
 
 /** Every city, with its delivery defaults. Few rows and rarely changed. */
 export function useCities(enabled = true) {

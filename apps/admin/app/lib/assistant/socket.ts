@@ -2,7 +2,7 @@ import type {
   AssistantSessionSnapshot,
   AssistantSocketTicket,
   AssistantStreamEvent,
-} from '@grov/models';
+} from '@pikazz/models';
 
 type Submission =
   | {type: 'turn.submit'; clientMessageId: string; text: string}

@@ -10,7 +10,7 @@ import type {
   StaffStatus,
   UpdateRoleBody,
   UpdateStaffAccessBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

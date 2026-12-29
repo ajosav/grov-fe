@@ -190,12 +190,12 @@
 @utility shadow-glass { box-shadow: var(--shadow-glass); }
 @utility shadow-flame { box-shadow: var(--shadow-flame); }
 @utility focus-ring { &:focus-visible { outline: 2px solid var(--ring-color, var(--focus)); outline-offset: 2px; } }
-@keyframes grov-fade { from { opacity: 0 } to { opacity: 1 } }
-@keyframes grov-sheet { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
-@keyframes grov-pop { from { transform: translateY(4px) scale(.98); opacity: 0 } to { transform: none; opacity: 1 } }
-@utility anim-fade { &[data-state="open"], &[data-state="visible"] { animation: grov-fade var(--duration-sheet-in) var(--ease-emphasized) both } &[data-state="closed"], &[data-state="hidden"] { animation: grov-fade var(--duration-sheet-out) ease-in reverse both } }
-@utility anim-sheet { &[data-state="open"] { animation: grov-sheet var(--duration-sheet-in) var(--ease-emphasized) both } &[data-state="closed"] { animation: grov-sheet var(--duration-sheet-out) ease-in reverse both } }
-@utility anim-pop { &[data-state="open"], &[data-state="delayed-open"], &[data-state="instant-open"] { animation: grov-pop var(--duration-state) var(--ease-emphasized) both } &[data-state="closed"] { animation: grov-pop var(--duration-press) ease-in reverse both } }
+@keyframes pikazz-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pikazz-sheet { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pikazz-pop { from { transform: translateY(4px) scale(.98); opacity: 0 } to { transform: none; opacity: 1 } }
+@utility anim-fade { &[data-state="open"], &[data-state="visible"] { animation: pikazz-fade var(--duration-sheet-in) var(--ease-emphasized) both } &[data-state="closed"], &[data-state="hidden"] { animation: pikazz-fade var(--duration-sheet-out) ease-in reverse both } }
+@utility anim-sheet { &[data-state="open"] { animation: pikazz-sheet var(--duration-sheet-in) var(--ease-emphasized) both } &[data-state="closed"] { animation: pikazz-sheet var(--duration-sheet-out) ease-in reverse both } }
+@utility anim-pop { &[data-state="open"], &[data-state="delayed-open"], &[data-state="instant-open"] { animation: pikazz-pop var(--duration-state) var(--ease-emphasized) both } &[data-state="closed"] { animation: pikazz-pop var(--duration-press) ease-in reverse both } }
 @utility ease-emphasized { transition-timing-function: var(--ease-emphasized); }
 
 @layer base {

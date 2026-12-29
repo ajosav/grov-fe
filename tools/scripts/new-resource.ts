@@ -1,7 +1,7 @@
 /**
  * Scaffolds a data resource the way references/data.md describes: endpoint
- * functions in @grov/api, query keys, query/mutation hooks in @grov/hooks and the
- * type alias in @grov/models. Never hand-roll this wiring.
+ * functions in @pikazz/api, query keys, query/mutation hooks in @pikazz/hooks and the
+ * type alias in @pikazz/models. Never hand-roll this wiring.
  *
  *   yarn gen:resource orders --entity Order            # /v1/orders
  *   yarn gen:resource price-markups --entity PriceMarkup --admin   # /v1/admin/price-markups
@@ -59,7 +59,7 @@ function insert(file: string, marker: string, text: string): void {
 
 writeFileSync(
   endpointFile,
-  `import type {${entity}} from '@grov/models';
+  `import type {${entity}} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 
@@ -79,7 +79,7 @@ writeFileSync(
   hooksFile,
   `import {useInfiniteQuery, useQuery} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
+import {queryKeys, useApi} from '@pikazz/api';
 
 /** Cursor-paginated list (references/data.md → Rules). */
 export function use${pascal}() {

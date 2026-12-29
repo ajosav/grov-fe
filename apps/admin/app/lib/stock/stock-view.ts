@@ -1,5 +1,5 @@
-import type {StockSort, StockView} from '@grov/api';
-import {STOCK_SORTS, STOCK_VIEWS} from '@grov/api';
+import type {StockSort, StockView} from '@pikazz/api';
+import {STOCK_SORTS, STOCK_VIEWS} from '@pikazz/api';
 
 export const STOCK_PAGE_SIZES = [10, 25, 50] as const;
 

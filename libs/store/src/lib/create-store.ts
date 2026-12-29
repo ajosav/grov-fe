@@ -1,7 +1,7 @@
 import {create, type StateCreator} from 'zustand';
 import {createJSONStorage, persist} from 'zustand/middleware';
 
-import {appConfig} from '@grov/models';
+import {appConfig} from '@pikazz/models';
 
 export interface CreateStoreOptions<T> {
   /**
@@ -13,7 +13,7 @@ export interface CreateStoreOptions<T> {
 
 /**
  * Zustand store for client-only UI state. Server data belongs in TanStack Query
- * (`@grov/hooks`), never copied into a store.
+ * (`@pikazz/hooks`), never copied into a store.
  */
 export function createStore<T extends object>(
   initializer: StateCreator<T, [], []>,

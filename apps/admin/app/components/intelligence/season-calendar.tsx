@@ -2,7 +2,7 @@ import {useState} from 'react';
 
 import {Search} from 'lucide-react';
 
-import {cn, Input, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@grov/ui';
+import {cn, Input, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@pikazz/ui';
 
 import {type FoodSeason, MONTH_LABELS} from '../../lib/dashboard/season';
 import {SeasonBadge} from './season-badge';

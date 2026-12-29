@@ -1,7 +1,7 @@
 import {useSearchParams} from 'react-router';
 
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
 
 import type {ReportScope} from '../common/use-report-scope';
 import {ComingSoonCard} from './coming-soon-card';

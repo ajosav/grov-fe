@@ -23,7 +23,7 @@ import type {
   StockState,
   Unit,
   UpdateFoodBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 import type {AnalyticsPeriodParams} from './admin-product-analytics';

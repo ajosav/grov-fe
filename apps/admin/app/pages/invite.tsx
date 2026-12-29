@@ -1,9 +1,9 @@
 import {useSearchParams} from 'react-router';
 
-import {useInviteCheck} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {AuthLayout, errorMessage} from '@grov/shared';
-import {Skeleton} from '@grov/ui';
+import {useInviteCheck} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {AuthLayout, errorMessage} from '@pikazz/shared';
+import {Skeleton} from '@pikazz/ui';
 
 import {InviteAcceptForm} from '../components/invite/invite-accept-form';
 import {InviteLinkProblem} from '../components/invite/invite-link-problem';

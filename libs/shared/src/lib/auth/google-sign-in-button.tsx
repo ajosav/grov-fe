@@ -1,8 +1,8 @@
 import {GoogleLogin} from '@react-oauth/google';
 
-import {useGoogleSignIn, useProviderNonce} from '@grov/hooks';
-import {appConfig, type Audience, type AuthResponse} from '@grov/models';
-import {Skeleton, toast, useTheme} from '@grov/ui';
+import {useGoogleSignIn, useProviderNonce} from '@pikazz/hooks';
+import {appConfig, type Audience, type AuthResponse} from '@pikazz/models';
+import {Skeleton, toast, useTheme} from '@pikazz/ui';
 
 export interface GoogleSignInButtonProps {
   audience: Audience;

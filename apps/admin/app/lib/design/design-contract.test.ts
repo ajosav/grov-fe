@@ -69,7 +69,7 @@ describe('admin design contract', () => {
     const defined = new Set([...uiStyles.matchAll(/--([\w-]+):/g)].map(m => m[1]));
     const overridden = new Set([...adminCss.matchAll(/--([\w-]+):/g)].map(m => m[1]));
     const unknown = [...overridden].filter(name => !defined.has(name));
-    expect(unknown, 'renamed or removed in @grov/ui: update apps/admin/app/app.css').toEqual([]);
+    expect(unknown, 'renamed or removed in @pikazz/ui: update apps/admin/app/app.css').toEqual([]);
   });
 
   it('keeps the brand fonts (only sizes and weights change)', () => {

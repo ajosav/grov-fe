@@ -1,8 +1,8 @@
 import {screen, waitFor} from '@testing-library/react';
 
-import type {Api} from '@grov/api';
-import {PERMISSIONS} from '@grov/models';
-import {adminMeFixture, meFixture, renderRoutes} from '@grov/test-utils';
+import type {Api} from '@pikazz/api';
+import {PERMISSIONS} from '@pikazz/models';
+import {adminMeFixture, meFixture, renderRoutes} from '@pikazz/test-utils';
 
 import {Can, hasPermissions} from './access';
 import {RequireAuth} from './guards';

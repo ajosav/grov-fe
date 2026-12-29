@@ -3,7 +3,7 @@ import {type HTMLAttributes} from 'react';
 import {cn} from '../utils/cn';
 
 /**
- * Grov surfaces (design system "Glass", DS11): a glass card on the warm wash,
+ * Pikazz surfaces (design system "Glass", DS11): a glass card on the warm wash,
  * and at most one hero panel per screen. Blur drops automatically for reduced
  * transparency, or when `.lowend` is on <html> (DS16: low-end Android).
  */

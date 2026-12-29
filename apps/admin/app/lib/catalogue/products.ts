@@ -1,4 +1,10 @@
-import type {PrepOptionInput, PrepPriceMode, Product, SizeInput, SizeSellMode} from '@grov/models';
+import type {
+  PrepOptionInput,
+  PrepPriceMode,
+  Product,
+  SizeInput,
+  SizeSellMode,
+} from '@pikazz/models';
 
 /** grov-be's cap on a product's photos (product.schemas.ts). */
 export const MAX_PRODUCT_IMAGES = 6;

@@ -12,17 +12,17 @@ import tseslint from 'typescript-eslint';
  * tags (see each project.json):
  *
  *   type:app     → may use every lib, never another app
- *   type:feature → @grov/shared            (ui, hooks, api, store, models)
- *   type:data    → @grov/api, hooks, store (models, and api for hooks)
- *   type:ui      → @grov/ui                (models only)
- *   type:util    → @grov/models            (nothing)
+ *   type:feature → @pikazz/shared            (ui, hooks, api, store, models)
+ *   type:data    → @pikazz/api, hooks, store (models, and api for hooks)
+ *   type:ui      → @pikazz/ui                (models only)
+ *   type:util    → @pikazz/models            (nothing)
  */
 /** Tokens only (styling.md): Tailwind palette shades and bare white/black. Token names such as `sky-tint` are allowed. */
 const PALETTE_COLOURS = {
   selector:
     'Literal[value=/\\b(bg|text|border|ring|fill|stroke|from|to|via|outline|divide|placeholder)-((gray|slate|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\\d{2,3}|white|black)\\b/]',
   message:
-    'Use Grov tokens (bg-surface, text-ink, border-line, bg-primary, text-danger …), not Tailwind palette colours. See references/styling.md.',
+    'Use Pikazz tokens (bg-surface, text-ink, border-line, bg-primary, text-danger …), not Tailwind palette colours. See references/styling.md.',
 };
 
 /** Named exports only (code-style.md). Route modules and config files are the exception. */
@@ -53,7 +53,7 @@ const BANNED_PACKAGES = [
     message: 'No client-side "encryption" of user data (references/security.md).',
   },
   {name: 'lodash', message: 'Use the platform (Array, Object, Intl) or a small local function.'},
-  {name: 'classnames', message: 'Use cn() from @grov/ui.'},
+  {name: 'classnames', message: 'Use cn() from @pikazz/ui.'},
   {name: 'react-router-dom', message: 'Import from react-router (v7).'},
 ];
 const BANNED_PATTERNS = [

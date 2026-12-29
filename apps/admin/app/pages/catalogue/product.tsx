@@ -3,7 +3,7 @@ import {type ReactNode, useCallback} from 'react';
 import {ArrowLeft, Package} from 'lucide-react';
 import {Link, useParams, useSearchParams} from 'react-router';
 
-import {isApiError} from '@grov/api';
+import {isApiError} from '@pikazz/api';
 import {
   useCategories,
   useFileUrls,
@@ -11,10 +11,10 @@ import {
   useProduct,
   useProductPricing,
   useProductStock,
-} from '@grov/hooks';
-import {appConfig, ErrorCode, PERMISSIONS, type Product} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
-import {Alert, Button, Card, EmptyState, Skeleton, Tabs, TabsContent} from '@grov/ui';
+} from '@pikazz/hooks';
+import {appConfig, ErrorCode, PERMISSIONS, type Product} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
+import {Alert, Button, Card, EmptyState, Skeleton, Tabs, TabsContent} from '@pikazz/ui';
 
 import {useDetailsEditor, useSizesPrepEditor} from '../../components/catalogue/product-tabs';
 import {ProductAnalyticsTab} from '../../components/catalogue/product/product-analytics-tab';

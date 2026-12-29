@@ -19,9 +19,9 @@ export function SiteFooter() {
           <div className="foot-meta">
             {' '}
             <img
-              src="/brand/grov-wordmark-reverse.svg"
-              alt="Grov"
-              width="82"
+              src="/brand/pikazz-wordmark-reverse.svg"
+              alt="Pikazz"
+              width="103"
               height="40"
               style={{height: '40px', width: 'auto'}}
             />{' '}
@@ -48,7 +48,7 @@ export function SiteFooter() {
         <div className="credits">
           {' '}
           <p>
-            © 2026 Grov · Made in Nigeria · Plans, prices and names on this page are samples for
+            © 2026 Pikazz · Made in Nigeria · Plans, prices and names on this page are samples for
             illustration.
           </p>{' '}
           <p>Photos from Wikimedia Commons, CC BY-SA 4.0:</p>{' '}

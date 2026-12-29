@@ -1,8 +1,8 @@
 import {ArrowRight, Boxes} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useMyStores, useStockSummary} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useMyStores, useStockSummary} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Button,
   cn,
@@ -12,7 +12,7 @@ import {
   type Segment,
   SegmentBar,
   Skeleton,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatCount} from '../../lib/catalogue/insight-format';
 import {paths} from '../../paths';

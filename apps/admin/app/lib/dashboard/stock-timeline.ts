@@ -1,4 +1,4 @@
-import type {CatalogueRow} from '@grov/models';
+import type {CatalogueRow} from '@pikazz/models';
 
 export type CoverStatus = 'OUT' | 'ORDER_NOW' | 'SOON' | 'OK';
 

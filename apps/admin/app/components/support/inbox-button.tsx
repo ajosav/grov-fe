@@ -2,7 +2,7 @@ import {useState} from 'react';
 
 import {Inbox} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 import {useSupport} from './support-context';
 

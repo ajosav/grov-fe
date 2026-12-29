@@ -1,7 +1,7 @@
 import {Link} from 'react-router';
 
-import type {CatalogueRow, StockState} from '@grov/models';
-import {Badge, cn, formatNaira, Tooltip} from '@grov/ui';
+import type {CatalogueRow, StockState} from '@pikazz/models';
+import {Badge, cn, formatNaira, Tooltip} from '@pikazz/ui';
 
 import {formatChange} from '../../../lib/catalogue/insight-format';
 import {productPath} from '../../../paths';

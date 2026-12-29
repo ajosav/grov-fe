@@ -1,4 +1,4 @@
-import {appConfig, PERMISSIONS} from '@grov/models';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
 
 import {ComingSoon} from '../../components/common/coming-soon';
 import type {AdminRouteHandle} from '../../lib/access/route-access';

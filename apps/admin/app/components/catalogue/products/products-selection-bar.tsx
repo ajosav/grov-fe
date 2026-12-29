@@ -1,6 +1,6 @@
 import {Download, Eye, EyeOff, X} from 'lucide-react';
 
-import {Button, Checkbox, cn, Label} from '@grov/ui';
+import {Button, Checkbox, cn, Label} from '@pikazz/ui';
 
 export interface ProductsSelectionBarProps {
   /** Products selected on this page. */

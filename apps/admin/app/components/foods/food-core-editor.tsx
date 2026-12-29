@@ -12,9 +12,9 @@ import {
   useFoods,
   useFoodUnits,
   useUpdateFood,
-} from '@grov/hooks';
-import type {FoodDetail} from '@grov/models';
-import {Badge, Button, Combobox, Field, Input, MultiCombobox, Panel} from '@grov/ui';
+} from '@pikazz/hooks';
+import type {FoodDetail} from '@pikazz/models';
+import {Badge, Button, Combobox, Field, Input, MultiCombobox, Panel} from '@pikazz/ui';
 
 import {FOOD_GROUP_LABEL, FOOD_STATUS, seasonText} from '../../lib/foods/food-labels';
 import {foodPath} from '../../paths';

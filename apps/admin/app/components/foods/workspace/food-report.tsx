@@ -1,9 +1,9 @@
 import type {ReactNode} from 'react';
 
-import type {useFoodPerformance} from '@grov/hooks';
-import type {AdminStoreOption, FoodDetail, FoodPerformance} from '@grov/models';
-import {errorMessage} from '@grov/shared';
-import {Alert, Button} from '@grov/ui';
+import type {useFoodPerformance} from '@pikazz/hooks';
+import type {AdminStoreOption, FoodDetail, FoodPerformance} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button} from '@pikazz/ui';
 
 import {longDay, type PeriodValue} from '../../../lib/catalogue/insight-format';
 import {ProductReportToolbar} from '../../catalogue/product/product-report-toolbar';

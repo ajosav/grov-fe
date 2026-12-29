@@ -36,7 +36,7 @@ import type {
   UpdateSupplierBody,
   VerifyTransferBody,
   WriteOffBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

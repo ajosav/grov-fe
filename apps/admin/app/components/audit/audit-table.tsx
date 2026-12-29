@@ -1,8 +1,8 @@
 import {ScrollText} from 'lucide-react';
 import {Link} from 'react-router';
 
-import type {AuditActionKind, AuditLogItem} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import type {AuditActionKind, AuditLogItem} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -15,7 +15,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {subjectKindLabel, subjectLink, subjectName} from '../../lib/audit/subject';
 import {formatMomentSeconds} from '../../lib/format/dates';

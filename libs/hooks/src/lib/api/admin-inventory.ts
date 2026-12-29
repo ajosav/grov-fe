@@ -15,7 +15,7 @@ import {
   type SupplierListParams,
   type TransferListParams,
   useApi,
-} from '@grov/api';
+} from '@pikazz/api';
 import type {
   CompleteTransferBody,
   CorrectBatchBody,
@@ -36,7 +36,7 @@ import type {
   UpdateSupplierBody,
   VerifyTransferBody,
   WriteOffBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 const keys = queryKeys.adminInventory;
 

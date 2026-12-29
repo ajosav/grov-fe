@@ -2,10 +2,10 @@ import {useMemo, useRef, useState} from 'react';
 
 import {CircleDot, Crosshair, PenLine, Trash2} from 'lucide-react';
 
-import {useCoverageCheck, useSetDeliveryZone} from '@grov/hooks';
-import type {AdminStoreDetail, Pin} from '@grov/models';
-import {errorMessage} from '@grov/shared';
-import {Alert, Badge, Button, Card, Field, Input, Segmented, Spinner, toast} from '@grov/ui';
+import {useCoverageCheck, useSetDeliveryZone} from '@pikazz/hooks';
+import type {AdminStoreDetail, Pin} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Badge, Button, Card, Field, Input, Segmented, Spinner, toast} from '@pikazz/ui';
 
 import {
   circleZone,

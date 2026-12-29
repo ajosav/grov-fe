@@ -1,8 +1,8 @@
 import {Sparkles} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {usePermissions} from '@grov/shared';
-import {Button} from '@grov/ui';
+import {usePermissions} from '@pikazz/shared';
+import {Button} from '@pikazz/ui';
 
 import {adminAssistantPath} from '../../lib/assistant/screens';
 import {AssistantActivity} from './assistant-activity';

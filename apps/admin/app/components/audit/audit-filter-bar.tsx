@@ -2,7 +2,7 @@ import {useState} from 'react';
 
 import {Plus, X} from 'lucide-react';
 
-import type {AuditFacets} from '@grov/models';
+import type {AuditFacets} from '@pikazz/models';
 import {
   Button,
   Input,
@@ -14,7 +14,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   AUDIT_FILTER_FIELDS,

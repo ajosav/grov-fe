@@ -1,7 +1,7 @@
 import {ArrowRight} from 'lucide-react';
 
-import type {FoodDetail, FoodPerformance} from '@grov/models';
-import {BarList, Button, cn, Panel, Skeleton} from '@grov/ui';
+import type {FoodDetail, FoodPerformance} from '@pikazz/models';
+import {BarList, Button, cn, Panel, Skeleton} from '@pikazz/ui';
 
 import {formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {coverText, MONTH_SHORT, seasonText} from '../../../lib/foods/food-labels';
