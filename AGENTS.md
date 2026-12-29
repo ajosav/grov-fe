@@ -1,6 +1,6 @@
 # AGENTS.md — grov-fe
 
-Grov web frontends: an Nx monorepo (Yarn 4) with three React 19 + React Router 7 apps (`apps/website` marketing site, `apps/app` customer app, `apps/admin` admin console) and shared libraries (`@grov/ui`, `shared`, `hooks`, `api`, `store`, `models`, `test-utils`). Backend: `../grov-be`. Product rules: `../requirements/design/docs/00-context-and-decisions.md` (D-numbers). Policy: `CONTRIBUTING.md`.
+Pikazz web frontends: an Nx monorepo (Yarn 4) with three React 19 + React Router 7 apps (`apps/website` marketing site, `apps/app` customer app, `apps/admin` admin console) and shared libraries (`@pikazz/ui`, `shared`, `hooks`, `api`, `store`, `models`, `test-utils`). Backend: `../grov-be`. Product rules: `../requirements/design/docs/00-context-and-decisions.md` (D-numbers). Policy: `CONTRIBUTING.md`.
 
 ## Before you change code → use the `frontend` skill
 
@@ -11,17 +11,17 @@ Before adding or changing a route or page, component, style or token, form, API 
 
 New API resource: `yarn gen:resource <kebab-plural> --entity <Pascal> [--admin]` — never hand-roll the wiring.
 
-Anything visual (colours, type, spacing, copy, a new screen): also read `../.claude/skills/grov-design/SKILL.md`. Its non-negotiables apply to every screen.
+Anything visual (colours, type, spacing, copy, a new screen): also read `../.claude/skills/pikazz-design/SKILL.md`. Its non-negotiables apply to every screen.
 
 ## Components: reuse, configure, then create
 
-Before writing a component, search `@grov/ui`, `@grov/shared` and the other apps. In order: **use** an existing one; **configure** it with a prop or variant (`size`, `variant`, `tone`, a slot); **promote** it to a lib when a second app needs it; only then **create**. Never copy a component into another app, never fork a shared one to change its look, and never style its internals from the call site (`[&_button]:h-8`). `check:arch` fails on an app component that duplicates a `@grov/ui` / `@grov/shared` component or exists in two apps. Detail: `.agents/skills/frontend/references/components.md`.
+Before writing a component, search `@pikazz/ui`, `@pikazz/shared` and the other apps. In order: **use** an existing one; **configure** it with a prop or variant (`size`, `variant`, `tone`, a slot); **promote** it to a lib when a second app needs it; only then **create**. Never copy a component into another app, never fork a shared one to change its look, and never style its internals from the call site (`[&_button]:h-8`). `check:arch` fails on an app component that duplicates a `@pikazz/ui` / `@pikazz/shared` component or exists in two apps. Detail: `.agents/skills/frontend/references/components.md`.
 
 ## Always
 
-- Dependencies flow app → shared → hooks → api/store → models; ui → models. Import libraries through `@grov/<lib>` only.
+- Dependencies flow app → shared → hooks → api/store → models; ui → models. Import libraries through `@pikazz/<lib>` only.
 - Colours only through tokens; no palette colours or hex. Check light and dark.
-- Server data through `@grov/hooks` (TanStack Query); HTTP only in `@grov/api`; types from `@grov/models` (generated).
+- Server data through `@pikazz/hooks` (TanStack Query); HTTP only in `@pikazz/api`; types from `@pikazz/models` (generated).
 - Money is integer kobo from the API; the client never computes totals the server owns.
 - Copy from `ApiError.code` via `errorMessage()`; never show the server's `message`.
 - `appConfig.brandName`, never the product name; `PERMISSIONS.*`, never a permission string.

@@ -1,5 +1,5 @@
-import type {CatalogueAnalytics, CatalogueRow} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+import type {CatalogueAnalytics, CatalogueRow} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 import {productPath} from '../../paths';
 import {formatChange, formatCount, formatQty} from '../catalogue/insight-format';

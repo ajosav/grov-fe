@@ -1,6 +1,6 @@
 import {NavLink} from 'react-router';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 import {paths} from '../../../paths';
 

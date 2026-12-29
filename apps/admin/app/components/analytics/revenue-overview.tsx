@@ -1,5 +1,5 @@
-import {useOrderStats} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useOrderStats} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   BarList,
@@ -9,7 +9,7 @@ import {
   Segmented,
   Skeleton,
   TrendChart,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   formatBps,

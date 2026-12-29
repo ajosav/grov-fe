@@ -2,9 +2,9 @@ import {type ReactNode} from 'react';
 
 import {Links, Meta, Outlet, Scripts, ScrollRestoration} from 'react-router';
 
-import {appConfig, Audience} from '@grov/models';
-import {AppProviders, FullPageSpinner, RouteErrorContent} from '@grov/shared';
-import {themeInitScript} from '@grov/ui';
+import {appConfig, Audience} from '@pikazz/models';
+import {AppProviders, FullPageSpinner, RouteErrorContent} from '@pikazz/shared';
+import {themeInitScript} from '@pikazz/ui';
 
 import type {Route} from './+types/root';
 import './app.css';

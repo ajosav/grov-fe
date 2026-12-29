@@ -4,9 +4,9 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {Controller, useForm} from 'react-hook-form';
 import {z} from 'zod';
 
-import {usePutListing, usePutProductListing} from '@grov/hooks';
-import type {StoreListing} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {usePutListing, usePutProductListing} from '@pikazz/hooks';
+import type {StoreListing} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -21,7 +21,7 @@ import {
   NumberInput,
   Segmented,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   earliestResumeDay,

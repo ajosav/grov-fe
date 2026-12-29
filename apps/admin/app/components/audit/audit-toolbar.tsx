@@ -2,8 +2,8 @@ import {useState} from 'react';
 
 import {Search, X} from 'lucide-react';
 
-import type {AuditFacets} from '@grov/models';
-import {Combobox, Input} from '@grov/ui';
+import type {AuditFacets} from '@pikazz/models';
+import {Combobox, Input} from '@pikazz/ui';
 
 import {SYSTEM_ACTOR} from '../../lib/audit/filters';
 

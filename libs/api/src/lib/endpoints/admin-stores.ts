@@ -8,7 +8,7 @@ import type {
   SetDeliveryZoneBody,
   StoreStatus,
   UpdateStoreBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 
@@ -20,7 +20,7 @@ export interface StoreListParams {
 }
 
 /**
- * `/v1/admin/stores`: Grov's fulfilment nodes (ADR 0001). The list only holds
+ * `/v1/admin/stores`: Pikazz's fulfilment nodes (ADR 0001). The list only holds
  * stores the admin may act on; adding a store needs all-store access.
  */
 export function adminStoresApi(client: ApiClient) {

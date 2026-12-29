@@ -82,8 +82,8 @@ export function HowSection() {
               <span className="step-n">5</span>
               <h3>See what you actually spent.</h3>
               <p>
-                After each drop, Grov puts planned against actual, so next month's plan starts from
-                what really happened in your kitchen.
+                After each drop, Pikazz puts planned against actual, so next month's plan starts
+                from what really happened in your kitchen.
               </p>
               <ul>
                 <li>Planned vs actual</li>

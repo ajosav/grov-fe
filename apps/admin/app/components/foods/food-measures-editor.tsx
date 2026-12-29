@@ -10,9 +10,9 @@ import {
   useFoodUnits,
   useReplaceFoodSubstitutes,
   useReplaceFoodUnits,
-} from '@grov/hooks';
-import type {FoodDetail} from '@grov/models';
-import {Button, Combobox, Field, Input, Panel} from '@grov/ui';
+} from '@pikazz/hooks';
+import type {FoodDetail} from '@pikazz/models';
+import {Button, Combobox, Field, Input, Panel} from '@pikazz/ui';
 
 import {fieldError, FoodSave, FoodSelect} from './food-fields';
 

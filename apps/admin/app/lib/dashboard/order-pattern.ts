@@ -1,4 +1,4 @@
-import type {OrderBucket, OrderPattern} from '@grov/models';
+import type {OrderBucket, OrderPattern} from '@pikazz/models';
 
 export const PATTERN_SCALES = ['day', 'week', 'month'] as const;
 export type PatternScale = (typeof PATTERN_SCALES)[number];

@@ -1,6 +1,6 @@
 import {Search} from 'lucide-react';
 
-import {Input, Segmented} from '@grov/ui';
+import {Input, Segmented} from '@pikazz/ui';
 
 import {STOCK_VIEW_TABS, type StockViewState} from '../../lib/stock/stock-view';
 

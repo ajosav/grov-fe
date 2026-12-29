@@ -1,9 +1,9 @@
 import {MoreHorizontal} from 'lucide-react';
 import {Link} from 'react-router';
 
-import type {PriceMarkupValue, StoreListing} from '@grov/models';
-import {PERMISSIONS} from '@grov/models';
-import {Can} from '@grov/shared';
+import type {PriceMarkupValue, StoreListing} from '@pikazz/models';
+import {PERMISSIONS} from '@pikazz/models';
+import {Can} from '@pikazz/shared';
 import {
   Button,
   DropdownMenu,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatQty, listingState} from '../../../lib/catalogue/listings';
 import {describeMarkup} from '../../../lib/catalogue/markups';

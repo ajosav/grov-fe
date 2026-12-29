@@ -1,7 +1,7 @@
 import {CircleCheck, PackagePlus, Sparkles, TrendingDown} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useCatalogue, useCatalogueAnalytics} from '@grov/hooks';
+import {useCatalogue, useCatalogueAnalytics} from '@pikazz/hooks';
 import {
   Accordion,
   AccordionContent,
@@ -10,7 +10,7 @@ import {
   Badge,
   Button,
   Skeleton,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {buildSuggestions, type SuggestionKind} from '../../lib/dashboard/suggestions';
 import type {ReportScope} from '../common/use-report-scope';

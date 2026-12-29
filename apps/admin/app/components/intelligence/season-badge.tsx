@@ -1,4 +1,4 @@
-import {Badge, type BadgeProps} from '@grov/ui';
+import {Badge, type BadgeProps} from '@pikazz/ui';
 
 import type {SeasonStatus} from '../../lib/dashboard/season';
 

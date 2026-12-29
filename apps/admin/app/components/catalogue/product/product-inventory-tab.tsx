@@ -1,9 +1,9 @@
 import {ArrowRight, Boxes} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useProductStock} from '@grov/hooks';
-import {PERMISSIONS, type ProductStoreStock} from '@grov/models';
-import {Can, errorMessage} from '@grov/shared';
+import {useProductStock} from '@pikazz/hooks';
+import {PERMISSIONS, type ProductStoreStock} from '@pikazz/models';
+import {Can, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -17,7 +17,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {formatMoment} from '../../../lib/format/dates';

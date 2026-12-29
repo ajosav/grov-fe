@@ -2,7 +2,7 @@ import {type ReactNode, useEffect, useRef} from 'react';
 
 import {useBlocker} from 'react-router';
 
-import {ConfirmDialog} from '@grov/ui';
+import {ConfirmDialog} from '@pikazz/ui';
 
 /**
  * Warns before leaving a page with unsaved work: closing the tab, or following a link to

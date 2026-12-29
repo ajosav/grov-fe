@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
-import {useSetMarkup, useSetProductMarkup} from '@grov/hooks';
-import type {PriceMarkupValue} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useSetMarkup, useSetProductMarkup} from '@pikazz/hooks';
+import type {PriceMarkupValue} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   AmountInput,
@@ -17,7 +17,7 @@ import {
   NumberInput,
   Segmented,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   MARKUP_KINDS,

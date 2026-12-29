@@ -15,9 +15,9 @@ import {
 } from 'lucide-react';
 import {Link, useNavigate, useSearchParams} from 'react-router';
 
-import {useCatalogueAnalytics, useCatalogueSummary, useMyStores} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+import {useCatalogueAnalytics, useCatalogueSummary, useMyStores} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   BarList,
@@ -29,7 +29,7 @@ import {
   Skeleton,
   StatStrip,
   TrendChart,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ActivityFeed} from '../../components/catalogue/activity/activity-feed';
 import {RankedProducts} from '../../components/catalogue/analytics/ranked-products';

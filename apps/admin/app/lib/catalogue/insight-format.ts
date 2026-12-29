@@ -1,4 +1,4 @@
-import {formatNaira} from '@grov/ui';
+import {formatNaira} from '@pikazz/ui';
 
 // The period window (presets, custom ranges, URL round-trip) is shared UI state.
 export {
@@ -11,7 +11,7 @@ export {
   shortDay,
   toIsoDay,
   writePeriod,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 /** A quantity in a product's base unit, shown in the larger unit when it reads better (D33). */
 export function formatQty(value: number | null | undefined, baseUnit: string): string {

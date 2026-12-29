@@ -1,8 +1,8 @@
 import {type FormEvent, type ReactNode, useState} from 'react';
 
-import {isApiError} from '@grov/api';
-import {useCreateInvite} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useCreateInvite} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -16,7 +16,7 @@ import {
   Field,
   Input,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {AccessPicker, type AccessValue} from './access-picker';
 

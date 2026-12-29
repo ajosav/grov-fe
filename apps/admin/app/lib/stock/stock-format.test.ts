@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {StockOverviewRow} from '@grov/models';
+import type {StockOverviewRow} from '@pikazz/models';
 
 import {
   agoText,

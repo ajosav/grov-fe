@@ -1,5 +1,5 @@
-import type {StoreListing} from '@grov/models';
-import {Badge} from '@grov/ui';
+import type {StoreListing} from '@pikazz/models';
+import {Badge} from '@pikazz/ui';
 
 import {listingState} from '../../lib/catalogue/listings';
 import {formatMoment} from '../../lib/format/dates';

@@ -1,7 +1,7 @@
 import {screen} from '@testing-library/react';
 
-import type {AssistantActionsEvent} from '@grov/models';
-import {renderWithProviders} from '@grov/test-utils';
+import type {AssistantActionsEvent} from '@pikazz/models';
+import {renderWithProviders} from '@pikazz/test-utils';
 
 import {adminAssistantPath} from '../../../lib/assistant/screens';
 import type {AdminAssistantBlock} from '../assistant-context';

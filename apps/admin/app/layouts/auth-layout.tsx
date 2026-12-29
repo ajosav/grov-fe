@@ -1,4 +1,4 @@
-import {RequireGuest} from '@grov/shared';
+import {RequireGuest} from '@pikazz/shared';
 
 export default function AuthRoutesLayout() {
   return <RequireGuest />;

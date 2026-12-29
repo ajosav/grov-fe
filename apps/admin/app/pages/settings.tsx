@@ -1,6 +1,6 @@
-import {appConfig} from '@grov/models';
-import {PageHeader} from '@grov/shared';
-import {Card, CardContent, CardDescription, CardHeader, CardTitle, ThemeToggle} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle, ThemeToggle} from '@pikazz/ui';
 
 import {SidebarThemePicker} from '../components/shell/sidebar-theme-picker';
 import type {Route} from './+types/settings';

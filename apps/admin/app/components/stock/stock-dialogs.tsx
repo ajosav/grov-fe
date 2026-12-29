@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
-import {useSetStockSettings} from '@grov/hooks';
-import type {StockOverviewRow} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useSetStockSettings} from '@pikazz/hooks';
+import type {StockOverviewRow} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -15,7 +15,7 @@ import {
   Field,
   NumberInput,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {pickEntryUnit} from '../../lib/catalogue/units';
 import {formatDays} from '../../lib/stock/stock-format';

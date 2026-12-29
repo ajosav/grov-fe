@@ -9,10 +9,10 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import {type Api, ApiProvider, createApi, isApiError, queryKeys} from '@grov/api';
-import {useMe, useUpdateMe} from '@grov/hooks';
-import {appConfig, type Audience, type ThemePreference} from '@grov/models';
-import {ThemeProvider, toast, Toaster, TooltipProvider, useTheme} from '@grov/ui';
+import {type Api, ApiProvider, createApi, isApiError, queryKeys} from '@pikazz/api';
+import {useMe, useUpdateMe} from '@pikazz/hooks';
+import {appConfig, type Audience, type ThemePreference} from '@pikazz/models';
+import {ThemeProvider, toast, Toaster, TooltipProvider, useTheme} from '@pikazz/ui';
 
 import {toastError} from '../errors';
 

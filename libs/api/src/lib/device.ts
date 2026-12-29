@@ -1,4 +1,4 @@
-import {appConfig, type DeviceInput} from '@grov/models';
+import {appConfig, type DeviceInput} from '@pikazz/models';
 
 const STORAGE_KEY = `${appConfig.cookiePrefix}.device-id`;
 

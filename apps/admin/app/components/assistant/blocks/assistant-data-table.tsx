@@ -1,8 +1,8 @@
 import {Link} from 'react-router';
 
-import type {AssistantAdminDataTable} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@grov/ui';
+import type {AssistantAdminDataTable} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {Button, Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@pikazz/ui';
 
 import {adminAssistantPath} from '../../../lib/assistant/screens';
 import {BlockSurface} from './block-surface';

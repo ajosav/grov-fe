@@ -12,9 +12,9 @@ import {
   useFinishNewFood,
   useFoodUnits,
   useProductsWithoutFood,
-} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type ProductWithoutFood} from '@grov/models';
-import {errorMessage, PageHeader, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type ProductWithoutFood} from '@pikazz/models';
+import {errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -26,7 +26,7 @@ import {
   MultiCombobox,
   Skeleton,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ProductStepper} from '../../components/catalogue/product-stepper';
 import {useUnsavedGuard} from '../../components/common/unsaved-guard';

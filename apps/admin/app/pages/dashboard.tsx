@@ -1,6 +1,6 @@
-import {useMe} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
+import {useMe} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
 
 import {ScopeControls} from '../components/common/scope-controls';
 import {useReportScope} from '../components/common/use-report-scope';

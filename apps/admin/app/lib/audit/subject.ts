@@ -1,4 +1,4 @@
-import type {AuditLogItem, AuditSubject} from '@grov/models';
+import type {AuditLogItem, AuditSubject} from '@pikazz/models';
 
 import {paths, productPath, storePath} from '../../paths';
 

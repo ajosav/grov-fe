@@ -1,7 +1,7 @@
 import {type ReactNode, useMemo} from 'react';
 
-import {useMe} from '@grov/hooks';
-import type {Access, PermissionKey} from '@grov/models';
+import {useMe} from '@pikazz/hooks';
+import type {Access, PermissionKey} from '@pikazz/models';
 
 /**
  * Permission checks for the UI. The server is the authority (every admin route

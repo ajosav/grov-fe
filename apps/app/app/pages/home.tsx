@@ -1,9 +1,9 @@
 import {CalendarDays} from 'lucide-react';
 
-import {useMe} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {PageHeader} from '@grov/shared';
-import {Card, EmptyState} from '@grov/ui';
+import {useMe} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
+import {Card, EmptyState} from '@pikazz/ui';
 
 import type {Route} from './+types/home';
 

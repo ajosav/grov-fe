@@ -1,6 +1,6 @@
 import {type ReactNode, useEffect, useState} from 'react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 export interface SettingsIndexItem {
   /** The DOM id of the section's wrapper. */

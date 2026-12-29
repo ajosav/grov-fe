@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 
-import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@grov/ui';
+import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from '@pikazz/ui';
 
 import {formatQty} from '../../lib/catalogue/insight-format';
 import {formatDaysLeft, type StockCover} from '../../lib/dashboard/stock-timeline';

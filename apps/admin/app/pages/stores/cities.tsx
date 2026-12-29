@@ -1,9 +1,9 @@
 import {MapPinned, Pencil, Plus} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useCities} from '@grov/hooks';
-import {type AdminCity, appConfig, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+import {useCities} from '@pikazz/hooks';
+import {type AdminCity, appConfig, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -16,7 +16,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {CityDialog} from '../../components/stores/city-dialog';
 import {CityStatusBadge} from '../../components/stores/status-badges';

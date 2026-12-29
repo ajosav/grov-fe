@@ -1,4 +1,4 @@
-import type {AssistantConversation} from '@grov/models';
+import type {AssistantConversation} from '@pikazz/models';
 
 import {toMessages, whenLabel} from './assistant-history';
 

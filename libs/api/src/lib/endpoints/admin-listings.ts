@@ -1,4 +1,4 @@
-import type {CopyListingsResult, PutListingBody, StoreListing} from '@grov/models';
+import type {CopyListingsResult, PutListingBody, StoreListing} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

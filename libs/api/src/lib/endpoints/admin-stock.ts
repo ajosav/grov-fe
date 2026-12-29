@@ -6,7 +6,7 @@ import type {
   StockRow,
   StockSettingsBody,
   StockSummary,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

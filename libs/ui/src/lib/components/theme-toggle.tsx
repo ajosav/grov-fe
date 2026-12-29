@@ -1,6 +1,6 @@
 import {Monitor, Moon, Sun} from 'lucide-react';
 
-import {ThemePreference} from '@grov/models';
+import {ThemePreference} from '@pikazz/models';
 
 import {useTheme} from '../theme/theme-provider';
 import {cn} from '../utils/cn';

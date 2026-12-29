@@ -13,7 +13,7 @@ export function WhoSection() {
           <div>
             {' '}
             <p className="lead" style={{marginBottom: '22px'}}>
-              Grov plans for whoever you feed. Pick yours.
+              Pikazz plans for whoever you feed. Pick yours.
             </p>{' '}
             <div className="switch" role="tablist" aria-label="Who are you feeding?">
               {' '}
@@ -98,7 +98,7 @@ export function WhoSection() {
                   <span>
                     <b>Share a chicken carton with neighbours</b>
                     <span>
-                      Bulk protein pools in your area. Grov only buys once every share is taken.
+                      Bulk protein pools in your area. Pikazz only buys once every share is taken.
                     </span>
                   </span>
                 </li>{' '}

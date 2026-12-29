@@ -12,8 +12,8 @@ export function DropsSection() {
           </h2>{' '}
           <p className="lead" style={{marginTop: '18px'}}>
             Fresh tomatoes don't last a month, and few kitchens have room for a month of food. So
-            Grov splits your plan into up to four drops. You pay once, and each drop comes with its
-            own date and items.
+            Pikazz splits your plan into up to four drops. You pay once, and each drop comes with
+            its own date and items.
           </p>{' '}
           <div className="timeline" id="timeline" role="list" aria-label="Sample delivery schedule">
             {' '}
@@ -104,7 +104,7 @@ export function DropsSection() {
           className="drops-art card rv"
           id="drops-art"
           role="img"
-          aria-label="Illustration: a month from 17 October to 15 November with drops on four Saturdays and card charges the Thursday before each later drop, and a Grov van arriving at a front door with drop 2."
+          aria-label="Illustration: a month from 17 October to 15 November with drops on four Saturdays and card charges the Thursday before each later drop, and a Pikazz van arriving at a front door with drop 2."
         >
           {' '}
           <div className="cal">

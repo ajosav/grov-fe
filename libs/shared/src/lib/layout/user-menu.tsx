@@ -1,8 +1,8 @@
 import {LogOut, Monitor, Moon, Sun, UserRound} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useMe} from '@grov/hooks';
-import {ThemePreference} from '@grov/models';
+import {useMe} from '@pikazz/hooks';
+import {ThemePreference} from '@pikazz/models';
 import {
   Avatar,
   DropdownMenu,
@@ -14,7 +14,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   useTheme,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {useSignOutAndLeave} from '../auth/sign-out';
 

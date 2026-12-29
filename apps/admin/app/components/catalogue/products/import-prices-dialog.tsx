@@ -2,8 +2,8 @@ import {type ReactNode, useState} from 'react';
 
 import {CheckCircle2, FileUp} from 'lucide-react';
 
-import {useImportJob, useStartPriceImport} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useImportJob, useStartPriceImport} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   FileUpload,
   Label,
   Progress,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 export interface ImportPricesDialogProps {
   trigger: ReactNode;

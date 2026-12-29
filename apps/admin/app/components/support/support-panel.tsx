@@ -1,7 +1,7 @@
 import {ArrowLeft, Maximize2, PanelRightClose, PanelRightOpen, X} from 'lucide-react';
 import {Link, useLocation} from 'react-router';
 
-import {Button, cn} from '@grov/ui';
+import {Button, cn} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import {ConversationView} from './conversation-view';

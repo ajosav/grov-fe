@@ -1,4 +1,4 @@
-import {appConfig} from '@grov/models';
+import {appConfig} from '@pikazz/models';
 
 /** localStorage key for the theme preference on this browser. */
 export const THEME_STORAGE_KEY = `${appConfig.cookiePrefix}.theme`;

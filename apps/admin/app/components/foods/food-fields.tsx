@@ -1,8 +1,8 @@
 import type {ComponentProps, ReactNode} from 'react';
 
-import {isApiError} from '@grov/api';
-import type {Food, FoodGroup, FoodSeasonStatus, FoodStatus, Unit} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import type {Food, FoodGroup, FoodSeasonStatus, FoodStatus, Unit} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -12,7 +12,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {MONTH_LABELS, MONTH_NAMES} from '../../lib/dashboard/season';
 import {seasonText} from '../../lib/foods/food-labels';

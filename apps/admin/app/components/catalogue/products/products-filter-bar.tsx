@@ -1,6 +1,6 @@
 import {Columns3, Search, SlidersHorizontal, X} from 'lucide-react';
 
-import type {AdminStoreOption, Category} from '@grov/models';
+import type {AdminStoreOption, Category} from '@pikazz/models';
 import {
   Badge,
   Button,
@@ -18,7 +18,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   type CatalogueLayout,

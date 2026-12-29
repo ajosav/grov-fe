@@ -1,5 +1,5 @@
-import type {AssistantAdminKpiCards} from '@grov/models';
-import {StatStrip} from '@grov/ui';
+import type {AssistantAdminKpiCards} from '@pikazz/models';
+import {StatStrip} from '@pikazz/ui';
 
 import {BlockSurface} from './block-surface';
 

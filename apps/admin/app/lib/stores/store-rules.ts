@@ -1,4 +1,4 @@
-import type {AdminAccess, Pin} from '@grov/models';
+import type {AdminAccess, Pin} from '@pikazz/models';
 
 /**
  * Where a city's map opens when it has no stores yet. Only a starting view for

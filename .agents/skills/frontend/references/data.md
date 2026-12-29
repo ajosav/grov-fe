@@ -4,11 +4,11 @@ _Part of the `frontend` skill. **[enforced]** = checked by ESLint, `check:arch`,
 
 ## The stack
 
-`@grov/api` endpoint function → `@grov/hooks` hook → component.
+`@pikazz/api` endpoint function → `@pikazz/hooks` hook → component.
 
-- Only `@grov/api` talks HTTP: no `axios` import or `fetch()` elsewhere **[enforced: `check:arch` http-client]**.
-- Only `@grov/hooks` calls `useQuery` / `useMutation` / `useInfiniteQuery` **[enforced: `check:arch` query-hooks]**. Components import the hook.
-- Request and response types come from `@grov/models`, which aliases the generated OpenAPI types (`schemas.ts`). Never hand-write a type the spec describes; run `yarn generate:api-types` when grov-be exports a new spec.
+- Only `@pikazz/api` talks HTTP: no `axios` import or `fetch()` elsewhere **[enforced: `check:arch` http-client]**.
+- Only `@pikazz/hooks` calls `useQuery` / `useMutation` / `useInfiniteQuery` **[enforced: `check:arch` query-hooks]**. Components import the hook.
+- Request and response types come from `@pikazz/models`, which aliases the generated OpenAPI types (`schemas.ts`). Never hand-write a type the spec describes; run `yarn generate:api-types` when grov-be exports a new spec.
 
 The client (`createApiClient`) already: sends `X-Client: web` + credentials (cookies), echoes the CSRF cookie on unsafe methods, unwraps the envelope, turns every failure into `ApiError`, and on a 401 runs one shared refresh then retries once (`auth.md`). Don't re-implement any of it.
 
@@ -75,8 +75,8 @@ When grov-be requires `Idempotency-Key` on a POST (orders, payments, top-ups, re
 
 ## Errors and copy
 
-- Every failure is an `ApiError {status, code, fieldErrors, params}`. Branch on `code` (`ErrorCode` in `@grov/models`).
-- User copy comes from `errorMessage(error)` (`@grov/shared`); add a code there when a screen needs specific words. Never render `error.message` (developer text from the server).
+- Every failure is an `ApiError {status, code, fieldErrors, params}`. Branch on `code` (`ErrorCode` in `@pikazz/models`).
+- User copy comes from `errorMessage(error)` (`@pikazz/shared`); add a code there when a screen needs specific words. Never render `error.message` (developer text from the server).
 - Field errors → `error.fieldError('phone')` → `form.setError` (`forms.md`).
 - Network and 5xx are retried by TanStack Query for queries (twice); mutations are never auto-retried.
 

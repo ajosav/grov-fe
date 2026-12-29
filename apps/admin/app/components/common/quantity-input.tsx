@@ -8,7 +8,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {entryUnits, fromBaseAmount, toBaseAmount} from '../../lib/catalogue/units';
 

@@ -1,5 +1,5 @@
-import {FOOD_PORTFOLIO_SORTS, type FoodPortfolioParams, type FoodPortfolioSort} from '@grov/api';
-import type {FoodGroup, FoodSeasonStatus, FoodStatus} from '@grov/models';
+import {FOOD_PORTFOLIO_SORTS, type FoodPortfolioParams, type FoodPortfolioSort} from '@pikazz/api';
+import type {FoodGroup, FoodSeasonStatus, FoodStatus} from '@pikazz/models';
 
 import {periodParams, type PeriodValue, readPeriod, writePeriod} from '../catalogue/insight-format';
 import {FOOD_GROUP_LABEL} from './food-labels';

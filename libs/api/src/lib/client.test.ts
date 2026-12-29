@@ -1,6 +1,6 @@
 import type {AxiosAdapter, AxiosResponse, InternalAxiosRequestConfig} from 'axios';
 
-import {Audience} from '@grov/models';
+import {Audience} from '@pikazz/models';
 
 import {createApiClient} from './client';
 import {ApiError} from './errors';

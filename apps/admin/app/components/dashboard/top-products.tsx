@@ -1,9 +1,9 @@
 import {ArrowRight, Trophy} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useCatalogueAnalytics} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
-import {Button, Panel, Skeleton} from '@grov/ui';
+import {useCatalogueAnalytics} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
+import {Button, Panel, Skeleton} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import {RankedProducts} from '../catalogue/analytics/ranked-products';

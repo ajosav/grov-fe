@@ -1,7 +1,7 @@
 import {useNavigate, useSearchParams} from 'react-router';
 
-import {appConfig} from '@grov/models';
-import {AuthLayout, ResetPasswordForm} from '@grov/shared';
+import {appConfig} from '@pikazz/models';
+import {AuthLayout, ResetPasswordForm} from '@pikazz/shared';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/reset-password';

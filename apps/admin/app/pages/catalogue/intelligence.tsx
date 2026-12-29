@@ -1,5 +1,5 @@
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {PageHeader} from '@grov/shared';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
 
 import {ActivityFeed} from '../../components/catalogue/activity/activity-feed';
 import {AiNotAvailableState} from '../../components/catalogue/ai/ai-not-available';

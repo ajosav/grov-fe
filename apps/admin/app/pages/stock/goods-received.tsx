@@ -10,9 +10,9 @@ import {
   useGrns,
   useInventoryBatch,
   usePostGrn,
-} from '@grov/hooks';
-import {appConfig, type GrnStatus, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, type GrnStatus, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   AmountInput,
@@ -39,7 +39,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {BatchCorrectForm} from '../../components/inventory/batch-correct-form';
 import {ImportStockDialog} from '../../components/inventory/import-stock-dialog';

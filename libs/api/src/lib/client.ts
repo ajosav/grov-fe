@@ -4,7 +4,7 @@ import axios, {
   type InternalAxiosRequestConfig,
 } from 'axios';
 
-import {Audience, type SuccessEnvelope} from '@grov/models';
+import {Audience, type SuccessEnvelope} from '@pikazz/models';
 
 import {toApiError} from './errors';
 

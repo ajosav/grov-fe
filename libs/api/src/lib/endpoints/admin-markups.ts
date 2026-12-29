@@ -1,4 +1,4 @@
-import type {PriceMarkup, PriceMarkupValue} from '@grov/models';
+import type {PriceMarkup, PriceMarkupValue} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

@@ -1,9 +1,9 @@
 import {ArrowRight} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useCatalogueAnalytics} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
-import {Alert, Button, ColumnChart, formatNaira, Panel, Skeleton, TrendChart} from '@grov/ui';
+import {useCatalogueAnalytics} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button, ColumnChart, formatNaira, Panel, Skeleton, TrendChart} from '@pikazz/ui';
 
 import {
   formatCount,

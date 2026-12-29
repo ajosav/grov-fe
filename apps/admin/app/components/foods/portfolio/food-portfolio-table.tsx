@@ -1,8 +1,8 @@
 import {ArrowDown, ArrowUp, ArrowUpDown} from 'lucide-react';
 import {Link} from 'react-router';
 
-import type {FoodPortfolioSort} from '@grov/api';
-import type {FoodPortfolioRow} from '@grov/models';
+import type {FoodPortfolioSort} from '@pikazz/api';
+import type {FoodPortfolioRow} from '@pikazz/models';
 import {
   Button,
   Checkbox,
@@ -14,7 +14,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {coverText, coverTone, FOOD_GROUP_LABEL, seasonText} from '../../../lib/foods/food-labels';

@@ -1,8 +1,8 @@
 import {Construction, Store} from 'lucide-react';
 
-import {useMyStores} from '@grov/hooks';
-import {PageHeader} from '@grov/shared';
-import {Banner, Card, EmptyState} from '@grov/ui';
+import {useMyStores} from '@pikazz/hooks';
+import {PageHeader} from '@pikazz/shared';
+import {Banner, Card, EmptyState} from '@pikazz/ui';
 
 export interface ComingSoonProps {
   title: string;

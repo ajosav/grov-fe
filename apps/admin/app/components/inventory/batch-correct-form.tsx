@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
-import {useCorrectBatch, useInventoryBatch} from '@grov/hooks';
-import {type CorrectBatchBody, type InventoryBatch, PERMISSIONS} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
+import {useCorrectBatch, useInventoryBatch} from '@pikazz/hooks';
+import {type CorrectBatchBody, type InventoryBatch, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   AmountInput,
@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {pickEntryUnit} from '../../lib/catalogue/units';
 import {

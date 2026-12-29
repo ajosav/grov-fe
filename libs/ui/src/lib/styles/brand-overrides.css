@@ -1,6 +1,6 @@
 /* Plain CSS (no Tailwind directives): also used by the public website. */
 /*
- * Grov design system v2, from the Figma file "Grov DS v2" (collections Theme,
+ * Pikazz design system v2, from the Figma file "Pikazz DS v2" (collections Theme,
  * Tokens and Dimension; modes Light and Dark). It sits on top of the synced v1
  * tokens and keeps their names, so every component picks it up.
  * The main action is ink (Figma Button "Primary"); flame is `variant="accent"`.

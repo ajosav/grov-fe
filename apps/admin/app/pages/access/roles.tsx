@@ -3,9 +3,9 @@ import {useState} from 'react';
 import {MoreHorizontal, Plus, ShieldCheck} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useArchiveRole, useRoles} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type Role} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+import {useArchiveRole, useRoles} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type Role} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -25,7 +25,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {RoleDialog} from '../../components/access/role-dialog';
 import type {AdminRouteHandle} from '../../lib/access/route-access';

@@ -1,6 +1,6 @@
 import {createContext, type ReactNode, useCallback, useContext, useMemo, useState} from 'react';
 
-import {useMe} from '@grov/hooks';
+import {useMe} from '@pikazz/hooks';
 
 import {SAMPLE_CUSTOMER_NOTES, sampleConversations} from './sample-conversations';
 import {
@@ -52,7 +52,7 @@ const event = (body: string): SupportMessage => ({
 /**
  * Support inbox state for the whole console: the panel (closed, peek, docked),
  * the open conversation and, for now, sample conversations held in memory.
- * When grov-be's support module lands, the data moves to `@grov/hooks`
+ * When grov-be's support module lands, the data moves to `@pikazz/hooks`
  * (`useConversations`, `useSendMessage`) and this keeps only the panel state.
  */
 export function SupportProvider({children}: {children: ReactNode}) {

@@ -1,5 +1,5 @@
-import type {AssistantAdminChart} from '@grov/models';
-import {ColumnChart, formatNaira, TrendChart} from '@grov/ui';
+import type {AssistantAdminChart} from '@pikazz/models';
+import {ColumnChart, formatNaira, TrendChart} from '@pikazz/ui';
 
 import {BlockSurface} from './block-surface';
 

@@ -2,13 +2,13 @@ import {type ReactNode} from 'react';
 
 import {Links, Meta, Outlet, Scripts, ScrollRestoration} from 'react-router';
 
-import {themeInitScript} from '@grov/ui';
+import {themeInitScript} from '@pikazz/ui';
 
 import type {Route} from './+types/root';
 import './app.css';
 
 export const links: Route.LinksFunction = () => [
-  {rel: 'icon', href: '/brand/grov-app-icon.svg', type: 'image/svg+xml'},
+  {rel: 'icon', href: '/brand/pikazz-app-icon.svg', type: 'image/svg+xml'},
   {rel: 'preload', href: '/img/hero-mile12.webp', as: 'image'},
 ];
 

@@ -9,7 +9,7 @@ const slug = (value: string): string =>
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_+|_+$/g, '');
 
-const brandName = read(env.VITE_BRAND_NAME, 'Grov');
+const brandName = read(env.VITE_BRAND_NAME, 'Pikazz');
 
 export const appConfig = {
   brandName,

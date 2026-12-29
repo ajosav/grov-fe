@@ -3,9 +3,9 @@ import {useEffect, useMemo, useState} from 'react';
 import {ArrowLeftRight, Search} from 'lucide-react';
 import {Link, useSearchParams} from 'react-router';
 
-import {useDebounce, useStockMovements} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type StockMovementKind} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+import {useDebounce, useStockMovements} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type StockMovementKind} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -26,7 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {AdminRouteHandle} from '../../lib/access/route-access';
 import {formatMovementQty, MOVEMENT_KIND} from '../../lib/stock/stock-format';

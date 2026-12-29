@@ -21,7 +21,7 @@ import {
   DialogDescription,
   DialogTitle,
   EmptyState,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {SeasonSummary} from '../../lib/dashboard/season';
 import type {StockCover} from '../../lib/dashboard/stock-timeline';

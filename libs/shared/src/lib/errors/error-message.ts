@@ -1,5 +1,5 @@
-import {isApiError} from '@grov/api';
-import {ErrorCode} from '@grov/models';
+import {isApiError} from '@pikazz/api';
+import {ErrorCode} from '@pikazz/models';
 
 /**
  * User-facing copy for an error. Copy is built from the stable `code` (and

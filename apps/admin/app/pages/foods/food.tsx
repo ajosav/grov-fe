@@ -3,11 +3,11 @@ import {type ReactNode, useCallback} from 'react';
 import {ArrowLeft, Leaf} from 'lucide-react';
 import {Link, useParams, useSearchParams} from 'react-router';
 
-import {isApiError} from '@grov/api';
-import {useFood, useFoodCommodity, useFoodPerformance, useMyStores} from '@grov/hooks';
-import {appConfig, ErrorCode, type FoodDetail, PERMISSIONS} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
-import {Alert, Button, Card, EmptyState, Skeleton, Tabs, TabsContent} from '@grov/ui';
+import {isApiError} from '@pikazz/api';
+import {useFood, useFoodCommodity, useFoodPerformance, useMyStores} from '@pikazz/hooks';
+import {appConfig, ErrorCode, type FoodDetail, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
+import {Alert, Button, Card, EmptyState, Skeleton, Tabs, TabsContent} from '@pikazz/ui';
 
 import {ProductTabNav} from '../../components/catalogue/product/product-tab-nav';
 import {PageFrame} from '../../components/common/page-frame';

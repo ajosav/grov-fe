@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="t">Grov market bot</title>
+  <title id="t">Pikazz market bot</title>
   <desc id="d">A friendly robot watching a live price chart.</desc>
   <style>
     .float  { animation: float 4s ease-in-out infinite; }

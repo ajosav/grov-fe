@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {format} from 'date-fns';
 import {Pencil, Pin} from 'lucide-react';
 
-import {Button, cn, Tag, Textarea} from '@grov/ui';
+import {Button, cn, Tag, Textarea} from '@pikazz/ui';
 
 import {customerConversations, useSupport} from './support-context';
 import {type Conversation, STATUS_LABEL} from './support-types';

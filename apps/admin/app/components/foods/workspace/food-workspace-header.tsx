@@ -14,15 +14,15 @@ import {
 } from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useUpdateFood} from '@grov/hooks';
+import {useUpdateFood} from '@pikazz/hooks';
 import {
   type CommodityProfile,
   type FoodDetail,
   type FoodSetupGap,
   type FoodStatus,
   PERMISSIONS,
-} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
+} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
 import {
   Button,
   cn,
@@ -31,7 +31,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {FOOD_GROUP_LABEL, seasonText, SETUP_GAP} from '../../../lib/foods/food-labels';
 import {setupProgress} from '../../../lib/foods/food-setup';

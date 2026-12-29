@@ -1,9 +1,9 @@
 import {MapPinned, Plus, Store} from 'lucide-react';
 import {Link, useNavigate, useSearchParams} from 'react-router';
 
-import {useCities, useStores} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type StoreStatus} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+import {useCities, useStores} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type StoreStatus} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -24,7 +24,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {StoreStatusBadge} from '../../components/stores/status-badges';
 import type {AdminRouteHandle} from '../../lib/access/route-access';

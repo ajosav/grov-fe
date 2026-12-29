@@ -2,8 +2,8 @@ import {useState} from 'react';
 
 import {Eye, MousePointerClick, ScanEye, ShoppingBasket, View} from 'lucide-react';
 
-import {useProductPerformance} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useProductPerformance} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
   TrendChart,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   formatBps,

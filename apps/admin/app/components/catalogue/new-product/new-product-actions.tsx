@@ -1,7 +1,7 @@
 import {X} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {Button} from '@grov/ui';
+import {Button} from '@pikazz/ui';
 
 import {paths} from '../../../paths';
 

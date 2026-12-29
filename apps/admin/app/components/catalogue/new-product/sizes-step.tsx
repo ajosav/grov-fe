@@ -1,4 +1,4 @@
-import type {Food} from '@grov/models';
+import type {Food} from '@pikazz/models';
 
 import type {
   PrepDraft,

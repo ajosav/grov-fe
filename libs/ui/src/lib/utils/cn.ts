@@ -1,7 +1,7 @@
 import {type ClassValue, clsx} from 'clsx';
 import {extendTailwindMerge} from 'tailwind-merge';
 
-// Teach tailwind-merge the Grov type scale so `text-body text-ink` keeps both
+// Teach tailwind-merge the Pikazz type scale so `text-body text-ink` keeps both
 // (size vs colour) and `text-body text-title-sm` keeps the last size.
 const twMerge = extendTailwindMerge({
   extend: {

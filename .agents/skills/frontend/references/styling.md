@@ -5,8 +5,8 @@ _Part of the `frontend` skill. **[enforced]** = checked by ESLint, `check:arch`,
 ## Sources
 
 - Tokens: `../requirements/design/system/tokens.json` → generated `tokens.css` + `tailwind.css` → copied into `libs/ui/src/lib/styles/` by `yarn sync:tokens`. Never edit the copies; change tokens.json, regenerate, sync.
-- Design system v2 (Figma "Grov DS v2") sits on top: `brand-overrides.css` holds its colours, elevation, radii and Inter for light and dark; `grov.css` holds its type scale and utilities. Edit those two until v2 lands in tokens.json.
-- Visual rules and screens: `../.claude/skills/grov-design/SKILL.md`; Figma "Grov DS v2" is the master. Admin screens aren't designed: same tokens, calmer surfaces, dense tables.
+- Design system v2 (Figma "Pikazz DS v2") sits on top: `brand-overrides.css` holds its colours, elevation, radii and Inter for light and dark; `pikazz.css` holds its type scale and utilities. Edit those two until v2 lands in tokens.json.
+- Visual rules and screens: `../.claude/skills/pikazz-design/SKILL.md`; Figma "Pikazz DS v2" is the master. Admin screens aren't designed: same tokens, calmer surfaces, dense tables.
 
 ## Tokens only
 

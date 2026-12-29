@@ -8,6 +8,7 @@ import {GetSection} from '../site/sections/get-section';
 import {HeroSection} from '../site/sections/hero-section';
 import {HowSection} from '../site/sections/how-section';
 import {JourneyRail} from '../site/sections/journey-rail';
+import {NameSection} from '../site/sections/name-section';
 import {SaveSection} from '../site/sections/save-section';
 import {SiteFooter} from '../site/sections/site-footer';
 import {SiteNav} from '../site/sections/site-nav';
@@ -19,9 +20,9 @@ import {WhoSection} from '../site/sections/who-section';
 import {setupSiteBehaviour} from '../site/site-behaviour';
 import type {Route} from './+types/home';
 
-const TITLE = 'Grov food planning';
+const TITLE = 'Pikazz food planning';
 const DESCRIPTION =
-  'Grov turns your food budget into a plan for everyone you feed, locks the prices, and brings it in up to four drops. Coming soon to Android and iPhone, city by city.';
+  'Pikazz turns your food budget into a plan for everyone you feed, locks the prices, and brings it in up to four drops. Coming soon to Android and iPhone, city by city.';
 
 export const meta: Route.MetaFunction = () => [
   {title: TITLE},
@@ -50,6 +51,7 @@ export default function Home() {
           <WhoSection />
           <DropsSection />
           <BudgetSection />
+          <NameSection />
           <SaveSection />
           <CitiesSection />
           <GetSection />

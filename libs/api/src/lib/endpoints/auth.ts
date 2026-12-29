@@ -14,7 +14,7 @@ import type {
   ProviderNonce,
   ResetLinkCheck,
   ResetPasswordBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

@@ -1,6 +1,6 @@
 import {ClipboardList, House, PiggyBank, Sparkles, Store} from 'lucide-react';
 
-import {AppShell, type NavItem, RequireAuth, UserMenu} from '@grov/shared';
+import {AppShell, type NavItem, RequireAuth, UserMenu} from '@pikazz/shared';
 
 import {paths} from '../paths';
 

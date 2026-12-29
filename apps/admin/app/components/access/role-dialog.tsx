@@ -4,9 +4,9 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {Controller, useForm} from 'react-hook-form';
 import {z} from 'zod';
 
-import {useCreateRole, usePermissionCatalogue, useUpdateRole} from '@grov/hooks';
-import type {Role} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
+import {useCreateRole, usePermissionCatalogue, useUpdateRole} from '@pikazz/hooks';
+import type {Role} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -23,7 +23,7 @@ import {
   Skeleton,
   Switch,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 const schema = z.object({
   name: z.string().trim().min(1, 'Name the role').max(80),

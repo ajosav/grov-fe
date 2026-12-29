@@ -9,11 +9,11 @@ import {
   useFoodPortfolio,
   useFoodPortfolioSummary,
   useMyStores,
-} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import type {FoodPortfolioRow} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
-import {Alert, Badge, Button, EmptyState, Pagination, Skeleton, toast} from '@grov/ui';
+} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import type {FoodPortfolioRow} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
+import {Alert, Badge, Button, EmptyState, Pagination, Skeleton, toast} from '@pikazz/ui';
 
 import {ProductsSelectionBar} from '../../components/catalogue/products/products-selection-bar';
 import {PageFrame, PageRail} from '../../components/common/page-frame';

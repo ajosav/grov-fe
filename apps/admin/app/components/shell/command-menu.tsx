@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react';
 import {Check, Inbox, MessagesSquare, Palette, Store} from 'lucide-react';
 import {useLocation, useNavigate} from 'react-router';
 
-import {useMyStores, useSwitchStore} from '@grov/hooks';
+import {useMyStores, useSwitchStore} from '@pikazz/hooks';
 import {
   CommandDialog,
   CommandEmpty,
@@ -12,7 +12,7 @@ import {
   CommandItem,
   CommandList,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {NavTrail} from '../../lib/shell/nav';
 import {paths} from '../../paths';

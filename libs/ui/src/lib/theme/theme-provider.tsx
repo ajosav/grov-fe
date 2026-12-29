@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 
-import {type ResolvedTheme, ThemePreference} from '@grov/models';
+import {type ResolvedTheme, ThemePreference} from '@pikazz/models';
 
 import {THEME_STORAGE_KEY} from './theme-script';
 

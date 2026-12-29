@@ -1,4 +1,4 @@
-import type {OtpChallengeSummary} from '@grov/models';
+import type {OtpChallengeSummary} from '@pikazz/models';
 
 import {createStore} from './create-store';
 

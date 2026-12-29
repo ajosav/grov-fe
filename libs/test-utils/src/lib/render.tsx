@@ -4,8 +4,8 @@ import {QueryClient, QueryClientProvider} from '@tanstack/react-query';
 import {render, type RenderOptions} from '@testing-library/react';
 import {createMemoryRouter, RouterProvider} from 'react-router';
 
-import {type Api, ApiProvider} from '@grov/api';
-import {ThemeProvider} from '@grov/ui';
+import {type Api, ApiProvider} from '@pikazz/api';
+import {ThemeProvider} from '@pikazz/ui';
 
 export function testQueryClient(): QueryClient {
   return new QueryClient({

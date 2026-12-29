@@ -3,9 +3,9 @@ import {useState} from 'react';
 import {ArrowDown, ArrowUp} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useDebounce, useFoodProducts, useProducts, useSetFoodProducts} from '@grov/hooks';
-import type {FoodProduct} from '@grov/models';
-import {Button, Combobox, Field, Skeleton} from '@grov/ui';
+import {useDebounce, useFoodProducts, useProducts, useSetFoodProducts} from '@pikazz/hooks';
+import type {FoodProduct} from '@pikazz/models';
+import {Button, Combobox, Field, Skeleton} from '@pikazz/ui';
 
 import {productPath} from '../../paths';
 import {FoodFormError, FoodSave} from './food-fields';

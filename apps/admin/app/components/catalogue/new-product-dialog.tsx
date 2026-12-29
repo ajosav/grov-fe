@@ -3,10 +3,10 @@ import {type ReactNode, useState} from 'react';
 import {Search} from 'lucide-react';
 import {useNavigate} from 'react-router';
 
-import {useDebounce, useFoods} from '@grov/hooks';
-import {PERMISSIONS} from '@grov/models';
-import type {Food} from '@grov/models';
-import {errorMessage, usePermissions} from '@grov/shared';
+import {useDebounce, useFoods} from '@pikazz/hooks';
+import {PERMISSIONS} from '@pikazz/models';
+import type {Food} from '@pikazz/models';
+import {errorMessage, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   DialogTrigger,
   Input,
   Skeleton,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {unitNoun} from '../../lib/catalogue/units';
 import {paths} from '../../paths';

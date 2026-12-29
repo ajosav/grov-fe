@@ -1,6 +1,6 @@
 import {lazy, Suspense} from 'react';
 
-import {Skeleton} from '@grov/ui';
+import {Skeleton} from '@pikazz/ui';
 
 import type {StoreMapProps} from './store-map';
 

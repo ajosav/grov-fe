@@ -16,7 +16,7 @@ Load only the reference for the action you are taking. Each one is the single so
 | Keep UI state (component state, a store, the URL)                                        | `references/state.md`                                    |
 | Touch sign-in, sessions, gates, permissions, roles, the store switcher                   | `references/auth.md`                                     |
 | Use colours, type, spacing, radius, shadows, dark mode                                   | `references/styling.md`                                  |
-| Build or change a component in `@grov/ui` or an app                                      | `references/components.md`                               |
+| Build or change a component in `@pikazz/ui` or an app                                    | `references/components.md`                               |
 | Build a form: validation, field errors, server errors                                    | `references/forms.md`                                    |
 | Make sure people can use it: labels, focus, keyboard, screen readers                     | `references/accessibility.md`                            |
 | Store anything in the browser; render user content; redirects; third-party scripts       | `references/security.md`                                 |
@@ -28,21 +28,21 @@ Unsure which applies? Read `references/layout.md` first; it maps every folder to
 
 ## Always true (no need to open a reference)
 
-- app → `@grov/shared` → `@grov/hooks` → `@grov/api` / `@grov/store` → `@grov/models`; `@grov/ui` → `@grov/models`. Import through `@grov/<lib>` only.
+- app → `@pikazz/shared` → `@pikazz/hooks` → `@pikazz/api` / `@pikazz/store` → `@pikazz/models`; `@pikazz/ui` → `@pikazz/models`. Import through `@pikazz/<lib>` only.
 - Tokens, not colours (`bg-surface text-ink border-line bg-primary text-ink-muted text-danger`); no `dark:` colour variants needed.
-- Server state = `@grov/hooks`; HTTP = `@grov/api`; types = `@grov/models` (generated from grov-be's OpenAPI).
+- Server state = `@pikazz/hooks`; HTTP = `@pikazz/api`; types = `@pikazz/models` (generated from grov-be's OpenAPI).
 - The server computes money, totals and states; money is integer kobo → `formatNaira` / `<Money>`.
 - Copy from `ApiError.code` → `errorMessage()`. Field errors → `error.fieldError('field')`.
 - `appConfig.brandName`, `PERMISSIONS.*`, `paths.*` — never literals.
-- Components: search `@grov/ui` and `@grov/shared` first, configure with props or variants, promote on the second app. Never copy or fork one (`components.md`).
+- Components: search `@pikazz/ui` and `@pikazz/shared` first, configure with props or variants, promote on the second app. Never copy or fork one (`components.md`).
 - Named exports only, except route modules and configs.
 
 ## Workflow
 
-1. Read the reference above, plus the files you'll change and one existing example of the same kind. For UI, search `@grov/ui` and `@grov/shared` before building: reuse, configure, promote, then create.
+1. Read the reference above, plus the files you'll change and one existing example of the same kind. For UI, search `@pikazz/ui` and `@pikazz/shared` before building: reuse, configure, promote, then create.
 2. Make the change following the reference's template (use `yarn gen:resource` for API resources).
 3. Run `yarn check:arch && yarn nx affected -t lint typecheck test build` (or `yarn verify`). Fix, don't silence: never edit lint/arch config, tsconfig, CI or generated files to get green.
 4. UI changes: check light and dark, 360px and desktop, keyboard only. Say what you checked.
 5. Commit as `type(scope): subject` (scope = project). Report what you ran and its result.
 
-Product rules (D-numbers) live in `../requirements/design/docs/00-context-and-decisions.md`; visual rules in `../.claude/skills/grov-design/SKILL.md`. Cite the decision in a comment when it explains _why_ code is the way it is.
+Product rules (D-numbers) live in `../requirements/design/docs/00-context-and-decisions.md`; visual rules in `../.claude/skills/pikazz-design/SKILL.md`. Cite the decision in a comment when it explains _why_ code is the way it is.

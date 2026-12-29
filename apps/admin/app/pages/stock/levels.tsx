@@ -3,9 +3,9 @@ import {useCallback, useEffect, useMemo, useState} from 'react';
 import {ArrowRight, Boxes, CalendarClock, PackagePlus} from 'lucide-react';
 import {Link, useSearchParams} from 'react-router';
 
-import {useDebounce, useFileUrls, useStockOverview, useStockSummary} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+import {useDebounce, useFileUrls, useStockOverview, useStockSummary} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -20,7 +20,7 @@ import {
   SelectValue,
   Skeleton,
   StatRail,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {PageFrame, PageRail, SectionTabs} from '../../components/common/page-frame';
 import {StockDialogs} from '../../components/stock/stock-dialogs';

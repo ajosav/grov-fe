@@ -18,10 +18,10 @@ import {
   useMyStores,
   useStockSummary,
   useTransfers,
-} from '@grov/hooks';
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {Badge, Button, cn, formatNaira, Skeleton} from '@grov/ui';
+} from '@pikazz/hooks';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {Badge, Button, cn, formatNaira, Skeleton} from '@pikazz/ui';
 
 import {formatCount} from '../../lib/catalogue/insight-format';
 import {paths, productPath} from '../../paths';

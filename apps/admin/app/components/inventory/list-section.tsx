@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 
-import {errorMessage} from '@grov/shared';
-import {Alert, Button, EmptyState, Skeleton} from '@grov/ui';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button, EmptyState, Skeleton} from '@pikazz/ui';
 
 export interface ListQuery {
   isPending: boolean;

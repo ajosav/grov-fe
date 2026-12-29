@@ -2,7 +2,7 @@ import {type KeyboardEvent} from 'react';
 
 import {Check} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 import {SIDEBAR_THEMES, sidebarThemeProps, useSidebarTheme} from '../../stores/sidebar-theme';
 

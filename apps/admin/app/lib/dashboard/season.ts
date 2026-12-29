@@ -1,4 +1,4 @@
-import type {FoodSeasonEntry} from '@grov/models';
+import type {FoodSeasonEntry} from '@pikazz/models';
 
 export const MONTH_LABELS = [
   'Jan',

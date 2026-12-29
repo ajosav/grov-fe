@@ -2,7 +2,7 @@
 export function TickerNote() {
   return (
     <p className="ticker-note note">
-      Sample items and prices, for illustration. Real prices are set per city when Grov opens.
+      Sample items and prices, for illustration. Real prices are set per city when Pikazz opens.
     </p>
   );
 }

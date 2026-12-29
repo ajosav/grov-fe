@@ -1,4 +1,4 @@
-import {PERIOD_PRESETS, type PeriodPreset, type PeriodValue} from '@grov/ui';
+import {PERIOD_PRESETS, type PeriodPreset, type PeriodValue} from '@pikazz/ui';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Lagos is UTC+1 all year (no daylight saving). */

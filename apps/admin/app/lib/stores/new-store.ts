@@ -1,6 +1,6 @@
 import {z} from 'zod';
 
-import {toE164Nigeria} from '@grov/ui';
+import {toE164Nigeria} from '@pikazz/ui';
 
 import {parseCoordinates, ZONE_RULES} from './geo';
 

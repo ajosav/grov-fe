@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 
-import {Panel} from '@grov/ui';
+import {Panel} from '@pikazz/ui';
 
 const asOf = new Intl.DateTimeFormat('en-NG', {
   timeZone: 'Africa/Lagos',

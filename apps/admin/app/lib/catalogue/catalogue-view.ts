@@ -1,6 +1,6 @@
-import type {CatalogueParams, CatalogueSort, CatalogueView} from '@grov/api';
-import {CATALOGUE_SORTS, CATALOGUE_VIEWS} from '@grov/api';
-import type {StockState} from '@grov/models';
+import type {CatalogueParams, CatalogueSort, CatalogueView} from '@pikazz/api';
+import {CATALOGUE_SORTS, CATALOGUE_VIEWS} from '@pikazz/api';
+import type {StockState} from '@pikazz/models';
 
 import {periodParams, type PeriodValue, readPeriod, writePeriod} from './insight-format';
 

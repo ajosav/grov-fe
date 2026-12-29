@@ -1,7 +1,7 @@
 import {RefreshCw} from 'lucide-react';
 
-import {useMyStores, useProductAnalyticsRefresh} from '@grov/hooks';
-import {Button, cn, PeriodPicker} from '@grov/ui';
+import {useMyStores, useProductAnalyticsRefresh} from '@pikazz/hooks';
+import {Button, cn, PeriodPicker} from '@pikazz/ui';
 
 import {StoreFilter} from './store-filter';
 import type {ReportScope} from './use-report-scope';

@@ -3,9 +3,9 @@ import {useMemo, useState} from 'react';
 import {CalendarClock, Download, PackagePlus, SlidersHorizontal} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useFileUrls, useStockOverview, useStockSummary} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type StockOverviewRow} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+import {useFileUrls, useStockOverview, useStockSummary} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type StockOverviewRow} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -15,7 +15,7 @@ import {
   Skeleton,
   StatRail,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ProductThumb} from '../../components/catalogue/product-thumb';
 import {PageFrame, PageRail} from '../../components/common/page-frame';

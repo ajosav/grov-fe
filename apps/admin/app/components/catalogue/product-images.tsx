@@ -2,9 +2,9 @@ import {useState} from 'react';
 
 import {ArrowLeft, ArrowRight, ImageOff, Trash2} from 'lucide-react';
 
-import {useFileUrls, useUploadImage} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
-import {Alert, Badge, Button, FileUpload} from '@grov/ui';
+import {useFileUrls, useUploadImage} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Badge, Button, FileUpload} from '@pikazz/ui';
 
 import {
   addImages,

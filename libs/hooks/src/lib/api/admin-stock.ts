@@ -6,8 +6,8 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import {queryKeys, type StockMovementParams, type StockOverviewParams, useApi} from '@grov/api';
-import type {StockSettingsBody} from '@grov/models';
+import {queryKeys, type StockMovementParams, type StockOverviewParams, useApi} from '@pikazz/api';
+import type {StockSettingsBody} from '@pikazz/models';
 
 const keys = queryKeys.adminStock;
 

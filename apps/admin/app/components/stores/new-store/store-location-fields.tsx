@@ -1,6 +1,6 @@
 import type {UseFormReturn} from 'react-hook-form';
 
-import {Card, Field, Input} from '@grov/ui';
+import {Card, Field, Input} from '@pikazz/ui';
 
 import {MAX_RADIUS_KM, MIN_RADIUS_KM, type NewStoreValues} from '../../../lib/stores/new-store';
 

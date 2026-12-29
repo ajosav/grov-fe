@@ -1,5 +1,5 @@
-import type {DeliveryConfig, DeliveryConfigPatch, DeliveryConfigSource} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+import type {DeliveryConfig, DeliveryConfigPatch, DeliveryConfigSource} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 export const CONFIG_KEYS = [
   'deliveryDays',

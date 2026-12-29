@@ -1,4 +1,4 @@
-import type {Category, CreateCategoryBody, UpdateCategoryBody} from '@grov/models';
+import type {Category, CreateCategoryBody, UpdateCategoryBody} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

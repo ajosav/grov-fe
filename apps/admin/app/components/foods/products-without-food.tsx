@@ -8,9 +8,9 @@ import {
   useLinkProductToFood,
   useProductsWithoutFood,
   useUpdateCategory,
-} from '@grov/hooks';
-import {PERMISSIONS, type ProductWithoutFood} from '@grov/models';
-import {Can, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {PERMISSIONS, type ProductWithoutFood} from '@pikazz/models';
+import {Can, usePermissions} from '@pikazz/shared';
 import {
   Button,
   Combobox,
@@ -23,7 +23,7 @@ import {
   DialogTitle,
   DialogTrigger,
   Field,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {ListSection} from '../inventory/list-section';
 import {FoodFormError} from './food-fields';

@@ -1,8 +1,8 @@
 import {CircleCheck} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {errorMessage} from '@grov/shared';
-import {Button, Skeleton} from '@grov/ui';
+import {errorMessage} from '@pikazz/shared';
+import {Button, Skeleton} from '@pikazz/ui';
 
 import type {StockCover} from '../../lib/dashboard/stock-timeline';
 import {productPath} from '../../paths';

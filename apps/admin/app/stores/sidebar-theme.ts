@@ -1,4 +1,4 @@
-import {createStore} from '@grov/store';
+import {createStore} from '@pikazz/store';
 
 /**
  * Sidebar themes. Each one re-scopes the colour tokens of the console frame,

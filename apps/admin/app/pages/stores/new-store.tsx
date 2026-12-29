@@ -5,9 +5,9 @@ import {ArrowLeft} from 'lucide-react';
 import {useForm} from 'react-hook-form';
 import {Link, useNavigate} from 'react-router';
 
-import {isApiError} from '@grov/api';
-import {useCities, useCreateStore, useSetDeliveryZone, useStores} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type Pin} from '@grov/models';
+import {isApiError} from '@pikazz/api';
+import {useCities, useCreateStore, useSetDeliveryZone, useStores} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type Pin} from '@pikazz/models';
 import {
   applyFieldErrors,
   errorMessage,
@@ -15,8 +15,8 @@ import {
   PageHeader,
   toastError,
   usePermissions,
-} from '@grov/shared';
-import {Alert, Button, toast, toE164Nigeria} from '@grov/ui';
+} from '@pikazz/shared';
+import {Alert, Button, toast, toE164Nigeria} from '@pikazz/ui';
 
 import {LazyStoreMap} from '../../components/stores/lazy-store-map';
 import {StoreDetailsFields} from '../../components/stores/new-store/store-details-fields';
