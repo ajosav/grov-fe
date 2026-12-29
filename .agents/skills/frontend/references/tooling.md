@@ -24,7 +24,7 @@ Vite reads `apps/<app>/.env.local` (copy `.env.example`). All `VITE_*` values ar
 ## Dependencies
 
 - Yarn 4, committed at `.yarn/releases` (`nodeLinker: node-modules`). CI installs with `--immutable` **[enforced]**. Install scripts of dependencies are disabled by Yarn's defaults; keep it that way.
-- Ask before adding one (CONTRIBUTING §5). Prefer what's here: radix-ui, lucide-react, TanStack Query, zustand, react-hook-form + zod, date-fns, sonner, class-variance-authority, axios (inside `@grov/api` only).
+- Ask before adding one (CONTRIBUTING §5). Prefer what's here: radix-ui, lucide-react, TanStack Query, zustand, react-hook-form + zod, date-fns, sonner, class-variance-authority, axios (inside `@pikazz/api` only).
 - Banned, with replacements, in `eslint.config.mjs` **[enforced]**: moment, moment-timezone, formik, yup, js-cookie, crypto-js, lodash, classnames, react-router-dom, `@radix-ui/*`.
 - Root `package.json` holds versions; each app/lib `package.json` lists what it uses (`workspace:*` for internal libs).
 

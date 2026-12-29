@@ -1,6 +1,6 @@
 import {isRouteErrorResponse, Link} from 'react-router';
 
-import {Button} from '@grov/ui';
+import {Button} from '@pikazz/ui';
 
 /** Body for each app's root ErrorBoundary and catch-all route. */
 export function RouteErrorContent({error}: {error?: unknown}) {

@@ -1,7 +1,7 @@
 import {CookingPot} from 'lucide-react';
 
-import type {FoodDetail} from '@grov/models';
-import {Badge, EmptyState} from '@grov/ui';
+import type {FoodDetail} from '@pikazz/models';
+import {Badge, EmptyState} from '@pikazz/ui';
 
 import {foodLabel} from '../food-fields';
 

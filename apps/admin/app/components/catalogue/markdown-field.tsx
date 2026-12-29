@@ -2,7 +2,7 @@ import {forwardRef, useRef, useState} from 'react';
 
 import {Bold, Italic, Link2, List, ListOrdered} from 'lucide-react';
 
-import {Button, cn, Markdown, Segmented, Textarea} from '@grov/ui';
+import {Button, cn, Markdown, Segmented, Textarea} from '@pikazz/ui';
 
 import {type Edit, insertLink, toggleList, wrapSelection} from '../../lib/catalogue/markdown';
 

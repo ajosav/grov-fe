@@ -2,7 +2,7 @@ import type {ReactNode} from 'react';
 
 import {ArrowRight} from 'lucide-react';
 
-import {Badge, Button, cn} from '@grov/ui';
+import {Badge, Button, cn} from '@pikazz/ui';
 
 export interface InsightCardProps {
   title: ReactNode;

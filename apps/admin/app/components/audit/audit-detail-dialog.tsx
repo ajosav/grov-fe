@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 
-import {useAuditLog} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useAuditLog} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -18,7 +18,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {subjectKindLabel} from '../../lib/audit/subject';
 import {formatMomentSeconds} from '../../lib/format/dates';

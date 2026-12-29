@@ -1,6 +1,6 @@
 import type {FieldPath, FieldValues, UseFormReturn} from 'react-hook-form';
 
-import {isApiError} from '@grov/api';
+import {isApiError} from '@pikazz/api';
 
 export interface AppliedFieldErrors {
   /** Form fields that now show a message under them, in the order grov-be listed them. */

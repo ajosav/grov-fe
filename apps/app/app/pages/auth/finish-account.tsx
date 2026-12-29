@@ -1,8 +1,8 @@
 import {Navigate} from 'react-router';
 
-import {useMe} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {AccountGates, AuthLayout, FullPageSpinner, useSignOutAndLeave} from '@grov/shared';
+import {useMe} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {AccountGates, AuthLayout, FullPageSpinner, useSignOutAndLeave} from '@pikazz/shared';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/finish-account';

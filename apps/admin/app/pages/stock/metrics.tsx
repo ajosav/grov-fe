@@ -2,10 +2,10 @@ import {type ReactNode, useEffect, useMemo, useState} from 'react';
 
 import {Link} from 'react-router';
 
-import {useStockMovements, useStockOverview, useStockSummary} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type StockOverviewRow} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
-import {Alert, ColumnChart, formatNaira, Panel, Segmented, Skeleton} from '@grov/ui';
+import {useStockMovements, useStockOverview, useStockSummary} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type StockOverviewRow} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
+import {Alert, ColumnChart, formatNaira, Panel, Segmented, Skeleton} from '@pikazz/ui';
 
 import {PageFrame, SectionTabs} from '../../components/common/page-frame';
 import {RestockBadge} from '../../components/stock/restock-badge';

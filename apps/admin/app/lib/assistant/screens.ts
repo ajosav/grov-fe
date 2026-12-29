@@ -1,5 +1,5 @@
-import {type AssistantAdminScreenLink, PERMISSIONS} from '@grov/models';
-import {hasPermissions, type PermissionRequirement} from '@grov/shared';
+import {type AssistantAdminScreenLink, PERMISSIONS} from '@pikazz/models';
+import {hasPermissions, type PermissionRequirement} from '@pikazz/shared';
 
 import {paths, productPath} from '../../paths';
 

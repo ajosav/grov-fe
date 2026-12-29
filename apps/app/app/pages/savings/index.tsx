@@ -1,8 +1,8 @@
 import {PiggyBank} from 'lucide-react';
 
-import {appConfig} from '@grov/models';
-import {PageHeader} from '@grov/shared';
-import {Card, EmptyState} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
+import {Card, EmptyState} from '@pikazz/ui';
 
 import type {Route} from './+types/index';
 

@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 
-import {Alert, Button} from '@grov/ui';
+import {Alert, Button} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 

@@ -1,6 +1,6 @@
 import {useSearchParams} from 'react-router';
 
-import type {OrderItemType, OrderRevenueSource} from '@grov/models';
+import type {OrderItemType, OrderRevenueSource} from '@pikazz/models';
 
 /** Meal plans are not an order type yet, so choosing it explains that instead of asking the server. */
 export type OrderTypeFilter = OrderItemType | 'ALL' | 'MEAL_PLAN';

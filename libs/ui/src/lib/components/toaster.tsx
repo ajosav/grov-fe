@@ -4,7 +4,7 @@ import {useTheme} from '../theme/theme-provider';
 
 export {toast} from 'sonner';
 
-/** Toasts follow the app theme and Grov tokens. Mount once, inside ThemeProvider. */
+/** Toasts follow the app theme and Pikazz tokens. Mount once, inside ThemeProvider. */
 export function Toaster(props: ToasterProps) {
   const {resolved} = useTheme();
   return (

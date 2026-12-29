@@ -14,7 +14,7 @@ import {
   type OrderStatsParams,
   queryKeys,
   useApi,
-} from '@grov/api';
+} from '@pikazz/api';
 
 const keys = queryKeys.adminProductAnalytics;
 

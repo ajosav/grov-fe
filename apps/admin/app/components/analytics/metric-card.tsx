@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 
-import {ChangeBadge, cn, Skeleton} from '@grov/ui';
+import {ChangeBadge, cn, Skeleton} from '@pikazz/ui';
 
 export interface MetricCardProps {
   label: string;

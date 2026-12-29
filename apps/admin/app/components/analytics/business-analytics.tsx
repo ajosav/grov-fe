@@ -2,8 +2,8 @@ import {useState} from 'react';
 
 import {Link} from 'react-router';
 
-import {useCatalogueAnalytics} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useCatalogueAnalytics} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   BarList,
@@ -14,7 +14,7 @@ import {
   Skeleton,
   Sparkline,
   TrendChart,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   formatBps,

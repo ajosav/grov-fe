@@ -1,7 +1,7 @@
 import {Link} from 'react-router';
 
-import {appConfig} from '@grov/models';
-import {AuthLayout, ForgotPasswordForm} from '@grov/shared';
+import {appConfig} from '@pikazz/models';
+import {AuthLayout, ForgotPasswordForm} from '@pikazz/shared';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/forgot-password';

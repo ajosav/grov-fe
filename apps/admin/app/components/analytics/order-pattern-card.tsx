@@ -1,7 +1,7 @@
 import {useState} from 'react';
 
-import type {OrderPattern} from '@grov/models';
-import {ColumnChart, Panel, Segmented, Skeleton} from '@grov/ui';
+import type {OrderPattern} from '@pikazz/models';
+import {ColumnChart, Panel, Segmented, Skeleton} from '@pikazz/ui';
 
 import {formatCount} from '../../lib/catalogue/insight-format';
 import {

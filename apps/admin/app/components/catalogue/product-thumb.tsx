@@ -1,6 +1,6 @@
 import {ImageOff} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 /** A square cover photo, or a quiet placeholder when the product has none yet. */
 export function ProductThumb({

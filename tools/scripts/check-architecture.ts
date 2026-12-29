@@ -97,7 +97,7 @@ const permissionKeys = new Set(
     : []
 );
 
-const ALLOWED_DEEP = new Set(['@grov/ui/styles.css', '@grov/ui/tokens.css']);
+const ALLOWED_DEEP = new Set(['@pikazz/ui/styles.css', '@pikazz/ui/tokens.css']);
 const LIB_BANNED: Record<string, RegExp> = {
   'libs/models': /^(react|react-dom|react-router|@tanstack\/|axios|zustand|radix-ui)/,
   // TanStack Table is presentation; TanStack Query is data and stays out of ui.
@@ -128,12 +128,12 @@ for (const file of files) {
 
   for (const {specifier, line, clause} of importsOf(code)) {
     // deep-import: libraries are used through their public index only
-    if (/^@grov\/[^/]+\/.+/.test(specifier) && !ALLOWED_DEEP.has(specifier)) {
+    if (/^@pikazz\/[^/]+\/.+/.test(specifier) && !ALLOWED_DEEP.has(specifier)) {
       report(
         file,
         line,
         'deep-import',
-        `import "${specifier}" through "@grov/${specifier.split('/')[1]}"`
+        `import "${specifier}" through "@pikazz/${specifier.split('/')[1]}"`
       );
     }
     if (specifier.startsWith('.') && /(^|\/)\.\.\/(\.\.\/)*(libs|apps)\//.test(specifier)) {
@@ -141,7 +141,7 @@ for (const file of files) {
         file,
         line,
         'deep-import',
-        `relative import "${specifier}" crosses a project; use @grov/<lib>`
+        `relative import "${specifier}" crosses a project; use @pikazz/<lib>`
       );
     }
     // lib-purity: what each lib may not depend on (third-party side of the Nx boundaries)
@@ -149,11 +149,11 @@ for (const file of files) {
     if (banned && !test && banned.test(specifier)) {
       report(file, line, 'lib-purity', `${proj} may not import "${specifier}"`);
     }
-    // http-client: only @grov/api talks HTTP
+    // http-client: only @pikazz/api talks HTTP
     if (specifier === 'axios' && proj !== 'libs/api') {
-      report(file, line, 'http-client', 'only @grov/api may import axios');
+      report(file, line, 'http-client', 'only @pikazz/api may import axios');
     }
-    // query-hooks: server state hooks live in @grov/hooks
+    // query-hooks: server state hooks live in @pikazz/hooks
     if (
       specifier === '@tanstack/react-query' &&
       QUERY_HOOKS.test(clause) &&
@@ -164,15 +164,15 @@ for (const file of files) {
         file,
         line,
         'query-hooks',
-        'useQuery/useMutation belong in @grov/hooks; import the hook from there'
+        'useQuery/useMutation belong in @pikazz/hooks; import the hook from there'
       );
     }
   }
 
-  // http-client: no fetch() outside @grov/api
+  // http-client: no fetch() outside @pikazz/api
   for (const m of code.matchAll(/\bfetch\s*\(/g)) {
     if (proj !== 'libs/api' && !test)
-      report(file, lineOf(code, m.index ?? 0), 'http-client', 'use @grov/api, not fetch()');
+      report(file, lineOf(code, m.index ?? 0), 'http-client', 'use @pikazz/api, not fetch()');
   }
 
   // env-access: VITE_* read in one place
@@ -182,7 +182,7 @@ for (const file of files) {
         file,
         lineOf(code, m.index ?? 0),
         'env-access',
-        `read configuration through appConfig (@grov/models), not ${m[0]}`
+        `read configuration through appConfig (@pikazz/models), not ${m[0]}`
       );
     }
   }
@@ -190,8 +190,8 @@ for (const file of files) {
   // brand-literal: the product name is configuration (D65). Exempt: the config
   // default itself, and the website (marketing copy and wordmark).
   if (!proj.startsWith('apps/website') && r !== 'libs/models/src/lib/config.ts') {
-    const withoutImports = code.replace(/@grov\//g, '@x/');
-    for (const m of withoutImports.matchAll(/['"`>][^'"`<\n]*\bgrov\b[^'"`<\n]*/gi)) {
+    const withoutImports = code.replace(/@pikazz\//g, '@x/');
+    for (const m of withoutImports.matchAll(/['"`>][^'"`<\n]*\b(?:grov|pikazz)\b[^'"`<\n]*/gi)) {
       report(
         file,
         lineOf(code, m.index ?? 0),
@@ -226,7 +226,7 @@ for (const file of files) {
         file,
         lineOf(code, m.index ?? 0),
         'storage-access',
-        `${m[1]} outside its owners; use createStore (@grov/store)`
+        `${m[1]} outside its owners; use createStore (@pikazz/store)`
       );
     }
   }
@@ -254,7 +254,7 @@ for (const file of files) {
 // component-reuse: app components never fork a shared primitive or each other
 const SHARED_COMPONENTS = new Map<string, string>();
 for (const dir of ['libs/ui/src/lib/components', 'libs/shared/src/lib']) {
-  const lib = dir.startsWith('libs/ui') ? '@grov/ui' : '@grov/shared';
+  const lib = dir.startsWith('libs/ui') ? '@pikazz/ui' : '@pikazz/shared';
   for (const file of walk(join(ROOT, dir))) {
     const base = basename(file);
     if (!base.endsWith('.tsx') || base.endsWith('.test.tsx')) continue;

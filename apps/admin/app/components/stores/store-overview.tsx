@@ -6,10 +6,10 @@ import {Controller, useForm} from 'react-hook-form';
 import {Link} from 'react-router';
 import {z} from 'zod';
 
-import {isApiError} from '@grov/api';
-import {useCities, useUpdateStore} from '@grov/hooks';
-import type {AdminStoreDetail} from '@grov/models';
-import {applyFieldErrors, errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useCities, useUpdateStore} from '@pikazz/hooks';
+import type {AdminStoreDetail} from '@pikazz/models';
+import {applyFieldErrors, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -27,7 +27,7 @@ import {
   SelectValue,
   toast,
   toE164Nigeria,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatCoordinates, parseCoordinates} from '../../lib/stores/geo';
 import {storePath} from '../../paths';

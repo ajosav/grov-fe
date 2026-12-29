@@ -9,10 +9,10 @@ import {
   useMyStores,
   usePutListing,
   useStoreMarkups,
-} from '@grov/hooks';
-import {appConfig, PERMISSIONS, type StoreListing} from '@grov/models';
-import {Can, errorMessage, PageHeader} from '@grov/shared';
-import {Alert, Banner, Button, Card, ConfirmDialog, EmptyState, Skeleton, toast} from '@grov/ui';
+} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS, type StoreListing} from '@pikazz/models';
+import {Can, errorMessage, PageHeader} from '@pikazz/shared';
+import {Alert, Banner, Button, Card, ConfirmDialog, EmptyState, Skeleton, toast} from '@pikazz/ui';
 
 import {AddListingsDialog} from '../../components/catalogue/add-listings-dialog';
 import {CopyListingsDialog} from '../../components/catalogue/copy-listings-dialog';

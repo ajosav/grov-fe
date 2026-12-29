@@ -1,6 +1,6 @@
 import {Link} from 'react-router';
 
-import type {CatalogueSort} from '@grov/api';
+import type {CatalogueSort} from '@pikazz/api';
 import {
   Button,
   Checkbox,
@@ -11,7 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {CatalogueState, ColumnKey} from '../../../lib/catalogue/catalogue-view';
 import {formatBps, formatCount, formatQty} from '../../../lib/catalogue/insight-format';

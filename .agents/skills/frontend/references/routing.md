@@ -10,9 +10,9 @@ React Router 7, framework mode, config routes. `app` and `admin` are SPAs (`ssr:
 2. Create `app/pages/<area>/<name>.tsx` (route layouts live in `app/layouts/`; `app/routes.ts` is the only route wiring):
 
 ```tsx
-import {useOrders} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {PageHeader} from '@grov/shared';
+import {useOrders} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
 
 import type {Route} from './+types/orders';
 
@@ -31,11 +31,11 @@ export default function Orders() {
 
 ## Data in routes
 
-Call `@grov/hooks` inside the page. No `clientLoader` for API data: TanStack Query owns caching, retries and invalidation (`data.md`). Every data view handles loading, empty and error states.
+Call `@pikazz/hooks` inside the page. No `clientLoader` for API data: TanStack Query owns caching, retries and invalidation (`data.md`). Every data view handles loading, empty and error states.
 
 Filters, tabs, search and pagination that should survive reload or be shareable live in the URL (`useSearchParams`), not in component state (`state.md`).
 
-## Guards (from `@grov/shared`)
+## Guards (from `@pikazz/shared`)
 
 | Guard                                | Where                             | Does                                                                   |
 | ------------------------------------ | --------------------------------- | ---------------------------------------------------------------------- |
@@ -51,7 +51,7 @@ Filters, tabs, search and pagination that should survive reload or be shareable 
 Declare them on the route module; the console layout enforces them for the whole matched chain:
 
 ```tsx
-import {PERMISSIONS} from '@grov/models';
+import {PERMISSIONS} from '@pikazz/models';
 
 import type {AdminRouteHandle} from '../../lib/access/route-access';
 

@@ -1,7 +1,7 @@
 /*
  * Public website styles, ported verbatim from requirements/site/index.html.
- * Colours, radii and shadows come from the design tokens (@grov/ui/tokens.css);
- * fonts are the @grov/ui self-hosted faces. Do not add Tailwind here: this page
+ * Colours, radii and shadows come from the design tokens (@pikazz/ui/tokens.css);
+ * fonts are the @pikazz/ui self-hosted faces. Do not add Tailwind here: this page
  * has its own hand-tuned layout and Tailwind's preflight would change it.
  */
 /* Page-level aliases only. Every colour, radius and shadow comes from tokens.css. */

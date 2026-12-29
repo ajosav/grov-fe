@@ -1,4 +1,4 @@
-import {Segmented} from '@grov/ui';
+import {Segmented} from '@pikazz/ui';
 
 import type {ListingState} from '../../../lib/catalogue/listings';
 

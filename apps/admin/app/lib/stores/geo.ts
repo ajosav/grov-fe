@@ -1,4 +1,4 @@
-import type {GeoJsonMultiPolygon, Pin} from '@grov/models';
+import type {GeoJsonMultiPolygon, Pin} from '@pikazz/models';
 
 /** A GeoJSON position: `[longitude, latitude]`. */
 export type Position = [number, number];

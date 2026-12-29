@@ -4,9 +4,9 @@ import {
   useAssistantConversation,
   useAssistantConversations,
   useDeleteAssistantConversation,
-} from '@grov/hooks';
-import type {AssistantConversation} from '@grov/models';
-import {Button} from '@grov/ui';
+} from '@pikazz/hooks';
+import type {AssistantConversation} from '@pikazz/models';
+import {Button} from '@pikazz/ui';
 
 import type {AdminAssistantBlock, AssistantMessage} from './assistant-context';
 import {AssistantMessageItem} from './assistant-message';

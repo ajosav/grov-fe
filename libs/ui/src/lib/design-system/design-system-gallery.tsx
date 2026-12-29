@@ -61,16 +61,16 @@ import {
   Tooltip,
 } from '../components';
 import {
-  GrovSection,
   InsightsSection,
   MoreFieldsSection,
   NavigationSection,
+  PikazzSection,
   RichDataDemos,
 } from './more-sections';
 import {Row, Section, sectionId, SECTIONS} from './parts';
 
 /**
- * Every @grov/ui token and component on one page, in the current theme.
+ * Every @pikazz/ui token and component on one page, in the current theme.
  * Mounted at /design-system in the app and admin (dev, or VITE_SHOW_DESIGN_SYSTEM).
  * Add a section here whenever you add or change a component.
  */
@@ -188,8 +188,8 @@ export function DesignSystemGallery() {
           <Logo />
           <h1 className="text-title-lg">Design system</h1>
           <p className="max-w-2xl text-body text-ink-muted">
-            Tokens and components from <code>@grov/ui</code>. Switch the theme to check both. Visual
-            rules live in the design skill.
+            Tokens and components from <code>@pikazz/ui</code>. Switch the theme to check both.
+            Visual rules live in the design skill.
           </p>
         </div>
         <ThemeToggle />
@@ -466,7 +466,7 @@ export function DesignSystemGallery() {
         </Row>
       </Section>
 
-      <GrovSection />
+      <PikazzSection />
 
       <NavigationSection />
 

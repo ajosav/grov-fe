@@ -1,6 +1,6 @@
-import {useMyStores} from '@grov/hooks';
-import {usePermissions} from '@grov/shared';
-import {Field, MultiCombobox, Segmented} from '@grov/ui';
+import {useMyStores} from '@pikazz/hooks';
+import {usePermissions} from '@pikazz/shared';
+import {Field, MultiCombobox, Segmented} from '@pikazz/ui';
 
 import type {AvailabilityChoice} from '../../lib/catalogue/product-details';
 import {hasAllStores} from '../../lib/stores/store-rules';

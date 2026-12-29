@@ -1,9 +1,9 @@
 import {useNavigate, useSearchParams} from 'react-router';
 
-import {useClientConfig} from '@grov/hooks';
-import {appConfig, Audience} from '@grov/models';
-import {AuthLayout, EmailStep, GoogleSignInButton, safeRedirect} from '@grov/shared';
-import {Separator} from '@grov/ui';
+import {useClientConfig} from '@pikazz/hooks';
+import {appConfig, Audience} from '@pikazz/models';
+import {AuthLayout, EmailStep, GoogleSignInButton, safeRedirect} from '@pikazz/shared';
+import {Separator} from '@pikazz/ui';
 
 import {paths} from '../../paths';
 import type {Route} from './+types/sign-in';

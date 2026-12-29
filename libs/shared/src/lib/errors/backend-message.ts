@@ -1,5 +1,5 @@
-import {isApiError} from '@grov/api';
-import {ErrorCode} from '@grov/models';
+import {isApiError} from '@pikazz/api';
+import {ErrorCode} from '@pikazz/models';
 
 /**
  * The message grov-be sent, word for word. Requests that never got an answer from grov-be

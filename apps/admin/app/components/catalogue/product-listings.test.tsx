@@ -1,8 +1,8 @@
 import {screen} from '@testing-library/react';
 
-import type {Api} from '@grov/api';
-import type {Product} from '@grov/models';
-import {renderWithProviders} from '@grov/test-utils';
+import type {Api} from '@pikazz/api';
+import type {Product} from '@pikazz/models';
+import {renderWithProviders} from '@pikazz/test-utils';
 
 import {ProductListings} from './product-listings';
 

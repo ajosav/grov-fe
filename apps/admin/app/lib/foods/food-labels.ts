@@ -1,4 +1,4 @@
-import type {FoodGroup, FoodSeasonStatus, FoodSetupGap, FoodStatus} from '@grov/models';
+import type {FoodGroup, FoodSeasonStatus, FoodSetupGap, FoodStatus} from '@pikazz/models';
 
 /** Plain words for the food groups, as ops say them. */
 export const FOOD_GROUP_LABEL: Record<FoodGroup, string> = {

@@ -2,10 +2,10 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {Controller, useForm, useWatch} from 'react-hook-form';
 import {z} from 'zod';
 
-import {useCities, useFoodAvailability, useMyStores, useSetFoodAvailability} from '@grov/hooks';
-import {PERMISSIONS, type SetFoodAvailabilityBody} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {Button, Field, Input, Panel, Skeleton} from '@grov/ui';
+import {useCities, useFoodAvailability, useMyStores, useSetFoodAvailability} from '@pikazz/hooks';
+import {PERMISSIONS, type SetFoodAvailabilityBody} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {Button, Field, Input, Panel, Skeleton} from '@pikazz/ui';
 
 import {
   fieldError,

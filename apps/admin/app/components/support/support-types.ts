@@ -1,6 +1,6 @@
 /**
  * Support inbox shapes. Front-end only until grov-be's `support` module ships
- * (see "Support in the admin console"); then these come from @grov/models.
+ * (see "Support in the admin console"); then these come from @pikazz/models.
  */
 export type ConversationStatus = 'OPEN' | 'PENDING' | 'RESOLVED';
 

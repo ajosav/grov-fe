@@ -2,9 +2,9 @@ import {useState} from 'react';
 
 import {MailPlus} from 'lucide-react';
 
-import {useInviteAction, useInvites} from '@grov/hooks';
-import {type AdminInvite, type AdminInviteStatus, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage} from '@grov/shared';
+import {useInviteAction, useInvites} from '@pikazz/hooks';
+import {type AdminInvite, type AdminInviteStatus, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -20,7 +20,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatMoment} from '../../lib/format/dates';
 

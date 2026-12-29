@@ -1,5 +1,5 @@
 {
-  "name": "@grov/shared",
+  "name": "@pikazz/shared",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,10 +8,10 @@
     ".": "./src/index.ts"
   },
   "dependencies": {
-    "@grov/api": "workspace:*",
-    "@grov/hooks": "workspace:*",
-    "@grov/models": "workspace:*",
-    "@grov/store": "workspace:*",
-    "@grov/ui": "workspace:*"
+    "@pikazz/api": "workspace:*",
+    "@pikazz/hooks": "workspace:*",
+    "@pikazz/models": "workspace:*",
+    "@pikazz/store": "workspace:*",
+    "@pikazz/ui": "workspace:*"
   }
 }

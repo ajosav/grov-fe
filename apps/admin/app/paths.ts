@@ -41,7 +41,7 @@ export const paths = {
   stockLocations: '/stock/locations',
   suppliers: '/stock/suppliers',
 
-  /** Food is what Grov sells: its own section, ahead of the catalogue. */
+  /** Food is what Pikazz sells: its own section, ahead of the catalogue. */
   foods: '/foods',
   newFood: '/foods/new',
   foodSetup: '/foods/setup',

@@ -8,9 +8,9 @@ import {
   useLinkProductToFood,
   useProductsWithoutFood,
   useUpdateCategory,
-} from '@grov/hooks';
-import {PERMISSIONS, type ProductWithoutFood} from '@grov/models';
-import {Can, errorMessage, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {PERMISSIONS, type ProductWithoutFood} from '@pikazz/models';
+import {Can, errorMessage, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -27,7 +27,7 @@ import {
   DialogTrigger,
   EmptyState,
   Field,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {FoodFormError} from './food-fields';
 

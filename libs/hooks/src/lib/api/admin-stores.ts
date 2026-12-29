@@ -1,6 +1,6 @@
 import {useInfiniteQuery, useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys, useApi} from '@grov/api';
+import {queryKeys, useApi} from '@pikazz/api';
 import type {
   AdminStoreDetail,
   CoverageCheckBody,
@@ -8,7 +8,7 @@ import type {
   SetDeliveryZoneBody,
   StoreStatus,
   UpdateStoreBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 export interface StoreFilters {
   status?: StoreStatus;

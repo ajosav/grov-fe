@@ -1,9 +1,11 @@
 import {ArrowRight, ArrowUpRight, ChevronDown, ClipboardList, PiggyBank, Store} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {useMe} from '@grov/hooks';
-import {appConfig} from '@grov/models';
-import {Button, IconTile} from '@grov/ui';
+import {useMe} from '@pikazz/hooks';
+import {appConfig} from '@pikazz/models';
+import {PageHeader} from '@pikazz/shared';
+import {Card, EmptyState} from '@pikazz/ui';
+import {Button, IconTile} from '@pikazz/ui';
 
 import {HomeRefresh} from '../components/home/home-refresh';
 import {paths} from '../paths';

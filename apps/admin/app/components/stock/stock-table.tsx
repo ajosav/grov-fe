@@ -1,7 +1,7 @@
 import {Link} from 'react-router';
 
-import type {StockSort} from '@grov/api';
-import type {StockOverviewRow} from '@grov/models';
+import type {StockSort} from '@pikazz/api';
+import type {StockOverviewRow} from '@pikazz/models';
 import {
   cn,
   formatNaira,
@@ -11,7 +11,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatQty} from '../../lib/catalogue/insight-format';
 import {formatPace, priceMoveText} from '../../lib/stock/stock-format';

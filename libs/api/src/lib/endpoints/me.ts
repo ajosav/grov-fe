@@ -1,4 +1,4 @@
-import type {AuthResponse, ClientConfig, ConsentBody, Me, UpdateMeBody} from '@grov/models';
+import type {AuthResponse, ClientConfig, ConsentBody, Me, UpdateMeBody} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

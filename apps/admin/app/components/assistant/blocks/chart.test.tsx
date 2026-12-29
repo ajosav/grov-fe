@@ -1,6 +1,6 @@
 import {render, screen} from '@testing-library/react';
 
-import type {AssistantAdminChart} from '@grov/models';
+import type {AssistantAdminChart} from '@pikazz/models';
 
 import {AssistantChart} from './chart';
 

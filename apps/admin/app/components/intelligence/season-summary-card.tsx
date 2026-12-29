@@ -2,8 +2,8 @@ import type {ReactNode} from 'react';
 
 import {CalendarClock, CalendarMinus, CalendarPlus, Leaf} from 'lucide-react';
 
-import {Skeleton} from '@grov/ui';
-import {cn} from '@grov/ui';
+import {Skeleton} from '@pikazz/ui';
+import {cn} from '@pikazz/ui';
 
 import {
   MONTH_LABELS,

@@ -2,9 +2,9 @@ import {useState} from 'react';
 
 import {MoreHorizontal} from 'lucide-react';
 
-import {useDelistProductAt, useProductListings, usePutProductListing} from '@grov/hooks';
-import {type Product, type ProductListing} from '@grov/models';
-import {errorMessage} from '@grov/shared';
+import {useDelistProductAt, useProductListings, usePutProductListing} from '@pikazz/hooks';
+import {type Product, type ProductListing} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
   Skeleton,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {listingState, sellingBody} from '../../lib/catalogue/listings';
 import {formatAmount} from '../../lib/catalogue/units';

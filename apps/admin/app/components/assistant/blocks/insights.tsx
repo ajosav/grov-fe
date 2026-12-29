@@ -1,8 +1,8 @@
 import {Link} from 'react-router';
 
-import type {AssistantAdminInsights} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {Badge, Button} from '@grov/ui';
+import type {AssistantAdminInsights} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {Badge, Button} from '@pikazz/ui';
 
 import {adminAssistantPath} from '../../../lib/assistant/screens';
 import {BlockSurface} from './block-surface';

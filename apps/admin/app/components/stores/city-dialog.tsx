@@ -4,10 +4,10 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {Controller, useForm} from 'react-hook-form';
 import {z} from 'zod';
 
-import {isApiError} from '@grov/api';
-import {useCreateCity, useUpdateCity} from '@grov/hooks';
-import type {AdminCity, CityStatus} from '@grov/models';
-import {applyFieldErrors, errorMessage} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useCreateCity, useUpdateCity} from '@pikazz/hooks';
+import type {AdminCity, CityStatus} from '@pikazz/models';
+import {applyFieldErrors, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -26,7 +26,7 @@ import {
   SelectTrigger,
   SelectValue,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {type ConfigDraft, draftErrors, toDraft, toPatch} from '../../lib/stores/delivery-config';
 import {DeliveryConfigFields, inheritedFrom} from './delivery-config-fields';

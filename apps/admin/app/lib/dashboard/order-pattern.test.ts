@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {OrderBucket} from '@grov/models';
+import type {OrderBucket} from '@pikazz/models';
 
 import {bucketLabel, bucketTitle, busiest, patternSentence} from './order-pattern';
 

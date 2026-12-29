@@ -1,4 +1,4 @@
-import type {Category, CategoryTint} from '@grov/models';
+import type {Category, CategoryTint} from '@pikazz/models';
 
 export const CATEGORY_TINTS: Record<CategoryTint, {label: string; hint: string}> = {
   GRAIN: {label: 'Grains', hint: 'Rice, beans, garri, flour. Dry goods.'},

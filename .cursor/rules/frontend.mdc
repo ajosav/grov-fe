@@ -3,4 +3,4 @@ description: Frontend changes in grov-fe — routes and pages, components, styli
 alwaysApply: false
 ---
 
-Read `.agents/skills/frontend/SKILL.md` and then only the reference file it points to for this change. Follow `AGENTS.md` and `CONTRIBUTING.md`. For anything visual also read `../.claude/skills/grov-design/SKILL.md`.
+Read `.agents/skills/frontend/SKILL.md` and then only the reference file it points to for this change. Follow `AGENTS.md` and `CONTRIBUTING.md`. For anything visual also read `../.claude/skills/pikazz-design/SKILL.md`.

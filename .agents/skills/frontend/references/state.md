@@ -4,14 +4,14 @@ _Part of the `frontend` skill. **[enforced]** = checked by ESLint, `check:arch`,
 
 Pick the smallest home that works:
 
-| State                                                                                     | Home                                                                              |
-| ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Anything from the API                                                                     | TanStack Query via `@grov/hooks` (`data.md`) — never copied into state or a store |
-| One component (open/closed, input draft, hover)                                           | `useState` / `useReducer`                                                         |
-| A form                                                                                    | react-hook-form (`forms.md`)                                                      |
-| Filters, tabs, search, selected item, page cursor that should survive reload or be shared | URL search params (`useSearchParams`)                                             |
-| Shared by several screens of one flow, client-only (sign-in steps, a multi-step wizard)   | a Zustand store in `@grov/store`                                                  |
-| App-wide dependency (API client, theme, query client)                                     | context from a provider in `AppProviders`                                         |
+| State                                                                                     | Home                                                                                |
+| ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Anything from the API                                                                     | TanStack Query via `@pikazz/hooks` (`data.md`) — never copied into state or a store |
+| One component (open/closed, input draft, hover)                                           | `useState` / `useReducer`                                                           |
+| A form                                                                                    | react-hook-form (`forms.md`)                                                        |
+| Filters, tabs, search, selected item, page cursor that should survive reload or be shared | URL search params (`useSearchParams`)                                               |
+| Shared by several screens of one flow, client-only (sign-in steps, a multi-step wizard)   | a Zustand store in `@pikazz/store`                                                  |
+| App-wide dependency (API client, theme, query client)                                     | context from a provider in `AppProviders`                                           |
 
 ## Stores
 
@@ -27,7 +27,7 @@ export const usePlanSetupStore = createStore<PlanSetupState>(
 );
 ```
 
-- Create stores with `createStore` from `@grov/store`; it namespaces persisted keys with the cookie prefix. Direct `localStorage`/`sessionStorage` use is limited to the known owners (theme, device id, `createStore`) **[enforced: `check:arch` storage-access]**.
+- Create stores with `createStore` from `@pikazz/store`; it namespaces persisted keys with the cookie prefix. Direct `localStorage`/`sessionStorage` use is limited to the known owners (theme, device id, `createStore`) **[enforced: `check:arch` storage-access]**.
 - Persist only what must survive a reload, with `partialize`. `session` for a flow, `local` for a preference.
 - Never persist tokens, tickets, server data or PII beyond what the flow needs (the sign-in store keeps the email for the tab, the registration ticket in memory only) — `security.md`.
 - Select narrowly: `useSignInStore(s => s.email)`, not the whole store.

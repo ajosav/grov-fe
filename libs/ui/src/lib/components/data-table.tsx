@@ -50,7 +50,7 @@ export interface DataTableProps<TData> {
 
 /**
  * Admin list tables: TanStack Table for column logic, our Table for looks.
- * Data, paging and filtering come from @grov/hooks; this only renders.
+ * Data, paging and filtering come from @pikazz/hooks; this only renders.
  */
 export function DataTable<TData>({
   columns,

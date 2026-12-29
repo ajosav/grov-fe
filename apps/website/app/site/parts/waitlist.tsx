@@ -6,7 +6,7 @@ const VARIANTS = {
     className: 'wl fade',
     style: {animationDelay: '.6s'},
     boxClass: 'wl-box frost',
-    hint: 'We’ll text you once when Grov opens in your area. No spam.',
+    hint: 'We’ll text you once when Pikazz opens in your area. No spam.',
   },
   end: {
     id: undefined,
@@ -49,7 +49,7 @@ export function Waitlist({variant}: {variant: keyof typeof VARIANTS}) {
       return;
     }
     setDone(
-      `We’ll text 0${digits.slice(0, 3)} ••• ${digits.slice(-4)} once, when Grov opens ${
+      `We’ll text 0${digits.slice(0, 3)} ••• ${digits.slice(-4)} once, when Pikazz opens ${
         city ? `in ${city}` : 'near you'
       }.`
     );

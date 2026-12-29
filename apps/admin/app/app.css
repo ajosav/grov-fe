@@ -1,4 +1,4 @@
-@import '@grov/ui/styles.css';
+@import '@pikazz/ui/styles.css';
 
 /* Admin sidebar: panels slide in from the side they come from. */
 @keyframes admin-slide-forward {
@@ -136,7 +136,7 @@
   .admin-row-in,
   .admin-settle,
   .admin-bump {
-    animation-name: grov-fade;
+    animation-name: pikazz-fade;
   }
   .admin-ping::after {
     animation: none;

@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 
-import {type PermissionKey, PERMISSIONS} from '@grov/models';
-import type {PermissionRequirement} from '@grov/shared';
+import {type PermissionKey, PERMISSIONS} from '@pikazz/models';
+import type {PermissionRequirement} from '@pikazz/shared';
 
 import {paths} from '../../paths';
 import {activeTrail, firstPage, flattenNav, visibleNav} from './nav';

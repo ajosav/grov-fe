@@ -7,7 +7,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {foodPath} from '../../../paths';
 

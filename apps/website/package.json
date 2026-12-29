@@ -1,11 +1,11 @@
 {
-  "name": "@grov/website",
+  "name": "@pikazz/website",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@grov/models": "workspace:*",
-    "@grov/ui": "workspace:*",
+    "@pikazz/models": "workspace:*",
+    "@pikazz/ui": "workspace:*",
     "@react-router/node": "^7.0.0",
     "isbot": "^5.0.0",
     "react": "^19.0.0",

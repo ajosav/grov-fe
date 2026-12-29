@@ -3,9 +3,9 @@ import {type ReactNode, useEffect, useMemo, useState} from 'react';
 import {ChevronRight, Menu, PanelLeft, Search} from 'lucide-react';
 import {Link, useLocation} from 'react-router';
 
-import {useMediaQuery} from '@grov/hooks';
-import {usePermissions, UserMenu} from '@grov/shared';
-import {Button, cn, Dialog, DialogContent, DialogTitle, Kbd} from '@grov/ui';
+import {useMediaQuery} from '@pikazz/hooks';
+import {usePermissions, UserMenu} from '@pikazz/shared';
+import {Button, cn, Dialog, DialogContent, DialogTitle, Kbd} from '@pikazz/ui';
 
 import {useFullBleed} from '../../lib/access/route-access';
 import {activeTrail, firstPage, flattenNav, type NavTrail, visibleNav} from '../../lib/shell/nav';

@@ -11,7 +11,7 @@ export function BudgetSection() {
             Your budget is a guide, <span className="hl">not a wall.</span>
           </h2>{' '}
           <p className="lead">
-            Grov always shows the full plan and the full total. If it's above your budget, you'll
+            Pikazz always shows the full plan and the full total. If it's above your budget, you'll
             know exactly by how much, and checkout still works.
           </p>{' '}
         </div>{' '}
@@ -42,7 +42,7 @@ export function BudgetSection() {
                   <use href="#i-spark" />
                 </svg>
                 <span>
-                  <b>Fit to budget is optional.</b> Grov suggests swaps and you tick the lines you
+                  <b>Fit to budget is optional.</b> Pikazz suggests swaps and you tick the lines you
                   want changed. Nothing else moves.
                 </span>
               </div>{' '}

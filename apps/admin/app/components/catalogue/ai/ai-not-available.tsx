@@ -1,6 +1,6 @@
 import {Sparkles} from 'lucide-react';
 
-import {Badge, EmptyState, Panel} from '@grov/ui';
+import {Badge, EmptyState, Panel} from '@pikazz/ui';
 
 const PLANNED = [
   'Why sales moved: stock-outs, fewer viewers, conversion, price or store mix, in naira',

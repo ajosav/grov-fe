@@ -1,6 +1,6 @@
 # grov-fe
 
-Web frontends for Grov (working name, D65): the public website, the customer web app and the admin console, in one Nx monorepo with shared libraries. Backend: [`../grov-be`](../grov-be).
+Web frontends for Pikazz (working name, D65): the public website, the customer web app and the admin console, in one Nx monorepo with shared libraries. Backend: [`../grov-be`](../grov-be).
 
 ## Start
 
@@ -20,22 +20,22 @@ The apps talk to grov-be on `VITE_API_BASE_URL` (default `http://localhost:3000`
 
 ## Projects
 
-| Project          | Path              |                                                                               |
-| ---------------- | ----------------- | ----------------------------------------------------------------------------- |
-| website          | `apps/website`    | Marketing site, prerendered static HTML                                       |
-| app              | `apps/app`        | Customer web app: email-code and Google sign-in, account, theme               |
-| admin            | `apps/admin`      | Admin console: password/Google sign-in, store switcher, roles and permissions |
-| @grov/ui         | `libs/ui`         | Design tokens (light + dark), Tailwind theme, primitives                      |
-| @grov/shared     | `libs/shared`     | Providers, auth screens and guards, permissions, layouts                      |
-| @grov/hooks      | `libs/hooks`      | TanStack Query hooks                                                          |
-| @grov/api        | `libs/api`        | HTTP client (cookies, CSRF, refresh), endpoints, query keys                   |
-| @grov/store      | `libs/store`      | Zustand stores for client-only state                                          |
-| @grov/models     | `libs/models`     | OpenAPI-generated types, permission keys, error codes, config                 |
-| @grov/test-utils | `libs/test-utils` | Test setup, render helpers, fixtures                                          |
+| Project            | Path              |                                                                               |
+| ------------------ | ----------------- | ----------------------------------------------------------------------------- |
+| website            | `apps/website`    | Marketing site, prerendered static HTML                                       |
+| app                | `apps/app`        | Customer web app: email-code and Google sign-in, account, theme               |
+| admin              | `apps/admin`      | Admin console: password/Google sign-in, store switcher, roles and permissions |
+| @pikazz/ui         | `libs/ui`         | Design tokens (light + dark), Tailwind theme, primitives                      |
+| @pikazz/shared     | `libs/shared`     | Providers, auth screens and guards, permissions, layouts                      |
+| @pikazz/hooks      | `libs/hooks`      | TanStack Query hooks                                                          |
+| @pikazz/api        | `libs/api`        | HTTP client (cookies, CSRF, refresh), endpoints, query keys                   |
+| @pikazz/store      | `libs/store`      | Zustand stores for client-only state                                          |
+| @pikazz/models     | `libs/models`     | OpenAPI-generated types, permission keys, error codes, config                 |
+| @pikazz/test-utils | `libs/test-utils` | Test setup, render helpers, fixtures                                          |
 
 ## Stack
 
-React 19 · React Router 7 (framework mode; SPA for the apps, prerender for the website) · Vite 7 · TypeScript 5.9 (strict) · Tailwind CSS 4 on Grov tokens · radix-ui · TanStack Query 5 · Zustand 5 · react-hook-form + zod 4 · axios · Vitest 4 + Testing Library · ESLint 9 + Prettier 3 · Nx 21 · Yarn 4.
+React 19 · React Router 7 (framework mode; SPA for the apps, prerender for the website) · Vite 7 · TypeScript 5.9 (strict) · Tailwind CSS 4 on Pikazz tokens · radix-ui · TanStack Query 5 · Zustand 5 · react-hook-form + zod 4 · axios · Vitest 4 + Testing Library · ESLint 9 + Prettier 3 · Nx 21 · Yarn 4.
 
 ## Everyday commands
 

@@ -7,10 +7,10 @@ import {
   useFoodCommodity,
   useFoodUnits,
   useProposeFoodCommodity,
-} from '@grov/hooks';
-import {type CommodityProfile, type FoodDetail, PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
-import {Badge, Button, Field, Input, Panel, Skeleton, Textarea} from '@grov/ui';
+} from '@pikazz/hooks';
+import {type CommodityProfile, type FoodDetail, PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
+import {Badge, Button, Field, Input, Panel, Skeleton, Textarea} from '@pikazz/ui';
 
 import {commodityTone, fieldError, FoodFormError, FoodSave, FoodSelect} from './food-fields';
 

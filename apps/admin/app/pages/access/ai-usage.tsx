@@ -3,9 +3,9 @@ import {type ReactNode, useState} from 'react';
 import {BarChart3} from 'lucide-react';
 import {useSearchParams} from 'react-router';
 
-import {useAdminAiUsage, useAdminAiUsageFor} from '@grov/hooks';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+import {useAdminAiUsage, useAdminAiUsageFor} from '@pikazz/hooks';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -31,7 +31,7 @@ import {
   TableHeader,
   TableRow,
   writePeriod,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {AdminRouteHandle} from '../../lib/access/route-access';
 import {formatUsd} from '../../lib/assistant/format-usd';

@@ -1,4 +1,4 @@
-import type {AuditActionKind, AuditFacets} from '@grov/models';
+import type {AuditActionKind, AuditFacets} from '@pikazz/models';
 
 export type AuditFilterField =
   'kind' | 'module' | 'action' | 'entity' | 'entityId' | 'actor' | 'store';

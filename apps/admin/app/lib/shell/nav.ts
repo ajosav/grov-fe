@@ -40,8 +40,8 @@ import {
 } from 'lucide-react';
 import {matchPath} from 'react-router';
 
-import {PERMISSIONS} from '@grov/models';
-import type {PermissionRequirement} from '@grov/shared';
+import {PERMISSIONS} from '@pikazz/models';
+import type {PermissionRequirement} from '@pikazz/shared';
 
 import {paths} from '../../paths';
 

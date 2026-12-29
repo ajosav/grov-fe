@@ -25,7 +25,7 @@ import {
   Segmented,
   Tag,
   Textarea,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {CustomerCard} from './customer-card';
 import {RelateDialog} from './relate-dialog';

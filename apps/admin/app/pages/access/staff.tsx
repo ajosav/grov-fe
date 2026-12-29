@@ -3,9 +3,9 @@ import {useState} from 'react';
 import {Plus, Search} from 'lucide-react';
 import {useSearchParams} from 'react-router';
 
-import {useDebounce, useRoles} from '@grov/hooks';
-import {type AdminInviteStatus, appConfig, PERMISSIONS, type StaffStatus} from '@grov/models';
-import {Can, PageHeader} from '@grov/shared';
+import {useDebounce, useRoles} from '@pikazz/hooks';
+import {type AdminInviteStatus, appConfig, PERMISSIONS, type StaffStatus} from '@pikazz/models';
+import {Can, PageHeader} from '@pikazz/shared';
 import {
   Button,
   Input,
@@ -19,7 +19,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {InviteDialog} from '../../components/access/invite-dialog';
 import {InvitesTable} from '../../components/access/invites-table';

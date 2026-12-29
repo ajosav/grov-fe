@@ -11,7 +11,7 @@ Rules marked **[enforced]** are checked by a tool (ESLint, `check:arch`, typeche
 3. **Auth tokens never touch JavaScript.** They live in httpOnly cookies set by grov-be. Nothing secret in `localStorage`, `sessionStorage`, logs or `VITE_*` variables. **[enforced: `check:arch` storage-access, ESLint bans js-cookie / crypto-js]**
 4. **Tokens, not colours.** Every colour comes from the design tokens, so dark mode works everywhere. **[enforced: ESLint palette rule, `check:arch` token-colors]**
 5. **Dependencies flow one way:** app → shared → hooks → api / store → models; ui → models. Apps never import each other; libraries are used through their public index. **[enforced: `@nx/enforce-module-boundaries`, `check:arch` deep-import, lib-purity]**
-6. **Server state lives in TanStack Query hooks in `@grov/hooks`; HTTP only in `@grov/api`.** **[enforced: `check:arch` query-hooks, http-client]**
+6. **Server state lives in TanStack Query hooks in `@pikazz/hooks`; HTTP only in `@pikazz/api`.** **[enforced: `check:arch` query-hooks, http-client]**
 7. **Types the API describes are generated, never hand-written** (`yarn generate:api-types`).
 8. **The product name is configuration** (D65): `appConfig.brandName`. **[enforced: `check:arch` brand-literal]**
 9. **Permission keys come from `PERMISSIONS`**, and the UI check is a courtesy: grov-be enforces every permission. **[enforced: `check:arch` permission-literal]**
@@ -19,7 +19,7 @@ Rules marked **[enforced]** are checked by a tool (ESLint, `check:arch`, typeche
 
 ### Product rules every screen follows
 
-From `../requirements/design/docs/` and the grov-design skill (`../.claude/skills/grov-design/SKILL.md`):
+From `../requirements/design/docs/` and the pikazz-design skill (`../.claude/skills/pikazz-design/SKILL.md`):
 
 - **Budget is a guide** (D11): overage is neutral text, never an error colour, never blocks checkout.
 - **Every price before payment shows its status** (`<PriceStatus>`: Locked, Estimate, Updated, Price changed, Out of stock).
@@ -59,7 +59,7 @@ Technical rules and templates are kept in the `frontend` skill so humans and AI 
 | Client-only state (component state, Zustand stores, URL state) | [`state.md`](.agents/skills/frontend/references/state.md)                 |
 | Sign-in, sessions, gates, permissions, store switcher          | [`auth.md`](.agents/skills/frontend/references/auth.md)                   |
 | Tokens, type, spacing, dark mode                               | [`styling.md`](.agents/skills/frontend/references/styling.md)             |
-| Building and changing components in `@grov/ui` and apps        | [`components.md`](.agents/skills/frontend/references/components.md)       |
+| Building and changing components in `@pikazz/ui` and apps      | [`components.md`](.agents/skills/frontend/references/components.md)       |
 | Forms, validation, server field errors                         | [`forms.md`](.agents/skills/frontend/references/forms.md)                 |
 | Accessibility                                                  | [`accessibility.md`](.agents/skills/frontend/references/accessibility.md) |
 | Security and privacy in the browser                            | [`security.md`](.agents/skills/frontend/references/security.md)           |
@@ -77,12 +77,12 @@ Same flow as grov-be.
 - **Branches**: short-lived, from `qa`. Start the name with `feat-`, `feature-`, `feat/` or `feature/` (`fix`, `chore` the same way), then the project and what changed, e.g. `feat/admin-roles-editor`. Keep them rebased on `qa`.
 - **Commits**: Conventional Commits **[enforced by commit-msg hook and CI]**: `type(scope): subject`. Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`, `style`. Scope = project (`website`, `app`, `admin`, `ui`, `shared`, `hooks`, `api`, `store`, `models`, `test-utils`) or `tooling`, `ci`, `deps`, `docs`, `repo`. Example: `feat(admin): edit role permissions`. Breaking changes to a shared lib API add `!` and a `BREAKING CHANGE:` footer.
 - **Hooks** (installed by `yarn install`): pre-commit runs ESLint fix + Prettier on staged files; commit-msg runs commitlint; pre-push runs `check:arch` and affected lint/typecheck/tests. CI is the full gate. Don't bypass hooks with `--no-verify`.
-- **Pull requests**: one concern per PR. Fill in the template, with screenshots (light and dark, phone and desktop) for UI changes. Changes to auth, the `@grov/api` client, tooling/CI or money screens get a second reviewer (team convention). Claude reviews every PR against these rules (`.github/workflows/claude-code-review.yml`).
+- **Pull requests**: one concern per PR. Fill in the template, with screenshots (light and dark, phone and desktop) for UI changes. Changes to auth, the `@pikazz/api` client, tooling/CI or money screens get a second reviewer (team convention). Claude reviews every PR against these rules (`.github/workflows/claude-code-review.yml`).
 
 ### Definition of done
 
 - [ ] `yarn verify` passes
-- [ ] New API usage goes through `gen:resource` / `@grov/api` + `@grov/hooks`; types regenerated if the spec changed
+- [ ] New API usage goes through `gen:resource` / `@pikazz/api` + `@pikazz/hooks`; types regenerated if the spec changed
 - [ ] Loading, empty and error states exist for every new data view
 - [ ] Checked in light and dark, at 360px and desktop width, with keyboard only
 - [ ] Admin pages and actions declare their permissions; nav matches

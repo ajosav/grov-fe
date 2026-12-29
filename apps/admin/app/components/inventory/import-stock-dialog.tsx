@@ -2,8 +2,8 @@ import {type ReactNode, useState} from 'react';
 
 import {CheckCircle2, FileUp} from 'lucide-react';
 
-import {useMe, useMyStores, useStartStockImport, useStockImportJob} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useMe, useMyStores, useStartStockImport, useStockImportJob} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -18,7 +18,7 @@ import {
   FileUpload,
   Label,
   Progress,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {newKey} from '../../lib/inventory/inventory-format';
 

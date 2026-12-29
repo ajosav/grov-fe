@@ -1,4 +1,4 @@
-import type {AuditLogItem} from '@grov/models';
+import type {AuditLogItem} from '@pikazz/models';
 
 import {formatMomentSeconds} from '../format/dates';
 import {subjectKindLabel, subjectName} from './subject';

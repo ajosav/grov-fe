@@ -12,9 +12,9 @@ import {
   useMe,
   useMyStores,
   useUpdateProduct,
-} from '@grov/hooks';
-import {appConfig, type CatalogueRow, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+} from '@pikazz/hooks';
+import {appConfig, type CatalogueRow, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -29,7 +29,7 @@ import {
   SelectValue,
   Skeleton,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {NewProductDialog} from '../../components/catalogue/new-product-dialog';
 import {ImportPricesDialog} from '../../components/catalogue/products/import-prices-dialog';

@@ -1,7 +1,7 @@
 import {type ReactNode, useId} from 'react';
 
-import type {DeliveryConfig} from '@grov/models';
-import {AmountInput, cn, Input, Segmented, Switch} from '@grov/ui';
+import type {DeliveryConfig} from '@pikazz/models';
+import {AmountInput, cn, Input, Segmented, Switch} from '@pikazz/ui';
 
 import {
   CONFIG_HINT,

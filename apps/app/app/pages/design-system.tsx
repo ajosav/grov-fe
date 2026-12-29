@@ -1,6 +1,6 @@
-import {appConfig} from '@grov/models';
-import {RouteErrorContent} from '@grov/shared';
-import {DesignSystemGallery} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {RouteErrorContent} from '@pikazz/shared';
+import {DesignSystemGallery} from '@pikazz/ui';
 
 import type {Route} from './+types/design-system';
 

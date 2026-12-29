@@ -1,9 +1,9 @@
 import {Check} from 'lucide-react';
 import {Link, useSearchParams} from 'react-router';
 
-import {useFoodPortfolio, useFoodPortfolioSummary} from '@grov/hooks';
-import {appConfig, type FoodSetupGap, PERMISSIONS} from '@grov/models';
-import {errorMessage, PageHeader} from '@grov/shared';
+import {useFoodPortfolio, useFoodPortfolioSummary} from '@pikazz/hooks';
+import {appConfig, type FoodSetupGap, PERMISSIONS} from '@pikazz/models';
+import {errorMessage, PageHeader} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -26,7 +26,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {PageFrame, PageRail} from '../../components/common/page-frame';
 import {FoodGlyph, FoodStatusBadge, SetupGaps} from '../../components/foods/food-badges';

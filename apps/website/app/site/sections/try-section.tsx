@@ -13,7 +13,7 @@ export function TrySection() {
             Who are you feeding? Watch the plan <span className="hl">add up.</span>
           </h2>{' '}
           <p className="lead">
-            Change the numbers and the slip reprints. This is how Grov sizes a plan, using sample
+            Change the numbers and the slip reprints. This is how Pikazz sizes a plan, using sample
             Lagos prices. Real plans use live prices for your area.
           </p>{' '}
         </div>{' '}

@@ -1,7 +1,7 @@
 import {useMutation, useQuery, useQueryClient} from '@tanstack/react-query';
 
-import {isApiError, queryKeys, useApi} from '@grov/api';
-import type {Me, UpdateMeBody} from '@grov/models';
+import {isApiError, queryKeys, useApi} from '@pikazz/api';
+import type {Me, UpdateMeBody} from '@pikazz/models';
 
 /**
  * The signed-in person, or `null` when signed out. This is the one source of

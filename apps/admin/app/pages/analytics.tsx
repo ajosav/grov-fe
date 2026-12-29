@@ -3,8 +3,8 @@ import type {ReactNode} from 'react';
 import {ArrowRight, ChartColumnBig, History, PackageSearch, ShoppingBasket} from 'lucide-react';
 import {Link} from 'react-router';
 
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {PageHeader, usePermissions} from '@grov/shared';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {PageHeader, usePermissions} from '@pikazz/shared';
 
 import {BusinessAnalytics} from '../components/analytics/business-analytics';
 import {OrdersOverview} from '../components/analytics/orders-overview';

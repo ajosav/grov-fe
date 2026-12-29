@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {Category} from '@grov/models';
+import type {Category} from '@pikazz/models';
 
 import {categoryPath, categoryRows} from './categories';
 

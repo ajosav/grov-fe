@@ -3,7 +3,7 @@ import {type ReactNode, useState} from 'react';
 import {BarChart3, ChevronDown, Eye, EyeOff, Pencil, Tag} from 'lucide-react';
 import {Link, useNavigate} from 'react-router';
 
-import type {CatalogueRow} from '@grov/models';
+import type {CatalogueRow} from '@pikazz/models';
 import {
   Checkbox,
   cn,
@@ -12,7 +12,7 @@ import {
   formatNaira,
   Money,
   SplitButton,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatBps, formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {formatDay} from '../../../lib/format/dates';

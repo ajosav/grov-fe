@@ -1,6 +1,6 @@
 import {Columns3, Search, SlidersHorizontal, X} from 'lucide-react';
 
-import type {AdminStoreOption, FoodGroup} from '@grov/models';
+import type {AdminStoreOption, FoodGroup} from '@pikazz/models';
 import {
   Badge,
   Button,
@@ -17,7 +17,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {FOOD_GROUP_LABEL, FOOD_STATUS} from '../../../lib/foods/food-labels';
 import {

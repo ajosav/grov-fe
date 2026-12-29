@@ -2,9 +2,9 @@ import {type ReactNode} from 'react';
 
 import {Navigate, Outlet, useLocation} from 'react-router';
 
-import {useMe} from '@grov/hooks';
-import {Gate} from '@grov/models';
-import {Alert, Button, Spinner} from '@grov/ui';
+import {useMe} from '@pikazz/hooks';
+import {Gate} from '@pikazz/models';
+import {Alert, Button, Spinner} from '@pikazz/ui';
 
 import {type PermissionRequirement, usePermissions} from './access';
 

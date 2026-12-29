@@ -1,7 +1,7 @@
 import {type ReactNode} from 'react';
 
-import {appConfig} from '@grov/models';
-import {Logo, ThemeToggle} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {Logo, ThemeToggle} from '@pikazz/ui';
 
 export interface AuthLayoutProps {
   title: ReactNode;

@@ -6,7 +6,7 @@ import type {
   ProductAvailability,
   SizeInput,
   UpdateProductBody,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import {markdownProblem} from './markdown';
 import {parseTags} from './products';

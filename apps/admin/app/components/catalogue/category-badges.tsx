@@ -1,5 +1,5 @@
-import type {CategoryTint} from '@grov/models';
-import {Badge, type BadgeProps} from '@grov/ui';
+import type {CategoryTint} from '@pikazz/models';
+import {Badge, type BadgeProps} from '@pikazz/ui';
 
 import {CATEGORY_TINTS} from '../../lib/catalogue/categories';
 

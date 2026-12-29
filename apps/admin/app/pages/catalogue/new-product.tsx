@@ -5,18 +5,18 @@ import {ArrowLeft} from 'lucide-react';
 import {useForm} from 'react-hook-form';
 import {Link, useLocation, useNavigate, useSearchParams} from 'react-router';
 
-import {isApiError} from '@grov/api';
+import {isApiError} from '@pikazz/api';
 import {
   useCategories,
   useCreateProduct,
   useFood,
   useLinkProductToFood,
   useReplacePrepOptions,
-} from '@grov/hooks';
-import type {Food} from '@grov/models';
-import {appConfig, PERMISSIONS} from '@grov/models';
-import {applyFieldErrors, errorMessage, PageHeader, toastError} from '@grov/shared';
-import {Alert, Button, Card, Skeleton, toast} from '@grov/ui';
+} from '@pikazz/hooks';
+import type {Food} from '@pikazz/models';
+import {appConfig, PERMISSIONS} from '@pikazz/models';
+import {applyFieldErrors, errorMessage, PageHeader, toastError} from '@pikazz/shared';
+import {Alert, Button, Card, Skeleton, toast} from '@pikazz/ui';
 
 import {DetailsStep} from '../../components/catalogue/new-product/details-step';
 import {MoreStep} from '../../components/catalogue/new-product/more-step';

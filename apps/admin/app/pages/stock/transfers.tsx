@@ -13,15 +13,15 @@ import {
   useTransfer,
   useTransfers,
   useTransferStep,
-} from '@grov/hooks';
+} from '@pikazz/hooks';
 import {
   appConfig,
   PERMISSIONS,
   type StockTransfer,
   type StockTransferLine,
   type TransferStatus,
-} from '@grov/models';
-import {Can, errorMessage, PageHeader, usePermissions} from '@grov/shared';
+} from '@pikazz/models';
+import {Can, errorMessage, PageHeader, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -51,7 +51,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {QuantityInput} from '../../components/common/quantity-input';
 import {ListSection} from '../../components/inventory/list-section';

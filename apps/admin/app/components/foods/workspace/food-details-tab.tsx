@@ -1,6 +1,6 @@
 import {type ReactNode, useEffect} from 'react';
 
-import type {FoodDetail} from '@grov/models';
+import type {FoodDetail} from '@pikazz/models';
 
 import {PageRail} from '../../common/page-frame';
 import {scrollToSection, SettingsIndex, type SettingsIndexItem} from '../../common/settings-layout';

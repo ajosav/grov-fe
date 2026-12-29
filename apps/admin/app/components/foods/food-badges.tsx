@@ -21,8 +21,8 @@ import {
 } from 'lucide-react';
 import {Link} from 'react-router';
 
-import type {FoodGroup, FoodSetupGap, FoodStatus} from '@grov/models';
-import {Badge, cn, Tooltip} from '@grov/ui';
+import type {FoodGroup, FoodSetupGap, FoodStatus} from '@pikazz/models';
+import {Badge, cn, Tooltip} from '@pikazz/ui';
 
 import {FOOD_GROUP_LABEL, FOOD_STATUS, SETUP_GAP} from '../../lib/foods/food-labels';
 import {foodPath} from '../../paths';

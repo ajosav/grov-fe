@@ -1,6 +1,6 @@
 import {Sparkles} from 'lucide-react';
 
-import {cn} from '@grov/ui';
+import {cn} from '@pikazz/ui';
 
 import {useAssistantPanel} from './assistant-context';
 

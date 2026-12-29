@@ -1,8 +1,8 @@
 import {ArrowRight} from 'lucide-react';
 import {Link} from 'react-router';
 
-import type {FoodPortfolioSummary} from '@grov/models';
-import {ChangeBadge, formatNaira, Skeleton, StatRail} from '@grov/ui';
+import type {FoodPortfolioSummary} from '@pikazz/models';
+import {ChangeBadge, formatNaira, Skeleton, StatRail} from '@pikazz/ui';
 
 import {formatBps, formatCount, longDay} from '../../../lib/catalogue/insight-format';
 import {FOOD_GROUP_LABEL} from '../../../lib/foods/food-labels';

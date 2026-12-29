@@ -1,7 +1,7 @@
 import {Boxes, CalendarClock, PackageX, TrendingDown, Users} from 'lucide-react';
 
-import {PERMISSIONS} from '@grov/models';
-import {usePermissions} from '@grov/shared';
+import {PERMISSIONS} from '@pikazz/models';
+import {usePermissions} from '@pikazz/shared';
 import {
   cn,
   formatNaira,
@@ -13,7 +13,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatCount, formatQty} from '../../../lib/catalogue/insight-format';
 import {coverText, coverTone} from '../../../lib/foods/food-labels';

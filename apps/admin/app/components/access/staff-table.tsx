@@ -2,9 +2,9 @@ import {type ReactNode, useState} from 'react';
 
 import {MoreHorizontal, UsersRound} from 'lucide-react';
 
-import {type StaffAction, type StaffFilters, useMe, useStaff, useStaffAction} from '@grov/hooks';
-import {PERMISSIONS, type StaffMember} from '@grov/models';
-import {Can, errorMessage} from '@grov/shared';
+import {type StaffAction, type StaffFilters, useMe, useStaff, useStaffAction} from '@pikazz/hooks';
+import {PERMISSIONS, type StaffMember} from '@pikazz/models';
+import {Can, errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -25,7 +25,7 @@ import {
   TableHeader,
   TableRow,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {formatDay} from '../../lib/format/dates';
 import {StaffAccessDialog} from './staff-access-dialog';

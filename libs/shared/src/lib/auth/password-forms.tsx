@@ -9,9 +9,9 @@ import {
   usePasswordSignIn,
   useResetLinkCheck,
   useResetPassword,
-} from '@grov/hooks';
-import {type Audience, type AuthResponse} from '@grov/models';
-import {Alert, Button, Field, Input, PasswordInput, Skeleton} from '@grov/ui';
+} from '@pikazz/hooks';
+import {type Audience, type AuthResponse} from '@pikazz/models';
+import {Alert, Button, Field, Input, PasswordInput, Skeleton} from '@pikazz/ui';
 
 import {errorMessage} from '../errors';
 import {isTurnstileEnabled, Turnstile, type TurnstileHandle} from './turnstile';

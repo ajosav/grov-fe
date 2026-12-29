@@ -1,9 +1,9 @@
 import {Percent} from 'lucide-react';
 
-import type {PriceMarkupValue} from '@grov/models';
-import {PERMISSIONS} from '@grov/models';
-import {Can} from '@grov/shared';
-import {Button, Card} from '@grov/ui';
+import type {PriceMarkupValue} from '@pikazz/models';
+import {PERMISSIONS} from '@pikazz/models';
+import {Can} from '@pikazz/shared';
+import {Button, Card} from '@pikazz/ui';
 
 import {describeMarkup} from '../../../lib/catalogue/markups';
 

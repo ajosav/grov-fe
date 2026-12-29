@@ -6,8 +6,8 @@ import {
   RequirePermission,
   usePermissions,
   useSignOutAndLeave,
-} from '@grov/shared';
-import {Button} from '@grov/ui';
+} from '@pikazz/shared';
+import {Button} from '@pikazz/ui';
 
 import {AdminShell} from '../components/shell/admin-shell';
 import {useRouteRequirement} from '../lib/access/route-access';

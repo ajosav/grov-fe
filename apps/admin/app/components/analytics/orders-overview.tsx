@@ -1,6 +1,6 @@
-import {useOrderStats} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
-import {Alert, Button, formatNaira, Segmented} from '@grov/ui';
+import {useOrderStats} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button, formatNaira, Segmented} from '@pikazz/ui';
 
 import {formatCount, longDay} from '../../lib/catalogue/insight-format';
 import type {ReportScope} from '../common/use-report-scope';

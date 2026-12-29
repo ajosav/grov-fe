@@ -1,5 +1,5 @@
-import type {CityStatus, StoreStatus} from '@grov/models';
-import {Badge, type BadgeProps} from '@grov/ui';
+import type {CityStatus, StoreStatus} from '@pikazz/models';
+import {Badge, type BadgeProps} from '@pikazz/ui';
 
 export const CITY_STATUS: Record<
   CityStatus,

@@ -1,7 +1,7 @@
 import type {ReactNode} from 'react';
 
-import type {AdminStoreOption, Product} from '@grov/models';
-import {PeriodPicker} from '@grov/ui';
+import type {AdminStoreOption, Product} from '@pikazz/models';
+import {PeriodPicker} from '@pikazz/ui';
 
 import type {PeriodValue} from '../../../lib/catalogue/insight-format';
 import {StoreFilter} from '../../common/store-filter';

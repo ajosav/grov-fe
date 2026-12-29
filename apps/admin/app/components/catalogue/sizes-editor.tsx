@@ -2,7 +2,7 @@ import {useState} from 'react';
 
 import {ArrowDown, ArrowUp, Plus, Trash2} from 'lucide-react';
 
-import type {SizeSellMode} from '@grov/models';
+import type {SizeSellMode} from '@pikazz/models';
 import {
   Alert,
   AmountInput,
@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {
   emptySize,

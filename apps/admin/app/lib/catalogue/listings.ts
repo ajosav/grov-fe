@@ -1,4 +1,4 @@
-import type {StoreListing} from '@grov/models';
+import type {StoreListing} from '@pikazz/models';
 
 export type ListingState = 'ACTIVE' | 'PAUSED' | 'DELISTED';
 

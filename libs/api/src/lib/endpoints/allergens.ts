@@ -1,4 +1,4 @@
-import type {Allergen} from '@grov/models';
+import type {Allergen} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

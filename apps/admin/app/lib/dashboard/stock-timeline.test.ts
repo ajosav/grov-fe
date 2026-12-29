@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {CatalogueRow} from '@grov/models';
+import type {CatalogueRow} from '@pikazz/models';
 
 import {coverStatus, formatDaysLeft, stockCover} from './stock-timeline';
 

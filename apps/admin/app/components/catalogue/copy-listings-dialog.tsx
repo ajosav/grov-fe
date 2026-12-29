@@ -1,7 +1,7 @@
 import {type ReactNode, useState} from 'react';
 
-import {useCopyListings, useMyStores} from '@grov/hooks';
-import {errorMessage} from '@grov/shared';
+import {useCopyListings, useMyStores} from '@pikazz/hooks';
+import {errorMessage} from '@pikazz/shared';
 import {
   Alert,
   Button,
@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   toast,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 export interface CopyListingsDialogProps {
   /** The store being filled. It is never offered as the source. */

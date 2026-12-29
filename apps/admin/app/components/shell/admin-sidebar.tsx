@@ -3,7 +3,7 @@ import {type MouseEvent, useEffect, useRef, useState} from 'react';
 import {ChevronLeft, ChevronRight, Palette} from 'lucide-react';
 import {Link, NavLink, useLocation} from 'react-router';
 
-import {cn, Popover, PopoverContent, PopoverTrigger} from '@grov/ui';
+import {cn, Popover, PopoverContent, PopoverTrigger} from '@pikazz/ui';
 
 import {
   activeTrail,

@@ -11,8 +11,8 @@ import {
 
 import {useQueryClient} from '@tanstack/react-query';
 
-import {queryKeys} from '@grov/api';
-import {useAssistantTransport} from '@grov/hooks';
+import {queryKeys} from '@pikazz/api';
+import {useAssistantTransport} from '@pikazz/hooks';
 import {
   appConfig,
   type AssistantActionsEvent,
@@ -21,7 +21,7 @@ import {
   type AssistantAdminInsights,
   type AssistantAdminKpiCards,
   type AssistantNotice,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import {addActivity, type AssistantActivity, parseActivity} from '../../lib/assistant/activity';
 import {

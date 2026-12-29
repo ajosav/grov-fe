@@ -4,17 +4,17 @@ import {zodResolver} from '@hookform/resolvers/zod';
 import {useForm} from 'react-hook-form';
 import {z} from 'zod';
 
-import {isApiError} from '@grov/api';
+import {isApiError} from '@pikazz/api';
 import {
   useClientConfig,
   useCompleteProfile,
   useCountdown,
   useRequestCode,
   useVerifyCode,
-} from '@grov/hooks';
-import {ErrorCode} from '@grov/models';
-import {useSignInStore} from '@grov/store';
-import {Alert, Button, Field, Input, OtpInput, PhoneInput, toast, toE164Nigeria} from '@grov/ui';
+} from '@pikazz/hooks';
+import {ErrorCode} from '@pikazz/models';
+import {useSignInStore} from '@pikazz/store';
+import {Alert, Button, Field, Input, OtpInput, PhoneInput, toast, toE164Nigeria} from '@pikazz/ui';
 
 import {errorMessage} from '../errors';
 import {isTurnstileEnabled, Turnstile, type TurnstileHandle} from './turnstile';

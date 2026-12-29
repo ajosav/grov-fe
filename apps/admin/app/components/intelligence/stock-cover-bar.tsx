@@ -1,4 +1,4 @@
-import {Badge, type BadgeProps, cn} from '@grov/ui';
+import {Badge, type BadgeProps, cn} from '@pikazz/ui';
 
 import {
   COVER_HORIZON_DAYS,

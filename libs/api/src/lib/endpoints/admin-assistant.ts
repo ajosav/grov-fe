@@ -8,7 +8,7 @@ import type {
   AssistantUsageList,
   AssistantUsageListQuery,
   CreateAssistantSessionRequest,
-} from '@grov/models';
+} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

@@ -1,10 +1,10 @@
 import {ArrowLeft, Plus, Store as StoreIcon, UsersRound} from 'lucide-react';
 import {Link, useParams, useSearchParams} from 'react-router';
 
-import {isApiError} from '@grov/api';
-import {useStore} from '@grov/hooks';
-import {appConfig, ErrorCode, PERMISSIONS} from '@grov/models';
-import {Can, errorMessage, NoAccess, RequirePermission, usePermissions} from '@grov/shared';
+import {isApiError} from '@pikazz/api';
+import {useStore} from '@pikazz/hooks';
+import {appConfig, ErrorCode, PERMISSIONS} from '@pikazz/models';
+import {Can, errorMessage, NoAccess, RequirePermission, usePermissions} from '@pikazz/shared';
 import {
   Alert,
   Badge,
@@ -16,7 +16,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {InviteDialog} from '../../components/access/invite-dialog';
 import {StaffTable} from '../../components/access/staff-table';

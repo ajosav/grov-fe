@@ -8,11 +8,11 @@ _Part of the `frontend` skill. **[enforced]** = checked by ESLint, `check:arch`,
 - Browser storage is touched only by its owners (theme, device id, `createStore`) **[enforced: `check:arch` storage-access]**. Persisted stores hold non-sensitive UI state only.
 - `js-cookie` and `crypto-js` are banned **[enforced]**: there is no safe client-side "encryption" with a key the browser has.
 - `VITE_*` values are public. No API keys with write access, no secrets **[enforced in review; env read only through `appConfig`: `check:arch` env-access]**.
-- Unsafe requests carry the CSRF token automatically (`@grov/api`). Never disable it or call the API outside the client.
+- Unsafe requests carry the CSRF token automatically (`@pikazz/api`). Never disable it or call the API outside the client.
 
 ## Untrusted content
 
-- Never `dangerouslySetInnerHTML` **[enforced: `react/no-danger`]**. The one exception is the constant theme script in each `root.tsx`. Markdown or rich text from the API goes through `<Markdown>` from `@grov/ui` (react-markdown + rehype-sanitize; raw HTML is dropped).
+- Never `dangerouslySetInnerHTML` **[enforced: `react/no-danger`]**. The one exception is the constant theme script in each `root.tsx`. Markdown or rich text from the API goes through `<Markdown>` from `@pikazz/ui` (react-markdown + rehype-sanitize; raw HTML is dropped).
 - Don't build URLs from user input without `encodeURIComponent`. External links opened in a new tab use `rel="noreferrer"`.
 - Redirect targets from the URL (`redirectTo`) go through `safeRedirect()` (same-origin paths only).
 

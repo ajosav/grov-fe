@@ -3,8 +3,8 @@ import {useEffect, useState} from 'react';
 import {ArrowLeft, Inbox, Minimize2, X} from 'lucide-react';
 import {useLocation, useNavigate, useSearchParams} from 'react-router';
 
-import {appConfig} from '@grov/models';
-import {Button, EmptyState} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {Button, EmptyState} from '@pikazz/ui';
 
 import {ConversationView, CustomerCard, InboxList, useSupport} from '../components/support';
 import {paths} from '../paths';

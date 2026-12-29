@@ -1,5 +1,10 @@
-import type {RestockSignal, RestockStatus, StockMovementKind, StockOverviewRow} from '@grov/models';
-import {formatNaira} from '@grov/ui';
+import type {
+  RestockSignal,
+  RestockStatus,
+  StockMovementKind,
+  StockOverviewRow,
+} from '@pikazz/models';
+import {formatNaira} from '@pikazz/ui';
 
 import {formatChange, formatQty} from '../catalogue/insight-format';
 

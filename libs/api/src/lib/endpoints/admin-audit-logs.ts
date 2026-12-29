@@ -1,4 +1,4 @@
-import type {AuditFacets, AuditLogDetail, AuditLogItem, AuditStats} from '@grov/models';
+import type {AuditFacets, AuditLogDetail, AuditLogItem, AuditStats} from '@pikazz/models';
 
 import type {ApiClient} from '../client';
 

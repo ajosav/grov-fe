@@ -1,4 +1,4 @@
-import {cn, TabsList, TabsTrigger} from '@grov/ui';
+import {cn, TabsList, TabsTrigger} from '@pikazz/ui';
 
 import {STRIP_TABS} from '../../common/page-frame';
 

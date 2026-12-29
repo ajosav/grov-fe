@@ -1,7 +1,7 @@
 import {forwardRef, useEffect, useImperativeHandle, useRef} from 'react';
 
-import {appConfig} from '@grov/models';
-import {cn, useTheme} from '@grov/ui';
+import {appConfig} from '@pikazz/models';
+import {cn, useTheme} from '@pikazz/ui';
 
 /**
  * Cloudflare Turnstile, explicit rendering, no npm dependency. grov-be checks

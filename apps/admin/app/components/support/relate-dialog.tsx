@@ -12,7 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
   Tag,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import {customerConversations, useSupport} from './support-context';
 import {type Conversation, STATUS_LABEL} from './support-types';

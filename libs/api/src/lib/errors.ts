@@ -1,6 +1,6 @@
 import {isAxiosError} from 'axios';
 
-import {ErrorCode, type ErrorEnvelope, type FieldErrors, ROOT_ERROR_KEY} from '@grov/models';
+import {ErrorCode, type ErrorEnvelope, type FieldErrors, ROOT_ERROR_KEY} from '@pikazz/models';
 
 /**
  * Every failed request becomes an ApiError. Branch on `code` (stable, from

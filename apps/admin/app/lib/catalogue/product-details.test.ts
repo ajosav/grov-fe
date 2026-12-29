@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 
-import type {Product, SizeInput} from '@grov/models';
+import type {Product, SizeInput} from '@pikazz/models';
 
 import {
   availabilityError,

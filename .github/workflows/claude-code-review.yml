@@ -88,7 +88,7 @@ jobs:
               permission where the server would not also refuse it.
             - Money: the client computing totals, prices or balances the server owns;
               non-integer-kobo money; formatting that changes the amount.
-            - Grov non-negotiables broken on a screen (budget overage shown as an error or
+            - Pikazz non-negotiables broken on a screen (budget overage shown as an error or
               blocking checkout, a pre-payment price without its status, white text on flame).
             - Accessibility regressions that block use: unlabeled controls, keyboard traps,
               focus lost on navigation or dialogs.
@@ -110,7 +110,7 @@ jobs:
               unrelated concerns, and then propose the split in 2–4 lines.
             - Unfilled PR template sections (including missing screenshots for UI
               changes). Say which, once.
-            - "Needs a second reviewer" (auth, `@grov/api` client, tooling/CI, money
+            - "Needs a second reviewer" (auth, `@pikazz/api` client, tooling/CI, money
               screens): state it once in the Summary.
 
             Do not report a finding you cannot back with code you read. Do not report the
@@ -120,8 +120,8 @@ jobs:
             ## 3. Checks to apply (only where the PR touches them)
             - Non-negotiables in CONTRIBUTING §1 and the AGENTS.md "Always"/"Never" lists.
             - Product name is config, never a literal (AGENTS.md).
-            - Data: endpoint in `@grov/api`, hook in `@grov/hooks`, types from
-              `@grov/models`, exact cache updates/invalidations, loading/empty/error states.
+            - Data: endpoint in `@pikazz/api`, hook in `@pikazz/hooks`, types from
+              `@pikazz/models`, exact cache updates/invalidations, loading/empty/error states.
             - Routes: guards, `meta`, admin `handle.requires` matching the nav item.
             - UI: tokens only, works in dark mode and at 360px, 48px targets, labels.
             - Forms: `<Field>`, zod schema, server `fieldErrors` mapped, submit disabled while pending.

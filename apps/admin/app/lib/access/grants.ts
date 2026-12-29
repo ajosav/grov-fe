@@ -1,4 +1,4 @@
-import type {AdminAccess, Role} from '@grov/models';
+import type {AdminAccess, Role} from '@pikazz/models';
 
 /**
  * Client copy of grov-be's grant rules (access/domain/grant-rules.ts), used

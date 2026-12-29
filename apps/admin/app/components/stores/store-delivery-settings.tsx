@@ -1,9 +1,9 @@
 import {useState} from 'react';
 
-import {useCity, useStoreDeliveryConfig, useUpdateStore} from '@grov/hooks';
-import type {AdminCity, AdminStoreDetail, EffectiveDeliveryConfig} from '@grov/models';
-import {errorMessage} from '@grov/shared';
-import {Alert, Button, Skeleton, toast} from '@grov/ui';
+import {useCity, useStoreDeliveryConfig, useUpdateStore} from '@pikazz/hooks';
+import type {AdminCity, AdminStoreDetail, EffectiveDeliveryConfig} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button, Skeleton, toast} from '@pikazz/ui';
 
 import {
   type ConfigDraft,

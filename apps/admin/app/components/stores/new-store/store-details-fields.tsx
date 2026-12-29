@@ -1,6 +1,6 @@
 import {Controller, type UseFormReturn} from 'react-hook-form';
 
-import type {AdminCity} from '@grov/models';
+import type {AdminCity} from '@pikazz/models';
 import {
   Card,
   Field,
@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-} from '@grov/ui';
+} from '@pikazz/ui';
 
 import type {NewStoreValues} from '../../../lib/stores/new-store';
 import {slugify} from '../../../lib/stores/store-rules';

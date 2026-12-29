@@ -7,20 +7,20 @@ export function SiteNav() {
         {' '}
         <nav className="nav-bar frost" aria-label="Main">
           {' '}
-          <a href="#top" aria-label="Grov home">
+          <a href="#top" aria-label="Pikazz home">
             {' '}
             <img
               className="nav-logo light"
-              src="/brand/grov-wordmark-reverse.svg"
-              alt="Grov"
-              width="57"
+              src="/brand/pikazz-wordmark-reverse.svg"
+              alt="Pikazz"
+              width="72"
               height="28"
             />{' '}
             <img
               className="nav-logo dark"
-              src="/brand/grov-wordmark.svg"
+              src="/brand/pikazz-wordmark.svg"
               alt=""
-              width="57"
+              width="72"
               height="28"
             />{' '}
           </a>{' '}

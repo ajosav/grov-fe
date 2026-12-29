@@ -1,7 +1,7 @@
-import {useUpdateProduct} from '@grov/hooks';
-import type {Product} from '@grov/models';
-import {errorMessage} from '@grov/shared';
-import {Alert, Button, Segmented, toast} from '@grov/ui';
+import {useUpdateProduct} from '@pikazz/hooks';
+import type {Product} from '@pikazz/models';
+import {errorMessage} from '@pikazz/shared';
+import {Alert, Button, Segmented, toast} from '@pikazz/ui';
 
 import {
   type DetailsEditor,
