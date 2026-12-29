@@ -144,6 +144,25 @@
 }
 
 /*
+ * landed: after Confirm or Ignore the list shifts and focus moves to the next
+ * row; that row's ground warms once and fades, so a keyboard user (and anyone
+ * looking away) can see where they are. Reduced motion keeps the focus ring only.
+ */
+@keyframes admin-landed {
+  from {
+    background-color: var(--flame-tint);
+  }
+}
+.admin-landed {
+  animation: admin-landed 1100ms var(--ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-landed {
+    animation: none;
+  }
+}
+
+/*
  * Admin type scale. The console is a desktop, mouse-first tool read for hours,
  * so it runs one step denser than the customer app: 14px regular body, weight
  * for hierarchy only (600 for names and the active item), and tighter titles.

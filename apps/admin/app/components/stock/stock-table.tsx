@@ -1,4 +1,3 @@
-import {ArrowDown, ArrowUp, ArrowUpDown} from 'lucide-react';
 import {Link} from 'react-router';
 
 import type {StockSort} from '@grov/api';
@@ -47,23 +46,16 @@ function SortHead({
   className?: string;
 }) {
   const active = sort === field;
-  const Icon = !active ? ArrowUpDown : dir === 'asc' ? ArrowUp : ArrowDown;
   return (
     <TableHead
       className={className}
-      aria-sort={active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+      sorting={{
+        direction: active && dir,
+        onToggle: () =>
+          onSort(field, active ? (dir === 'asc' ? 'desc' : 'asc') : defaultDir(field)),
+      }}
     >
-      <button
-        type="button"
-        onClick={() => onSort(field, active ? (dir === 'asc' ? 'desc' : 'asc') : defaultDir(field))}
-        className={cn(
-          'inline-flex items-center gap-1 rounded-sm uppercase tracking-wide hover:text-ink',
-          active && 'text-ink'
-        )}
-      >
-        {label}
-        <Icon aria-hidden className="size-3" />
-      </button>
+      {label}
     </TableHead>
   );
 }

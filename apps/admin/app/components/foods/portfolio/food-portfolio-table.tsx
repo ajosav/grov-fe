@@ -1,4 +1,3 @@
-import {ArrowDown, ArrowUp, ArrowUpDown} from 'lucide-react';
 import {Link} from 'react-router';
 
 import type {FoodPortfolioSort} from '@grov/api';
@@ -45,20 +44,12 @@ interface SortHeadProps {
 
 function SortHead({label, sort, state, onSort, className}: SortHeadProps) {
   const active = state.sort === sort;
-  const Icon = !active ? ArrowUpDown : state.dir === 'asc' ? ArrowUp : ArrowDown;
   return (
     <TableHead
       className={className}
-      aria-sort={active ? (state.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
+      sorting={{direction: active && state.dir, onToggle: () => onSort(sort)}}
     >
-      <button
-        type="button"
-        onClick={() => onSort(sort)}
-        className={cn('inline-flex items-center gap-1 hover:text-ink', active && 'text-ink')}
-      >
-        {label}
-        <Icon aria-hidden className="size-3.5" />
-      </button>
+      {label}
     </TableHead>
   );
 }

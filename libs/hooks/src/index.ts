@@ -15,6 +15,11 @@ export * from './lib/api/admin-audit-logs';
 export * from './lib/api/admin-stock';
 export * from './lib/api/admin-inventory';
 export * from './lib/api/admin-assistant';
+export * from './lib/api/admin-market-supply';
+export * from './lib/api/admin-market-crop-calendar';
+export * from './lib/api/admin-market-commodities';
+export * from './lib/api/admin-market-mappings';
+export * from './lib/api/admin-market-forecasts';
 // gen:resource:exports
 export * from './lib/util/use-countdown';
 export * from './lib/util/use-debounce';

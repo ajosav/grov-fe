@@ -7,8 +7,8 @@ export function FoodSectionTabs() {
     <SectionTabs
       label="Foods"
       tabs={[
-        {to: paths.foods, label: 'Portfolio', end: true},
-        {to: paths.foodSetup, label: 'Setup'},
+        {to: paths.foods, label: 'All foods', end: true},
+        {to: paths.foodSetup, label: 'Setup gaps'},
       ]}
     />
   );

@@ -153,7 +153,7 @@ export function FoodPortfolioRail({summary: s, loading, lens, onLens}: FoodPortf
             },
             {
               title: 'Waiting on someone',
-              action: link(paths.foodSetup, 'Food setup'),
+              action: link(paths.foodSetup, 'Setup gaps'),
               rows: [
                 {
                   key: 'products',

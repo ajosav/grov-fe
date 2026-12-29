@@ -1,7 +1,6 @@
 import type {ComponentType} from 'react';
 
 import {
-  Apple,
   ArrowLeftRight,
   BarChart3,
   Boxes,
@@ -17,6 +16,7 @@ import {
   Layers,
   LayoutDashboard,
   LineChart,
+  Link2,
   ListChecks,
   MapPin,
   MapPinned,
@@ -30,6 +30,7 @@ import {
   ShoppingBasket,
   Sparkles,
   Store,
+  Table2,
   Tractor,
   Truck,
   UserRound,
@@ -99,6 +100,49 @@ export const ADMIN_NAV: NavGroup[] = [
     ],
   },
   {
+    label: 'Market',
+    entries: [
+      page({
+        to: paths.supply,
+        label: 'Supply and availability',
+        icon: Wheat,
+        requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+      }),
+      section({
+        id: 'market-intelligence',
+        label: 'Market intelligence',
+        icon: LineChart,
+        children: [
+          page({
+            to: paths.marketIntelligence,
+            label: 'Intelligence',
+            icon: LineChart,
+            requires: {allOf: [PERMISSIONS.PRODUCTS.READ]},
+            keywords: ['commodity', 'prices', 'market signals', 'trends', 'costs'],
+          }),
+          page({
+            to: paths.marketPrices,
+            label: 'Prices and forecasts',
+            icon: LineChart,
+            requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+          }),
+          page({
+            to: paths.marketMappings,
+            label: 'Source mappings',
+            icon: Link2,
+            requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+          }),
+          page({
+            to: paths.cropCalendar,
+            label: 'Crop calendar',
+            icon: CalendarClock,
+            requires: {allOf: [PERMISSIONS.MARKET.DATA_VIEW]},
+          }),
+        ],
+      }),
+    ],
+  },
+  {
     label: 'Sales',
     entries: [
       page({
@@ -129,8 +173,8 @@ export const ADMIN_NAV: NavGroup[] = [
         children: [
           page({
             to: paths.foods,
-            label: 'Food portfolio',
-            icon: Apple,
+            label: 'All foods',
+            icon: Table2,
             requires: {allOf: [PERMISSIONS.FOODS.READ]},
             keywords: [
               'foods',
@@ -144,7 +188,7 @@ export const ADMIN_NAV: NavGroup[] = [
           }),
           page({
             to: paths.foodSetup,
-            label: 'Food setup',
+            label: 'Setup gaps',
             icon: ClipboardList,
             requires: {allOf: [PERMISSIONS.FOODS.READ]},
             keywords: ['readiness', 'unlinked products', 'link products', 'mapping', 'gaps'],
@@ -278,13 +322,6 @@ export const ADMIN_NAV: NavGroup[] = [
             keywords: ['farms', 'vendors', 'sources'],
           }),
         ],
-      }),
-      page({
-        to: paths.marketIntelligence,
-        label: 'Market intelligence',
-        icon: LineChart,
-        requires: {allOf: [PERMISSIONS.PRODUCTS.READ]},
-        keywords: ['commodity', 'prices', 'market signals', 'trends', 'costs'],
       }),
     ],
   },

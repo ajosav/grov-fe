@@ -4,17 +4,19 @@ import {
   type ColumnDef,
   flexRender,
   getCoreRowModel,
+  getPaginationRowModel,
   getSortedRowModel,
   type OnChangeFn,
   type RowSelectionState,
   type SortingState,
   useReactTable,
 } from '@tanstack/react-table';
-import {ArrowDown, ArrowUp, ArrowUpDown, Search} from 'lucide-react';
+import {Search} from 'lucide-react';
 
 import {cn} from '../utils/cn';
 import {EmptyState} from './empty-state';
 import {Input} from './input';
+import {Pagination} from './pagination';
 import {Skeleton} from './skeleton';
 import {Table, TableBody, TableCell, TableHead, TableHeader, TableRow} from './table';
 
@@ -26,11 +28,14 @@ export interface DataTableProps<TData> {
   /** Stable row id (the record's id), needed for selection to survive refetches. */
   getRowId: (row: TData) => string;
   loading?: boolean;
+  loadingMore?: boolean;
   /** Sorting is server-side when `onSortingChange` is given; otherwise the visible page is sorted locally. */
   sorting?: SortingState;
   onSortingChange?: OnChangeFn<SortingState>;
   rowSelection?: RowSelectionState;
   onRowSelectionChange?: OnChangeFn<RowSelectionState>;
+  /** Paginate locally after sorting the supplied rows. */
+  pageSize?: number;
   onRowClick?: (row: TData) => void;
   /** Toolbar search (debounce it in the caller; the API filters). */
   search?: {value: string; onChange: (value: string) => void; placeholder?: string};
@@ -52,11 +57,13 @@ export function DataTable<TData>({
   data,
   getRowId,
   loading,
+  loadingMore,
   sorting: sortingProp,
   onSortingChange,
   rowSelection,
   onRowSelectionChange,
   onRowClick,
+  pageSize,
   search,
   toolbar,
   empty,
@@ -78,6 +85,8 @@ export function DataTable<TData>({
     onRowSelectionChange,
     enableRowSelection: Boolean(onRowSelectionChange),
     manualSorting,
+    initialState: {pagination: {pageIndex: 0, pageSize: pageSize ?? 10}},
+    getPaginationRowModel: pageSize ? getPaginationRowModel() : undefined,
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: manualSorting ? undefined : getSortedRowModel(),
   });
@@ -110,7 +119,7 @@ export function DataTable<TData>({
           ) : null}
         </div>
       ) : null}
-      <Table aria-busy={loading || undefined}>
+      <Table aria-busy={loading || loadingMore || undefined}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <TableHeader>
           {table.getHeaderGroups().map(group => (
@@ -124,34 +133,13 @@ export function DataTable<TData>({
                 return (
                   <TableHead
                     key={header.id}
-                    aria-sort={
-                      dir === 'asc'
-                        ? 'ascending'
-                        : dir === 'desc'
-                          ? 'descending'
-                          : sortable
-                            ? 'none'
-                            : undefined
+                    sorting={
+                      sortable
+                        ? {direction: dir, onToggle: header.column.getToggleSortingHandler()}
+                        : undefined
                     }
                   >
-                    {sortable ? (
-                      <button
-                        type="button"
-                        onClick={header.column.getToggleSortingHandler()}
-                        className="inline-flex items-center gap-1 uppercase hover:text-ink"
-                      >
-                        {label}
-                        {dir === 'asc' ? (
-                          <ArrowUp aria-hidden className="size-3.5" />
-                        ) : dir === 'desc' ? (
-                          <ArrowDown aria-hidden className="size-3.5" />
-                        ) : (
-                          <ArrowUpDown aria-hidden className="size-3.5 opacity-50" />
-                        )}
-                      </button>
-                    ) : (
-                      label
-                    )}
+                    {label}
                   </TableHead>
                 );
               })}
@@ -181,10 +169,7 @@ export function DataTable<TData>({
                 key={row.id}
                 data-state={row.getIsSelected() ? 'selected' : undefined}
                 onClick={onRowClick ? () => onRowClick(row.original) : undefined}
-                className={cn(
-                  onRowClick && 'cursor-pointer',
-                  'data-[state=selected]:bg-flame-tint'
-                )}
+                className={onRowClick ? 'cursor-pointer' : undefined}
               >
                 {row.getVisibleCells().map(cell => (
                   <TableCell key={cell.id}>
@@ -196,6 +181,17 @@ export function DataTable<TData>({
           )}
         </TableBody>
       </Table>
+      {pageSize && (data.length > 0 || loadingMore) ? (
+        <Pagination
+          loadingLabel={loadingMore ? 'Loading more records…' : undefined}
+          page={table.getState().pagination.pageIndex + 1}
+          pageCount={table.getPageCount()}
+          pageSize={table.getState().pagination.pageSize}
+          onPageSizeChange={size => table.setPagination({pageIndex: 0, pageSize: size})}
+          total={data.length}
+          onPageChange={page => table.setPageIndex(page - 1)}
+        />
+      ) : null}
       {footer}
     </div>
   );
